@@ -1,10 +1,29 @@
 /* NODY's continuous layout and native disclosure controls. Shared artwork and type live in the site stylesheets. */
-body:has(.isolde-nody) {
-  display: block;
-  height: auto;
-  min-height: 100vh;
-  overflow: visible;
+html:has(.is-nody-scroll), body:has(> .is-nody-scroll) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
   margin: 0;
+  padding: 0;
+}
+body:has(> .is-nody-scroll) {
+  display: flex;
+  flex-direction: column;
+}
+.is-nody-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--rule) var(--night);
+  overflow-anchor: none;
+  container: nody-scroll / size;
+}
+body > .is-nody-footer {
+  flex: none;
 }
 
 body #site-content.isolde-nody {
@@ -132,16 +151,17 @@ body #site-content.isolde-nody > .reading > .reading-content {
   isolation: isolate;
   position: relative;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 1fr);
   min-height: clamp(26rem, 52vw, 43rem);
-  padding: clamp(8rem, 23vw, 14rem) var(--is-gutter) clamp(2.6rem, 8vw, 5.5rem);
-  align-items: end;
+  padding: clamp(3rem, 7vw, 5rem) var(--is-gutter);
+  align-items: center;
 }
 
 .isolde-nody .hero-copy {
-  grid-column: 1;
-  width: min(100%, var(--is-content-width));
-  margin-inline: auto;
+  grid-column: 2;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: 0;
 }
 
 .isolde-nody .is-home-scene {
@@ -155,18 +175,18 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .is-home-scene > img { position: absolute; height: 100%; }
 .isolde-nody .is-home-scene > #home-background { inset: 0; width: 100%; object-fit: cover; }
 .isolde-nody .is-home-scene > #home-portrait {
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  width: min(76%, 52rem);
-  object-fit: cover;
-  object-position: 48% top;
+  inset: 3% auto auto 3%;
+  width: 58%;
+  height: 110%;
+  object-fit: contain;
+  object-position: 35% top;
 }
 
 .isolde-nody .is-home-scene::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--night), transparent 76%), linear-gradient(0deg, var(--night), transparent 45%);
+  background: linear-gradient(90deg, transparent 38%, rgb(16 16 22 / .76) 68%, rgb(16 16 22 / .84)), linear-gradient(0deg, var(--night), transparent 21%);
 }
 
 .isolde-nody .work-meta { position: relative; }
@@ -186,29 +206,50 @@ body #site-content.isolde-nody > .reading > .reading-content {
   border: 1px solid var(--rule);
   background: var(--night);
 }
+.isolde-nody :is(#guide-body, .is-chapter) { position: relative; }
 .isolde-nody .is-bookmark-target {
+  /* Fragment navigation opens the disclosure and aligns the whole menu. */
   position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   inline-size: 1px;
   block-size: 1px;
   clip-path: inset(50%);
 }
-.isolde-nody .is-guide-url { overflow-wrap: anywhere; user-select: all; }
-.isolde-nody #guide-body.is-guide-topics { position: relative; }
-.isolde-nody #guide-body .is-bookmark-target {
-  inset-inline-start: 0;
-  inset-block-end: calc(var(--is-reader-panel-size) - 1px);
+.isolde-nody .is-section .is-bookmark-target:target { scroll-margin-block-start: 0; }
+.isolde-nody :is(meter, button).is-bookmark-target {
+  block-size: 100cqh;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-.isolde-nody label:is(.guide-reference, .entry-related) {
+.isolde-nody .is-guide-url { overflow-wrap: anywhere; user-select: all; }
+.isolde-nody :is(a, label):is(.guide-reference, .entry-related) {
   color: var(--accent);
-  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+.isolde-nody label:is(.guide-reference, .entry-related) { cursor: pointer; }
+
+/* In NODY's iframe, a label opens a closed summary or focuses an open panel. */
 .isolde-nody label[for^="read-is-"],
-.isolde-nody:has(details[open] > #is-person-0) label[for="jump-is-person-0"],
-.isolde-nody:has(details[open] > #is-term-10) label[for="jump-is-term-10"] { display: none; }
-.isolde-nody:has(details[open] > #is-person-0) label[for="read-is-person-0"],
-.isolde-nody:has(details[open] > #is-term-10) label[for="read-is-term-10"] { display: inline; }
+.isolde-nody:has(details[open] > #read-is-term-10) label[for="jump-is-term-10"],
+.isolde-nody:has(details[open] > #read-is-person-0) label[for="jump-is-person-0"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-1) label[for="jump-is-guide-topic-1"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-3) label[for="jump-is-guide-topic-3"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-4) label[for="jump-is-guide-topic-4"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-5) label[for="jump-is-guide-topic-5"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-6) label[for="jump-is-guide-topic-6"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-7) label[for="jump-is-guide-topic-7"] { display: none; }
+
+.isolde-nody:has(details[open] > #read-is-term-10) label[for="read-is-term-10"],
+.isolde-nody:has(details[open] > #read-is-person-0) label[for="read-is-person-0"] { display: inline-block; }
+.isolde-nody:has(details[open] > #read-is-guide-topic-1) label[for="read-is-guide-topic-1"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-3) label[for="read-is-guide-topic-3"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-4) label[for="read-is-guide-topic-4"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-5) label[for="read-is-guide-topic-5"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-6) label[for="read-is-guide-topic-6"],
+.isolde-nody:has(details[open] > #read-is-guide-topic-7) label[for="read-is-guide-topic-7"] { display: inline; }
 
 .isolde-nody .is-intro-heading {
   color: var(--ink);
@@ -720,7 +761,19 @@ html #site-content.isolde-nody #is-music h1 {
 }
 
 @media (max-width: 45.99rem) {
-  .isolde-nody .is-home-scene > #home-portrait { width: 100%; }
+  #site-content.isolde-nody > .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: clamp(14rem, 66vw, 26rem);
+    padding-block-end: 2rem;
+  }
+  .isolde-nody .hero-copy { grid-column: 1; justify-self: end; width: min(82%, 30rem); }
+  .isolde-nody .is-home-scene > #home-portrait {
+    inset: 0 auto auto 0;
+    width: 85%;
+    height: min(86vw, 32rem);
+    object-position: 15% top;
+    mask-image: linear-gradient(black 64%, transparent);
+  }
   .isolde-nody .is-home-scene::after {
     background: linear-gradient(0deg, var(--night), rgb(16 16 22 / .68) 30%, transparent 75%);
   }
@@ -849,4 +902,54 @@ html #site-content.isolde-nody #is-music h1 {
     pointer-events: none;
   }
   .isolde-nody .is-guide-folder > details:not([open]) > .is-guide-panel > * { display: none; }
+}
+
+/* Reuse the shared section footer for persistent NODY bookmarks. */
+.isolde-nody .reading-content:has(> .is-footer-target) { position: relative; }
+.isolde-nody .is-footer-target {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+  scroll-margin-block: 0 calc(100cqh - 1px);
+}
+.is-nody-footer {
+  --accent: #aab8ff;
+  --ink: #f5f5fa;
+  --muted: #9ca4ca;
+  --rule: rgba(171, 184, 255, .35);
+  z-index: 3;
+}
+.is-nody-footer .is-nody-bookmarks {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.is-nody-bookmarks > .section-nav-link {
+  grid-row: auto;
+  justify-content: center;
+  padding-inline: .25rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.is-nody-bookmarks > .section-nav-link:first-child svg { transform: scaleX(-1); }
+.is-nody-bookmarks > .section-nav-current {
+  grid-column: 5;
+  padding-inline: .55rem;
+}
+
+@media (max-width: 48rem) {
+  .is-nody-footer .is-nody-bookmarks {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(4.5rem, 1fr) minmax(5.5rem, 1.25fr);
+    margin-inline: var(--edge);
+  }
+  .is-nody-bookmarks > .section-nav-link { padding-inline: 0; }
+  .is-nody-bookmarks > .section-nav-current,
+  .is-nody-bookmarks > .section-nav-link:last-child svg { display: none; }
 }
