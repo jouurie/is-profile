@@ -1,3 +1,5 @@
+@import url("./opening-text.css");
+
 /* NODY's continuous layout and native disclosure controls. Shared artwork and type live in the site stylesheets. */
 html:has(.is-nody-scroll), body:has(> .is-nody-scroll) {
   width: 100%;
@@ -220,7 +222,8 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .is-section .is-bookmark-target:target { scroll-margin-block-start: 0; }
 .isolde-nody #guide-body .is-bookmark-target { inset-block-start: var(--is-folder-heading-inset); }
 .isolde-nody :is(meter, button).is-bookmark-target {
-  block-size: 100cqh;
+  block-size: 1px;
+  scroll-margin-block-end: calc(100cqh - 1px);
   margin: 0;
   padding: 0;
   border: 0;
@@ -542,10 +545,10 @@ body #site-content.isolde-nody > .reading > .reading-content {
   grid-template-columns: minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);
   align-items: center;
 }
-.isolde-nody .is-opening-gallery details,
-.isolde-nody .is-opening-gallery details[open]::details-content { display: contents; }
-.isolde-nody .is-opening-gallery details:not([open])::details-content { display: none; }
-.isolde-nody .is-opening-gallery summary {
+.isolde-nody .is-opening-gallery > details,
+.isolde-nody .is-opening-gallery > details[open]::details-content { display: contents; }
+.isolde-nody .is-opening-gallery > details:not([open])::details-content { display: none; }
+.isolde-nody .is-opening-gallery > details > summary {
   position: relative;
   overflow: hidden;
   display: grid;
@@ -595,10 +598,10 @@ body #site-content.isolde-nody > .reading > .reading-content {
   padding: 0;
   white-space: nowrap;
 }
-.isolde-nody .is-opening-gallery summary > span { grid-area: 1 / 1; }
+.isolde-nody .is-opening-gallery > details > summary > span { grid-area: 1 / 1; }
 .isolde-nody .is-opening-gallery .opening-plate { opacity: .58; margin: 0; }
 .isolde-nody .is-opening-gallery .opening-plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.isolde-nody .is-opening-gallery summary > span:last-child {
+.isolde-nody .is-opening-gallery > details > summary > span:last-child {
   z-index: 1;
   align-self: end;
   padding: .48rem;
@@ -611,8 +614,40 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .is-opening-gallery [open] > summary { border-color: var(--accent); }
 .isolde-nody .opening-entry { grid-row: 2; grid-column: 1 / -1; padding-block-start: .95rem; }
 .isolde-nody .opening-entry .prose { white-space: pre-line; }
+.isolde-nody .opening-entry { align-self: start; min-width: 0; }
+.isolde-nody .is-opening-position {
+  float: inline-start;
+  color: var(--muted);
+  font: 600 1rem/1.5 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.isolde-nody .is-opening-reader > summary {
+  width: fit-content;
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+.isolde-nody .is-opening-facts-heading {
+  clear: both;
+  margin: .75rem 0 .5rem;
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 1rem;
+}
+.isolde-nody .opening-entry .opening-notes { margin-block-start: 1rem; }
+.isolde-nody .opening-entry .opening-notes dd > p { margin: 0; }
+.isolde-nody .opening-entry .opening-notes dd > p + p { margin-block-start: .4em; }
+.isolde-nody .is-full-text {
+  clear: both;
+  max-block-size: min(60svh, 32rem);
+  overflow-y: auto;
+  padding: .5rem 1rem;
+  line-height: 1.75;
+}
 
 #site-content.isolde-nody #guide-body.is-guide-topics {
+  --is-guide-panel-size: clamp(12rem, 34svh, 18rem);
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -623,11 +658,28 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .is-guide-folder > details,
 .isolde-nody .is-guide-folder > details[open]::details-content { display: contents; }
 .isolde-nody .is-guide-folder > details:not([open])::details-content { display: none; }
-#site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel {
+#site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel,
+#site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
   order: 1;
-  margin-block-start: var(--is-group-space);
-  padding: 0;
-  border: 0;
+  box-sizing: border-box;
+  min-block-size: 0;
+  block-size: var(--is-guide-panel-size);
+  margin-block-start: .85rem;
+  padding: clamp(.8rem, 2vw, 1.2rem);
+  border: 1px solid var(--rule);
+  background: linear-gradient(var(--wash), var(--wash)) var(--night);
+}
+#site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: var(--accent) var(--rule);
+}
+#site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
+  content: "위에서 항목을 선택하면 여기에 안내가 표시됩니다.";
+  color: var(--muted);
+  font: 500 1rem/1.55 var(--korean);
 }
 #site-content.isolde-nody #guide-body .is-guide-folder > .is-folder-label {
   margin: var(--is-folder-heading-inset) .75rem .25rem;
@@ -644,8 +696,8 @@ body #site-content.isolde-nody > .reading > .reading-content {
   max-block-size: none;
   overflow: visible;
   scrollbar-gutter: auto;
-  padding: clamp(.8rem, 2vw, 1.2rem);
-  border: 1px solid var(--rule);
+  padding: 0;
+  border: 0;
 }
 #site-content.isolde-nody #guide-body :is(.isolde-guide-subtitle, .isolde-settings-route-title, .play-card-title) {
   font-size: 1rem;
@@ -740,7 +792,8 @@ html #site-content.isolde-nody #is-music h1 {
   .isolde-nody .is-guide-folder > .is-folder-label,
   .isolde-nody .is-guide-folder > details > summary { grid-column: var(--is-folder); }
   .isolde-nody .is-guide-folder > details > summary { grid-row: var(--is-topic); }
-  .isolde-nody .is-guide-folder > details > .is-guide-panel { grid-area: 7 / 1 / auto / -1; }
+  .isolde-nody .is-guide-folder > details > .is-guide-panel,
+  #site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after { grid-area: 7 / 1 / auto / -1; }
 }
 
 @media (min-width: 46rem) {
@@ -790,15 +843,15 @@ html #site-content.isolde-nody #is-music h1 {
   #site-content.isolde-nody .is-opening-gallery:has(> details[open]) {
     grid-template-columns: minmax(2.25rem,1fr) minmax(0,4.6fr) minmax(2.25rem,1fr);
   }
-  .isolde-nody .is-opening-gallery summary { min-height: 2.75rem; }
-  .isolde-nody .is-opening-gallery summary > span:last-child { padding: .26rem; font-size: .74rem; }
+  .isolde-nody .is-opening-gallery > details > summary { min-height: 2.75rem; }
+  .isolde-nody .is-opening-gallery > details > summary > span:last-child { padding: .26rem; font-size: .74rem; }
 }
 
 /* Keep the disclosure controls and the selected panel in independent rows. */
 @supports selector(details::details-content) {
   .isolde-nody .is-profile-topics {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .isolde-nody .is-profile-topics > details,
   .isolde-nody .is-profile-topics > details[open]::details-content,
@@ -807,8 +860,29 @@ html #site-content.isolde-nody #is-music h1 {
     display: contents;
   }
   .isolde-nody .is-profile-topics > details:not([open])::details-content { display: none; }
-  .isolde-nody .is-profile-topics > details > .topic-panel {
+  .isolde-nody .is-profile-topics > details[name] > summary {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-inline: .35rem;
+    text-align: center;
+  }
+  .isolde-nody .is-profile-topics > details[name] > summary::after { content: none; }
+  .isolde-nody .is-profile-topics > details[name][open] > summary::after {
+    content: "";
+    position: absolute;
+    inset: auto .35rem 0;
+    margin: 0;
+    border-block-end: 2px solid var(--accent);
+  }
+  .isolde-nody .is-profile-topics > details > .topic-panel,
+  .isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
+    grid-column: 1 / -1;
     order: 1;
+  }
+
+  @container nody-reading (min-width: 36rem) {
+    .isolde-nody .is-profile-topics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
 
   .isolde-nody .is-chapter:not(.is-people) {
@@ -840,7 +914,7 @@ html #site-content.isolde-nody #is-music h1 {
 }
 
 /* The shared artwork plate is square. Let the gallery frame size the artwork. */
-.isolde-nody .is-opening-gallery summary {
+.isolde-nody .is-opening-gallery > details > summary {
   box-sizing: border-box;
   inline-size: 100%;
   aspect-ratio: 2.55;
@@ -854,18 +928,36 @@ html #site-content.isolde-nody #is-music h1 {
   object-fit: contain;
   mask-image: none;
 }
+.isolde-nody .is-opening-gallery > details > summary {
+  overflow: visible;
+  margin-block-start: 1.65rem;
+}
+.isolde-nody .is-opening-number {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: calc(100% + .28rem);
+  color: var(--accent);
+  font: 600 1rem/1.2 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.isolde-nody .is-opening-title { word-break: keep-all; }
+.isolde-nody .is-opening-title > span { white-space: nowrap; }
+.isolde-nody .is-opening-gallery:not(:has(> details[open])) > details:first-child .is-opening-title > span { display: block; }
+@container nody-reading (max-width: 38rem) {
+  #site-content.isolde-nody .is-opening-gallery:not(:has(> details[open])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .isolde-nody .is-opening-gallery:not(:has(> details[open])) > details > summary { grid-row: auto; }
+}
 
 
 /* Keep the next section anchored while readers switch or close a selection. */
 #site-content.isolde-nody {
   --is-reader-panel-size: clamp(16rem, 52svh, 33rem);
-  --is-opening-panel-size: clamp(10rem, 27svh, 13rem);
 }
 
 @supports selector(details::details-content) {
-  .isolde-nody .is-profile-topics > details > .topic-panel,
-  #site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel,
-  .isolde-nody .is-opening-gallery > details > .opening-entry {
+  .isolde-nody .is-profile-topics > details > .topic-panel {
     box-sizing: border-box;
     min-block-size: 0;
     block-size: var(--is-reader-panel-size);
@@ -873,20 +965,17 @@ html #site-content.isolde-nody #is-music h1 {
     scrollbar-gutter: stable;
   }
 
-  .isolde-nody .is-profile-topics:not(:has(> details[open]))::after,
-  #site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
+  .isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
     content: "";
     order: 1;
     block-size: var(--is-reader-panel-size);
   }
-  #site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
-    grid-area: 7 / 1 / auto / -1;
-    margin-block-start: var(--is-group-space);
-  }
 
-  .isolde-nody .is-opening-gallery > details > .opening-entry {
-    block-size: var(--is-opening-panel-size);
+  .isolde-nody .is-opening-gallery:has(> details[open]) > details:not([open])::details-content {
+    display: contents;
+    content-visibility: visible;
   }
+  .isolde-nody .is-opening-gallery > details:not([open]) > .opening-entry { visibility: hidden; }
 
   /* A bookmark that reopens a long guide starts at its heading. */
   .isolde-nody .is-guide-folder > details:not([open])::details-content {
