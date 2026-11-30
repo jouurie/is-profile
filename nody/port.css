@@ -14,9 +14,9 @@ body #site-content.isolde-nody {
   position: relative;
   display: block;
   width: 100%;
-  max-width: 104rem;
+  max-width: none;
   height: auto;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   overflow: visible;
   scrollbar-gutter: auto;
@@ -90,6 +90,25 @@ body #site-content.isolde-nody > .reading > .reading-content {
   transform: rotate(45deg);
 }
 
+@media (width > 104rem) {
+  #site-content.isolde-nody > :is(.reading, .is-divider) {
+    --is-content-width: 105rem;
+    --is-gutter: 3rem;
+  }
+  #site-content.isolde-nody > .reading > .reading-content {
+    zoom: clamp(1, tan(atan2(100vw, 2560px)), 1.5);
+  }
+  #site-content.isolde-nody > .reading
+    :is(p.prose, .isolde-guide-section > p, :is(.prose, .source-group):not(.world-story-topic-back) > p):not(
+      .isolde-guide-location, .isolde-guide-note, .isolde-guide-empty, .isolde-model-separate
+    ) {
+    max-inline-size: 40em;
+  }
+  #site-content.isolde-nody > .is-divider {
+    --is-content-width: clamp(105rem, 65.625vw, 157.5rem);
+  }
+}
+
 .isolde-nody > .is-diamond:last-child { margin-block-end: var(--is-section-space); }
 .isolde-nody .is-quill { gap: clamp(.65rem, 2vw, 1.4rem); }
 .isolde-nody .is-quill svg { display: block; width: clamp(2.2rem, 5.1vw, 4.1rem); height: auto; }
@@ -99,7 +118,6 @@ body #site-content.isolde-nody > .reading > .reading-content {
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  width: 100%;
   min-height: clamp(26rem, 52vw, 43rem);
   padding: clamp(8rem, 23vw, 14rem) var(--is-gutter) clamp(2.6rem, 8vw, 5.5rem);
   align-items: end;

@@ -109,10 +109,7 @@ body[data-view="home"] .scene--layered .home-stars--floor { mix-blend-mode: scre
 }
 body[data-view="home"] .hero { position: relative; isolation: isolate; }
 .route-print {
-  position: fixed; pointer-events: none; z-index: 3; inset: 0; overflow: clip;
-}
-.route-print > div {
-  position: absolute; inset: 0;
+  position: fixed; pointer-events: none; z-index: 3; inset: 0;
   background: linear-gradient(90deg, transparent 0%, rgb(16 16 22 / .26) 48%, transparent 100%);
 }
 .route-print[hidden] { display: none; }
@@ -419,34 +416,25 @@ body:not([data-view="home"]) #site-content > .reading {
   }
 }
 
-/* Center the chapter and menu together while the bars keep their own full-width rows. */
+/* Center the reading view's index and content at a shared maximum width. */
 @media (width > 104rem) {
-  body[data-view] {
-    --composition-gutter: calc((100vw - var(--reading-max-width)) / 2);
-    --reading-inset: max(var(--inset), calc(var(--reading-max-width) * .055));
+  body[data-view]:not([data-view="home"]) #site-content {
+    --reading-max-width: 105rem;
+    scrollbar-gutter: stable both-edges;
   }
-  body[data-view] :is(.scene, .route-print) { inset-inline: var(--composition-gutter); }
-  body[data-view] :is(#site-content, #site-menu) { scrollbar-gutter: stable both-edges; }
-  body[data-view]:not([data-view="home"]) #site-content > .reading {
-    inline-size: calc(100% - 2 * var(--composition-gutter));
+  body[data-view]:not([data-view="home"]) #site-content > .reading > .reading-content {
+    max-inline-size: var(--reading-max-width);
     margin-inline: auto;
+    /* Convert the viewport-to-2560px ratio to a unitless zoom factor. */
+    zoom: clamp(1, tan(atan2(100vw, 2560px)), 1.5);
   }
-  body[data-view] .hero {
-    width: calc(100% - 2 * (var(--composition-gutter) + var(--reading-inset)));
+  body[data-view]:not([data-view="home"]) #site-content .reading-content
+    :is(p.prose, .isolde-guide-section > p, :is(.prose, .source-group):not(.world-story-topic-back) > p):not(
+      .isolde-guide-location, .isolde-guide-note, .isolde-guide-empty, .isolde-model-separate
+    ) {
+    max-inline-size: 40em;
   }
-  body[data-view] .hero-copy { margin-inline-end: 0; }
-  body[data-view] #site-menu {
-    --menu-start: calc(var(--composition-gutter) + var(--reading-inset));
-    --menu-end: var(--menu-start);
-  }
-  body[data-view] #site-menu .atlas-art {
-    inset-inline: 0;
-    inline-size: var(--reading-max-width);
-    margin-inline: auto;
-  }
-  body[data-view] #people-directory .person-entry {
-    --portrait-width: min(calc(var(--reading-max-width) * .22), 37dvh);
-  }
+  body[data-view="profile"] .profile-record { scrollbar-gutter: stable; }
 }
 
 /* The rule follows the complete title block, including its wrapped tags and actions. */
