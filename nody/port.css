@@ -323,7 +323,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
   align-items: center;
   gap: .5rem;
 }
-.isolde-nody .is-people > details[name="is-person"] > summary::after { content: none; }
+.isolde-nody .is-chapter.is-people > details[name="is-person"] > summary::after { content: none; }
 .isolde-nody .is-people .person-entry {
   display: grid;
   grid-template-columns: minmax(6rem, 27%) minmax(0, 1fr);
@@ -332,7 +332,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
   align-content: start;
 }
 .isolde-nody .is-people .person-entry > h2 { grid-area: 1 / 2; margin: 0; display: flex; align-items: center; gap: .4em; }
-.isolde-nody .is-people .person-entry > .person-role { grid-area: 2 / 2; margin: .1rem 0 .4rem; }
+#site-content.isolde-nody .is-people .person-entry > .person-role { grid-area: 2 / 2; margin: .1rem 0 .4rem; }
 .isolde-nody .is-people .person-entry > .is-zoom { grid-area: 1 / 1 / 4; align-self: start; }
 .isolde-nody .is-people .person-entry > .prose { grid-area: 3 / 2; margin-block-start: 0; }
 .isolde-nody .is-people .person-entry > .prose > :first-child { margin-block-start: 0; }
@@ -355,6 +355,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
 }
 
 .isolde-nody .is-people .is-zoom > summary { position: relative; }
+.isolde-nody .is-people .is-role-person-plate { filter: grayscale(1); }
 .isolde-nody .is-people .is-person-portrait-color {
   position: absolute;
   inset: 0;
@@ -394,11 +395,12 @@ body #site-content.isolde-nody > .reading > .reading-content {
   .isolde-nody .is-chapter.is-people > details[name="is-person"]:not([open]) > .person-entry {
     visibility: hidden;
   }
-  @container nody-reading (18rem <= width < 43rem) {
+  @container nody-reading (20rem <= width < 43rem) {
     .isolde-nody .is-chapter.is-people {
       grid-template-columns: repeat(2, minmax(0, 14rem)) minmax(0, 1fr);
       grid-template-rows: repeat(3, minmax(2.75rem, max-content)) auto;
     }
+    .isolde-nody .is-chapter.is-people > details[name="is-person"] > summary { padding-inline: .52rem; }
     .isolde-nody .is-chapter.is-people > details[name="is-person"]:nth-child(even) > summary { grid-column: 2; }
     .isolde-nody .is-chapter.is-people > details[name="is-person"] > .person-entry { grid-row: 4; }
   }
@@ -727,7 +729,7 @@ html #site-content.isolde-nody #is-music h1 {
     grid-template-rows: auto max-content max-content;
   }
   .isolde-nody .is-people .person-entry > h2 { align-self: end; }
-  .isolde-nody .is-people .person-entry > .is-zoom { grid-row-end: 3; }
+  .isolde-nody .is-people .person-entry > .is-zoom { grid-row-end: 2; }
   .isolde-nody .is-people .person-entry > .prose { grid-area: 3 / 1 / auto / -1; margin-block-start: .35rem; }
   #site-content.isolde-nody .is-opening-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .28rem; }
   #site-content.isolde-nody .is-opening-gallery:has(> details[open]) {
@@ -830,4 +832,21 @@ html #site-content.isolde-nody #is-music h1 {
   .isolde-nody .is-opening-gallery > details > .opening-entry {
     block-size: var(--is-opening-panel-size);
   }
+
+  /* A bookmark that reopens a long guide starts at its heading. */
+  .isolde-nody .is-guide-folder > details:not([open])::details-content {
+    display: contents;
+    content-visibility: visible;
+  }
+  #site-content.isolde-nody #guide-body .is-guide-folder > details:not([open]) > .is-guide-panel {
+    position: absolute;
+    inset-inline: 0;
+    block-size: 1px;
+    margin: 0;
+    padding: 0;
+    visibility: hidden;
+    overflow: auto;
+    pointer-events: none;
+  }
+  .isolde-nody .is-guide-folder > details:not([open]) > .is-guide-panel > * { display: none; }
 }
