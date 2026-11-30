@@ -273,7 +273,6 @@
     }
   }
 
-  document.title = character.name;
   for (const token of ['accent', 'ink', 'muted', 'rule']) {
     if (character[token]) root.style.setProperty(`--${token}`, character[token]);
   }
