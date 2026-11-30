@@ -172,11 +172,9 @@
   line-height: 1.7;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  #guide-body .play-suggestions > li { transition: border-color .18s ease-out; }
-  #guide-body .play-card-art { transition: filter .18s ease-out; }
-  #guide-body :is(.play-card-title, .play-suggestions > li > p) { transition: color .18s ease-out; }
-}
+#guide-body .play-suggestions > li { transition: border-color .18s ease-out; }
+#guide-body .play-card-art { transition: filter .18s ease-out; }
+#guide-body :is(.play-card-title, .play-suggestions > li > p) { transition: color .18s ease-out; }
 
 #guide-body :is(.isolde-guide-note, .isolde-guide-empty) {
   color: var(--muted);

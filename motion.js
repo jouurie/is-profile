@@ -21,7 +21,6 @@
   const header = document.querySelector('.site-header');
   const starfield = document.getElementById('home-stars');
   const starFloor = document.getElementById('home-stars-floor');
-  const images = window.characterSite.menuBackgrounds;
   const sheet = document.createElement('div');
   sheet.className = 'route-print';
   sheet.hidden = true;
@@ -230,6 +229,7 @@
   rail.addEventListener('pointermove', event => {
     if (event.pointerType === 'mouse') { mouseX = event.clientX; queueWire(); }
   }, { passive: true });
+  let previewedFrom;
   menu.addEventListener('menuvisibility', event => {
     syncStars();
     if (!event.detail) {
@@ -239,11 +239,14 @@
     }
     mouseX = null;
     alignBranches();
-    const index = links.findIndex(link => link.hash === '#' + document.body.dataset.view);
-    preview(Math.max(index, 0));
+    const view = document.body.dataset.view;
+    if (previewedFrom !== view) {
+      previewedFrom = view;
+      preview(Math.max(0, links.findIndex(link => link.hash === '#' + view)));
+    }
     menu.querySelector('.atlas-art').animate([
-      { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0)' }
-    ], { duration: 540, easing: ease });
+      { opacity: .6, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'none' }
+    ], { duration: 170, easing: ease });
   });
 
   hero.addEventListener('pointermove', event => {
@@ -253,17 +256,24 @@
   });
   hero.addEventListener('pointerleave', () => portrait.style.removeProperty('--portrait-x'));
 
-  function enter(view) {
+  function enter(view, firstPaint = false) {
     const screen = main.querySelector('[data-screen="' + view + '"]');
     const parts = view === 'home'
       ? screen.querySelectorAll('.hero-epithet, .hero-latin, .hero-name, blockquote, #home-meta, .hero-actions')
       : [screen.querySelector('h1')];
     parts.forEach((part, i) => {
       part.getAnimations().forEach(animation => animation.cancel());
-      part.animate([
-        { opacity: 0, clipPath: 'inset(0 0 90% 0)', transform: 'translateY(18px)' },
-        { opacity: 1, clipPath: 'inset(-12%)', transform: 'translateY(0)' }
-      ], { duration: 530, delay: 45 + i * 57, easing: ease, fill: 'backwards' });
+      if (firstPaint) {
+        part.animate([
+          { opacity: 0, clipPath: 'inset(0 0 90% 0)', transform: 'translateY(18px)' },
+          { opacity: 1, clipPath: 'inset(-12%)', transform: 'translateY(0)' }
+        ], { duration: 530, delay: 45 + i * 57, easing: ease, fill: 'backwards' });
+      } else {
+        part.animate([
+          { opacity: .78, transform: 'translateY(5px)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 170, delay: i * 9, easing: ease, fill: 'backwards' });
+      }
     });
   }
   main.addEventListener('scenechange', event => {
@@ -272,17 +282,20 @@
     const to = links.findIndex(link => link.hash === '#' + view);
     lastView = view;
     syncStars();
-    if (transition && !root.classList.contains('turning-scene')) {
+    if (transition) {
       turn?.cancel();
       sheet.hidden = false;
-      sheet.style.backgroundImage = 'linear-gradient(90deg, rgba(16,16,22,.45), rgba(16,16,22,.77)), url("' + images[view] + '")';
-      const reverse = to < from;
-      const shut = reverse ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
-      const clear = reverse ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
-      turn = sheet.animate([{clipPath: shut}, {clipPath: 'inset(0)', offset: .34}, {clipPath: clear}], {duration: 610, easing: 'cubic-bezier(.35,0,.24,1)'});
-      turn.onfinish = () => { sheet.hidden = true; };
+      const direction = to < from ? -1 : 1;
+      const animation = sheet.animate([
+        { transform: 'translateX(' + (-65 * direction) + '%)' },
+        { transform: 'translateX(' + (100 * direction) + '%)' }
+      ], {duration: 210, easing: 'ease-out'});
+      turn = animation;
+      animation.onfinish = () => {
+        if (turn === animation) { sheet.hidden = true; turn = null; }
+      };
     }
     enter(view);
   });
-  if (lastView === 'home') enter('home');
+  if (lastView === 'home') enter('home', true);
 })();

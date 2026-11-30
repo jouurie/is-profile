@@ -331,13 +331,12 @@ function IsoldeStatus({ u = "", bodyHold = "26", action = "\uD310\uACB0 \uB2E8\u
     let hc = true;
     const hd = [...a.current].filter((node) => node.isConnected);
     a.current = new Set(hd);
-    const he = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
     const hf = () => {
       if (!hc) return;
       [...a.current].filter((node) => node.isConnected).forEach((viewport) => {
         const hh = viewport.querySelector("[data-overflow-track]");
         if (!hh) return;
-        const hi = [hh.textContent, hh.scrollWidth, viewport.clientWidth, getComputedStyle(viewport).whiteSpace, Boolean(he && he.matches)].join("|");
+        const hi = [hh.textContent, hh.scrollWidth, viewport.clientWidth, getComputedStyle(viewport).whiteSpace].join("|");
         if (f.current.get(viewport) === hi) return;
         f.current.set(viewport, hi);
         const hj = b.current.get(viewport);
@@ -358,7 +357,7 @@ function IsoldeStatus({ u = "", bodyHold = "26", action = "\uD310\uACB0 \uB2E8\u
         hh.style.width = "max-content";
         hh.style.whiteSpace = "nowrap";
         const hk = hh.scrollWidth - viewport.clientWidth;
-        const hl = hk > 1 && viewport.clientWidth > 0 && !(he && he.matches) && typeof hh.animate === "function";
+        const hl = hk > 1 && viewport.clientWidth > 0 && typeof hh.animate === "function";
         viewport.style.overflowX = hk > 1 && !hl ? "auto" : "hidden";
         if (hk > 1 && !viewport.hasAttribute("tabindex")) {
           viewport.tabIndex = 0;
@@ -451,7 +450,7 @@ function IsoldeStatus({ u = "", bodyHold = "26", action = "\uD310\uACB0 \uB2E8\u
         hz.style.height = "";
         hz.style.overflow = "";
       };
-      if (typeof hz.animate !== "function" || typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (typeof hz.animate !== "function") {
         ik();
         return;
       }

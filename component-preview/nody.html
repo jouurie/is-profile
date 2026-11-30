@@ -380,13 +380,12 @@ function IsoldeStatus({
     let live = true;
     const nodes = [...overflowNodes.current].filter((node) => node.isConnected);
     overflowNodes.current = new Set(nodes);
-    const preference = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
     const measure = () => {
       if (!live) return;
       [...overflowNodes.current].filter((node) => node.isConnected).forEach((viewport) => {
         const track = viewport.querySelector("[data-overflow-track]");
         if (!track) return;
-        const key = [track.textContent, track.scrollWidth, viewport.clientWidth, getComputedStyle(viewport).whiteSpace, Boolean(preference && preference.matches)].join("|");
+        const key = [track.textContent, track.scrollWidth, viewport.clientWidth, getComputedStyle(viewport).whiteSpace].join("|");
         if (overflowKeys.current.get(viewport) === key) return;
         overflowKeys.current.set(viewport, key);
         const prior = overflowMotions.current.get(viewport);
@@ -407,7 +406,7 @@ function IsoldeStatus({
         track.style.width = "max-content";
         track.style.whiteSpace = "nowrap";
         const distance = track.scrollWidth - viewport.clientWidth;
-        const moving = distance > 1 && viewport.clientWidth > 0 && !(preference && preference.matches) && typeof track.animate === "function";
+        const moving = distance > 1 && viewport.clientWidth > 0 && typeof track.animate === "function";
         viewport.style.overflowX = distance > 1 && !moving ? "auto" : "hidden";
         if (distance > 1 && !viewport.hasAttribute("tabindex")) {
           viewport.tabIndex = 0;
@@ -505,7 +504,7 @@ function IsoldeStatus({
         frame.style.height = "";
         frame.style.overflow = "";
       };
-      if (typeof frame.animate !== "function" || typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (typeof frame.animate !== "function") {
         finish();
         return;
       }

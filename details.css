@@ -59,9 +59,6 @@
 }
 #work-tags li > span:active { color: var(--ink); }
 #work-tags li > span:active::after { transform: scaleX(1); }
-@media (prefers-reduced-motion: reduce) {
-  #work-tags li > span, #work-tags li > span::after { transition: none; }
-}
 .tw-trigger, .dialog-header button, .tw-header button {
   min-height: 44px; min-width: 44px; border: 0; padding: 0 .2rem;
   background: transparent; color: var(--accent); cursor: pointer;
@@ -365,13 +362,10 @@ body:not([data-view="home"]) #character-art {
   .world-story-topic-toggle:hover ~ .world-story-topic-back { border-color: var(--accent); }
 }
 .world-story-topic-toggle:is(:focus-visible, :active) ~ .world-story-topic-front { --story-art-light: var(--card-art-active); --story-caption-ink: var(--night); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   .world-story-topic-toggle[aria-expanded="false"]:hover ~ .world-story-topic-front::after {
     animation: story-card-glint 520ms ease-out both;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .world-story-topic-front::before { transition: none; }
 }
 @media (max-width: 32rem) {
   .world-story-topic-card > .world-story-topic-back { padding: .5rem; }

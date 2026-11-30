@@ -248,13 +248,11 @@
           list.scrollLeft += button.getBoundingClientRect().left - list.getBoundingClientRect().left
             - (list.clientWidth - button.offsetWidth) / 2;
         }
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          const distance = index > previousIndex ? 14 : -14;
-          for (const node of [byId('person-plate'), title, role, copy]) {
-            node.getAnimations().forEach(animation => animation.cancel());
-            node.animate([{opacity: .24, transform: 'translateX(' + distance + 'px)'}, {opacity: 1, transform: 'none'}],
-              {duration: 320, easing: 'cubic-bezier(.2,.7,.25,1)'});
-          }
+        const distance = index > previousIndex ? 14 : -14;
+        for (const node of [byId('person-plate'), title, role, copy]) {
+          node.getAnimations().forEach(animation => animation.cancel());
+          node.animate([{opacity: .24, transform: 'translateX(' + distance + 'px)'}, {opacity: 1, transform: 'none'}],
+            {duration: 320, easing: 'cubic-bezier(.2,.7,.25,1)'});
         }
       }
       select.selectedIndex = index;
@@ -469,9 +467,7 @@
     const frame = byId('world-term-frame');
     if (frame) {
       image.addEventListener('load', () => {
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
-        }
+        image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
       });
     }
     renderEntryIndex({
@@ -709,19 +705,19 @@
   function setMenu(open) {
     closingMenu?.cancel();
     closingMenu = null;
-    const changed = menu.hidden === open;
+    if (menu.hidden !== open) return;
     menu.hidden = !open;
     characterList.hidden = !open;
     if (!open) characterList.open = false;
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.querySelector('.menu-label').textContent = open ? '닫기' : '메뉴';
     content.inert = open;
-    if (changed) menu.dispatchEvent(new CustomEvent('menuvisibility', {detail: open}));
+    footer.inert = open;
+    menu.dispatchEvent(new CustomEvent('menuvisibility', {detail: open}));
   }
   function dismissMenu() {
     if (closingMenu || menu.hidden) return;
-    closingMenu = menu.animate([{clipPath: 'inset(0)'}, {clipPath: 'inset(0 0 100% 0)'}],
-      {duration: 260, easing: 'cubic-bezier(.45,0,.8,.25)'});
+    closingMenu = menu.animate([{opacity: 1}, {opacity: 0}], {duration: 140, easing: 'ease-out'});
     closingMenu.onfinish = () => setMenu(false);
     menuButton.focus({preventScroll: true});
   }
@@ -823,11 +819,101 @@
     link.setAttribute('aria-label', direction + ' 섹션 · ' + label);
   }
 
+  // This queue belongs to the document shell and survives every menu and section change.
+  const queuedArt = new Set();
+  const nearbyArt = new Set();
+  const requestedArt = new Set();
+  let warming = false;
+  let inFlight = 0;
+
+  function queueArt(source, first = false) {
+    if (!source || requestedArt.has(source)) return;
+    if (first) {
+      queuedArt.delete(source);
+      nearbyArt.delete(source);
+      nearbyArt.add(source);
+    } else if (!nearbyArt.has(source)) {
+      queuedArt.add(source);
+    }
+  }
+
+  function loadQueuedArt() {
+    while (warming && inFlight < 2 && (nearbyArt.size || queuedArt.size)) {
+      const queue = nearbyArt.size ? nearbyArt : queuedArt;
+      // The most recent destination intent takes precedence over the background sweep.
+      const source = queue === nearbyArt ? [...queue].pop() : queue.values().next().value;
+      queue.delete(source);
+      requestedArt.add(source);
+      inFlight++;
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.decoding = 'async';
+      image.onload = image.onerror = () => {
+        inFlight--;
+        loadQueuedArt();
+      };
+      image.src = source;
+    }
+  }
+
+  function prioritizeSection(view) {
+    if (!screens.has(view)) return;
+    const firstArt = screens.get(view).querySelector('img[src]')?.getAttribute('src');
+    const lead = {world: full?.worldArt?.src, home: character.homePortrait, profile: character.profileArt};
+    for (const source of [firstArt, lead[view], character.menuBlurBackgrounds[view], character.menuBackgrounds[view]]) {
+      queueArt(source, true);
+    }
+    loadQueuedArt();
+  }
+
+  function startShellWarmup() {
+    const japanese = (details.tracks ?? []).map(track => track.label).join('').match(/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー～]+/gu)?.join('');
+    const faces = [
+      ['500 1em ElegantSerif', '이졸데'], ['700 1em ElegantSerif', '도입부'],
+      ['400 1em Allura', 'Lore'], ['500 1em "Cormorant Garamond"', 'Isolde'],
+      ['600 1em "Cormorant Garamond"', 'Lore'], ['italic 600 1em "Cormorant Garamond"', 'ISOLDE'],
+      ['400 1em "STIX Two Math"', '⌄'], ['400 1em "Noto Sans JP"', japanese],
+    ];
+    for (const [font, glyphs] of faces) {
+      if (glyphs) document.fonts?.load(font, glyphs).catch(() => {});
+    }
+    function collectArt(value) {
+      if (typeof value === 'string') {
+        if (/^(?:https:\/\/cdn\.imgchest\.com\/files\/|(?:\.\/)?[\w-]+\/)[\w./-]+\.webp$/i.test(value)) queueArt(value);
+      } else if (value && typeof value === 'object') {
+        Object.values(value).forEach(collectArt);
+      }
+    }
+    for (const img of content.querySelectorAll('img[src]')) queueArt(img.getAttribute('src'));
+    [character.menuBlurBackgrounds, character.menuBackgrounds, character, full, details, storyCardImages, portraitImages].forEach(collectArt);
+    for (const item of details.statusPreviews ?? []) {
+      if (!/^component-preview\/[\w-]+\.html$/.test(item.url)) continue;
+      const hint = document.createElement('link');
+      hint.rel = 'prefetch';
+      hint.href = item.url;
+      hint.fetchPriority = 'low';
+      document.head.append(hint);
+    }
+    warming = true;
+    loadQueuedArt();
+  }
+
+  for (const region of [menu, footer]) {
+    function warmDestination(event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) prioritizeSection(link.hash.slice(1));
+    }
+    region.addEventListener('pointerover', warmDestination);
+    region.addEventListener('focusin', warmDestination);
+  }
+
   function showSectionNavigation(view) {
     const index = sectionLinks.findIndex(link => link.hash === '#' + view);
     currentSection.textContent = sectionLinks[index].textContent.trim();
     setSectionLink(previousSection, sectionLinks[index - 1], '이전');
     setSectionLink(nextSection, sectionLinks[index + 1], '다음');
+    if (index > 0) prioritizeSection(sectionLinks[index - 1].hash.slice(1));
+    if (index + 1 < sectionLinks.length) prioritizeSection(sectionLinks[index + 1].hash.slice(1));
     footer.hidden = false;
   }
 
@@ -887,8 +973,6 @@
     else dismissMenu();
   });
 
-  let pageTurn;
-  let navigationSequence = 0;
   document.addEventListener('click', (event) => {
     if (!characterList.contains(event.target)) characterList.open = false;
     if (!menu.hidden && !event.target.closest('.menu, .brand-group')) setMenu(false);
@@ -897,31 +981,14 @@
     if (!link) return;
     event.preventDefault();
     const url = link.hash;
+    if (menu.contains(link) && url === '#' + activeRoute.view) {
+      setMenu(false);
+      menuButton.focus({preventScroll: true});
+      return;
+    }
     const destination = !link.hasAttribute('data-opening');
-    const sequence = ++navigationSequence;
-    const switchPage = () => {
-      if (sequence !== navigationSequence) return;
-      if (window.location.hash !== url) history.pushState(null, '', url);
-      showRoute({ destination });
-    };
-    if (pageTurn) {
-      pageTurn.skipTransition();
-      pageTurn = null;
-    }
-    if (destination && document.startViewTransition && url.slice(1).split('/')[0] !== activeRoute?.view) {
-      root.classList.add('turning-scene');
-      const transition = document.startViewTransition(switchPage);
-      pageTurn = transition;
-      transition.finished.finally(() => {
-        if (pageTurn === transition) {
-          pageTurn = null;
-          root.classList.remove('turning-scene');
-        }
-      });
-    } else {
-      root.classList.remove('turning-scene');
-      switchPage();
-    }
+    if (window.location.hash !== url) history.pushState(null, '', url);
+    showRoute({ destination });
   });
 
   document.addEventListener('keydown', (event) => {
@@ -942,4 +1009,8 @@
 
   header.hidden = false;
   showRoute({ focus: false });
+  requestAnimationFrame(() => {
+    if (window.requestIdleCallback) requestIdleCallback(startShellWarmup, {timeout: 400});
+    else setTimeout(startShellWarmup, 0);
+  });
 })();

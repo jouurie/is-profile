@@ -110,32 +110,15 @@ body[data-view="home"] .scene--layered .home-stars--floor { mix-blend-mode: scre
 body[data-view="home"] .hero { position: relative; isolation: isolate; }
 .route-print {
   position: fixed; pointer-events: none; z-index: 3; inset: 0;
-  background-color: var(--night); background-size: cover; background-position: center;
+  background: linear-gradient(90deg, transparent 0%, rgb(16 16 22 / .26) 48%, transparent 100%);
 }
 .route-print[hidden] { display: none; }
-.turning-scene::view-transition-old(root) {
-  animation: outgoing-print 610ms cubic-bezier(.3,.06,.22,1) both;
-  transform-origin: 45% 60%;
-}
-.turning-scene::view-transition-new(root) {
-  animation: incoming-page 650ms cubic-bezier(.28,.04,.18,1) both;
-  mix-blend-mode: normal;
-}
-@keyframes outgoing-print {
-  from { transform: none; filter: brightness(1); }
-  to { transform: translateX(-5%) scale(1.075); filter: brightness(.52); }
-}
-@keyframes incoming-page {
-  from { clip-path: polygon(107% 0, 107% 0, 107% 100%, 101% 100%); transform: translateX(3%); }
-  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: none; }
-}
-.turning-scene::view-transition { pointer-events: none; }
 
 #site-menu {
   --menu-start: max(var(--reading-inset), calc((100% - var(--reader-gutter, 0px) - var(--reading-max-width)) / 2));
   --menu-end: calc(var(--menu-start) + var(--reader-gutter, 0px));
-  inset: 100% 0 auto; width: 100%; max-height: none;
-  height: calc(100dvh - var(--header-height, 4.5rem));
+  position: fixed; inset: var(--header-height, 4.5rem) 0 0; width: auto; max-height: none;
+  overscroll-behavior: contain;
   display: flex; flex-direction: column; isolation: isolate;
   overflow: auto; padding: clamp(1.25rem, 3.5vh, 3rem) var(--menu-end) 0 var(--menu-start); border: none;
   background: var(--night);
@@ -640,9 +623,6 @@ body:not([data-view="home"]) #site-content > .reading {
   #opening-list > li .opening-plate { aspect-ratio: 1.55; }
   #opening-list > li { transform: translateX(calc(var(--offset) * 98%)) scale(.9); }
   #opening-list > li[data-offset="0"] { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #opening-list > li, #opening-list .opening-plate, #opening-list .opening-plate img { transition: none; }
 }
 
 /* Allura — Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
