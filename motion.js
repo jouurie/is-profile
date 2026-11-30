@@ -25,6 +25,8 @@
   sheet.className = 'route-print';
   sheet.hidden = true;
   sheet.setAttribute('aria-hidden', 'true');
+  const sweep = document.createElement('div');
+  sheet.append(sweep);
   document.body.append(sheet);
   const ease = 'cubic-bezier(.18,.72,.2,1)';
   let current = -1;
@@ -282,11 +284,11 @@
     const to = links.findIndex(link => link.hash === '#' + view);
     lastView = view;
     syncStars();
-    if (transition) {
+    if (transition && sweep.animate) {
       turn?.cancel();
       sheet.hidden = false;
       const direction = to < from ? -1 : 1;
-      const animation = sheet.animate([
+      const animation = sweep.animate([
         { transform: 'translateX(' + (-65 * direction) + '%)' },
         { transform: 'translateX(' + (100 * direction) + '%)' }
       ], {duration: 210, easing: 'ease-out'});

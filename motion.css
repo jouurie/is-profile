@@ -109,7 +109,10 @@ body[data-view="home"] .scene--layered .home-stars--floor { mix-blend-mode: scre
 }
 body[data-view="home"] .hero { position: relative; isolation: isolate; }
 .route-print {
-  position: fixed; pointer-events: none; z-index: 3; inset: 0;
+  position: fixed; pointer-events: none; z-index: 3; inset: 0; overflow: clip;
+}
+.route-print > div {
+  position: absolute; inset: 0;
   background: linear-gradient(90deg, transparent 0%, rgb(16 16 22 / .26) 48%, transparent 100%);
 }
 .route-print[hidden] { display: none; }
@@ -413,6 +416,36 @@ body:not([data-view="home"]) #site-content > .reading {
   }
   [data-screen="music"] .reading-content {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+}
+
+/* Center the chapter and menu together while the bars keep their own full-width rows. */
+@media (width > 104rem) {
+  body[data-view] {
+    --composition-gutter: calc((100vw - var(--reading-max-width)) / 2);
+    --reading-inset: max(var(--inset), calc(var(--reading-max-width) * .055));
+  }
+  body[data-view] :is(.scene, .route-print) { inset-inline: var(--composition-gutter); }
+  body[data-view] :is(#site-content, #site-menu) { scrollbar-gutter: stable both-edges; }
+  body[data-view]:not([data-view="home"]) #site-content > .reading {
+    inline-size: calc(100% - 2 * var(--composition-gutter));
+    margin-inline: auto;
+  }
+  body[data-view] .hero {
+    width: calc(100% - 2 * (var(--composition-gutter) + var(--reading-inset)));
+  }
+  body[data-view] .hero-copy { margin-inline-end: 0; }
+  body[data-view] #site-menu {
+    --menu-start: calc(var(--composition-gutter) + var(--reading-inset));
+    --menu-end: var(--menu-start);
+  }
+  body[data-view] #site-menu .atlas-art {
+    inset-inline: 0;
+    inline-size: var(--reading-max-width);
+    margin-inline: auto;
+  }
+  body[data-view] #people-directory .person-entry {
+    --portrait-width: min(calc(var(--reading-max-width) * .22), 37dvh);
   }
 }
 
