@@ -98,6 +98,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
   #site-content.isolde-nody > .reading > .reading-content {
     zoom: clamp(1, tan(atan2(100vw, 2560px)), 1.5);
   }
+  #site-content.isolde-nody > .reading .isolde-guide-list:not(.play-suggestions) > li > p,
   #site-content.isolde-nody > .reading
     :is(p.prose, .isolde-guide-section > p, :is(.prose, .source-group):not(.world-story-topic-back) > p):not(
       .isolde-guide-location, .isolde-guide-note, .isolde-guide-empty, .isolde-model-separate
