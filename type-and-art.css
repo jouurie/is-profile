@@ -1,0 +1,70 @@
+
+
+:root {
+  --body: "ChosunIlboMyungjo", "SUIT Variable", "Noto Sans Symbols 2", "STIX Two Math", "Noto Sans JP";
+  --serif: "Cormorant Garamond", var(--body);
+}
+body { font-size-adjust: from-font; }
+#hero-latin { font-family: var(--serif); font-style: italic; font-weight: 600; }
+#hero-quote { font-family: "KookminUniversitySunggokSerif", var(--body); }
+.heading-script { font-family: "Allura", var(--body); }
+
+
+.menu-button .menu-label,
+#opening-list a[data-opening] > span:last-child,
+.world-story-topic-front .story-card-caption {
+  font-family: "KookminUniversitySunggokSerif", var(--body);
+  font-weight: 400;
+}
+
+/* Keep the ink and the illustrated paper under the same shade. */
+.world-story-topic-front { --story-art-light: .77; }
+.world-story-topic-front .story-card-caption { color: var(--night); }
+.world-story-topic-front::before { z-index: 2; }
+.world-story-topic-front::after { content: none; }
+
+.world-story-topic-card:has(> .world-story-topic-toggle:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .world-story-topic-card:has(> .world-story-topic-toggle:hover) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+#world-term-frame {
+  position: relative;
+}
+#world-term-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat url("https://cdn.imgchest.com/files/bffc56bf6370.webp");
+  pointer-events: none;
+}
+#world-term-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 11%;
+  object-fit: contain;
+}
+
+html[data-lettering="on"] #hero-latin { text-shadow:.016em .016em 0 var(--night),.04em .04em 0 var(--accent); }
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    html[data-lettering="on"] #site-content .reading h1 {
+      background-image:linear-gradient(to bottom,var(--ink) 0 43%,transparent 62%),repeating-linear-gradient(135deg,var(--ink) 0 2.5px,var(--muted) 2.5px 3.8px,var(--ink) 3.8px 5px);
+      background-clip:text;
+      color:var(--ink);
+      -webkit-text-fill-color:transparent;
+    }
+  }
+}
+html[data-lettering="on"] #hero-quote [data-lettering-quote] { color:var(--accent);font-family:"Cormorant Garamond",var(--body);font-size:1.65em;font-weight:600;line-height:0;vertical-align:-.13em;margin-inline-end:.07em; }
+html[data-lettering="on"] #intro-hook [data-study-term] { color:var(--accent);font-weight:600; }
+html[data-lettering="on"] a[data-opening] > span:last-child { -webkit-text-stroke:.075em var(--night);paint-order:stroke fill;text-shadow:0 .055em .075em var(--night); }
+

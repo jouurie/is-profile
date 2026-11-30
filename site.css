@@ -1,0 +1,475 @@
+@font-face {
+  font-family: "ElegantSerif";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2604-1@1.0/GraceSerif-Regular.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ElegantSerif";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2604-1@1.0/GraceSerif-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ChosunIlboMyungjo";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Chosunilbo_myungjo.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KookminUniversitySunggokSerif";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101542@kmu80sungkokserif/kmu80sungkokserif/KMU80SungkokSerif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Keep the desktop design at its authored scale. */
+  font-size: 100%;
+  color-scheme: dark;
+  --menu-label-size: clamp(1.125rem, calc(1rem + .22vw), 1.25rem);
+  --copy-size: calc(var(--menu-label-size) - .09375rem);
+  --note-size: calc(var(--menu-label-size) - .28125rem);
+  --night: #101016;
+  --ink: #f0eff6;
+  --muted: #b8b4c9;
+  --accent: #b0b6f7;
+  --rule: #45445e;
+  --serif: "Baskerville", "Times New Roman", var(--body);
+  --korean: var(--body);
+  --body: "ChosunIlboMyungjo", "Batang", serif;
+  --edge: clamp(0.7rem, 1.35vw, 1.4rem);
+  --inset: clamp(1.65rem, 3.3vw, 3.75rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ink);
+  font: 1rem/1.65 var(--body);
+}
+
+button, a { color: inherit; }
+button { font: inherit; }
+select, option, input, textarea { font-family: inherit; }
+a { text-decoration: none; }
+button:focus-visible, a:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+h1:focus { outline: none; }
+.symbols { display: none; }
+
+.scene, .frame {
+  position: fixed;
+  pointer-events: none;
+}
+
+.scene { inset: 0; }
+.scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 44% center;
+}
+
+.scene::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 59%, rgb(16 16 22 / 0.18) 76%, rgb(16 16 22 / 0.55));
+  content: "";
+}
+
+.frame {
+  position: absolute;
+  grid-row: 1 / 3;
+  z-index: 1;
+  inset: var(--edge);
+  border: 1px solid var(--rule);
+}
+
+.frame i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.frame i:nth-child(1) { top: -3px; left: -3px; }
+.frame i:nth-child(2) { top: -3px; right: -3px; }
+.frame i:nth-child(3) { bottom: -3px; left: -3px; }
+.frame i:nth-child(4) { bottom: -3px; right: -3px; }
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  --header-clearance: clamp(.8rem, 1.8dvh, 1.6rem);
+  padding: calc(var(--edge) + var(--header-clearance)) var(--inset) var(--header-clearance);
+}
+
+.brand, .menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+}
+
+.brand {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: .9rem;
+  letter-spacing: 0.19em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.brand-sigil { flex: none; width: clamp(34px, calc(26px + 1.32vw), 60px); height: auto; aspect-ratio: 1.23; }
+.menu { flex: none; }
+
+.menu-button {
+  padding: 0 0.25rem 0 0.5rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--korean);
+  font-size: var(--copy-size);
+}
+
+.menu-mark {
+  display: block;
+  width: clamp(19px, 1.45vw, 24px);
+  height: clamp(7px, .53vw, 9px);
+  border-block: 1px solid currentColor;
+}
+
+#site-menu {
+  position: absolute;
+  top: 100%;
+  right: var(--inset);
+  width: min(15rem, calc(100% - 2 * var(--inset)));
+  max-height: 65vh;
+  overflow: auto;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--rule);
+  background: var(--night);
+}
+
+#site-menu a, .opening-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+#site-menu a + a { border-top: 1px solid var(--rule); }
+#site-menu a[aria-current], .opening-menu a[aria-current] { color: var(--accent); }
+
+#site-content {
+  position: relative;
+  grid-row: 2;
+  min-width: 0;
+  overflow: auto;
+  overflow-anchor: none;
+}
+
+/* This row reserves its own space outside the reading viewport. */
+.site-footer {
+  position: relative;
+  grid-row: 3;
+  z-index: 1;
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  background: var(--night);
+}
+
+.section-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.4rem, 1.4vw, 1.25rem);
+  margin-inline: var(--inset);
+  font: 400 max(.8125rem, calc(var(--menu-label-size) - .375rem))/1.35 var(--korean);
+  word-break: keep-all;
+}
+
+.section-nav-link,
+.section-nav-current {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.3rem, 0.65vw, 0.65rem);
+  min-width: 0;
+}
+
+.section-nav-link {
+  min-height: 44px;
+  padding-block: 0.18rem;
+  color: var(--ink);
+}
+
+.section-nav-link:is(:hover, :focus-visible) { color: var(--accent); }
+.section-nav-link:focus-visible { outline-offset: -1px; }
+
+.section-nav-link--previous { grid-column: 1; justify-self: start; }
+.section-nav-link--previous svg { transform: scaleX(-1); }
+.section-nav-current { grid-column: 2; margin: 0; color: var(--muted); }
+.section-nav-link--next { grid-column: 3; justify-self: end; text-align: end; }
+
+.section-nav :is(.section-nav-link, .section-nav-current) {
+  grid-row: 1;
+}
+
+.section-nav svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--accent);
+}
+
+@media (max-width: 36rem) {
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 26%);
+  align-items: center;
+  min-height: 100%;
+  padding: 1.25rem var(--inset) max(2.5rem, 14vh);
+}
+
+.hero-copy {
+  grid-column: 2;
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.65rem, 1.4vw, 1.5rem);
+  min-width: 0;
+}
+
+.hero-epithet, .hero h1, .hero blockquote { margin: 0; }
+.hero-epithet {
+  color: var(--muted);
+  font: 400 var(--copy-size)/1.4 var(--korean);
+  letter-spacing: 0.075em;
+}
+
+.hero h1 { display: grid; gap: 0.32em; min-width: 0; }
+.hero-latin {
+  display: block;
+  font: italic 400 clamp(3.15rem, 5.85vw, 6.3rem)/0.86 var(--serif);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  padding-inline-end: 0.08em;
+}
+
+.hero-name {
+  display: block;
+  color: var(--ink);
+  font: 400 clamp(1.65rem, 2.55vw, 2.75rem)/1.35 var(--korean);
+  letter-spacing: 0.022em;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.hero blockquote {
+  font: 400 var(--menu-label-size)/1.7 var(--korean);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.line-action {
+  display: inline-flex;
+  gap: 1.15rem;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--accent);
+  font-size: clamp(0.92rem, 1.1vw, 1.08rem);
+}
+
+.line-action svg { width: 1.4rem; height: 1.4rem; }
+.brand:hover, .menu-button:hover, .line-action:hover { color: var(--ink); }
+.line-action:hover { border-color: currentColor; }
+#site-menu a:hover, .opening-menu a:hover { color: var(--ink); }
+
+body:not([data-view="home"]) .scene img { object-position: 36% center; }
+body:not([data-view="home"]) .scene::after {
+  background:
+    linear-gradient(180deg, rgb(16 16 22 / 0.55), transparent 20%, rgb(16 16 22 / 0.24)),
+    linear-gradient(90deg, rgb(16 16 22 / 0.28), rgb(16 16 22 / 0.56) 27%, var(--night) 43%);
+}
+
+.reading {
+  margin-left: max(26%, var(--inset));
+  padding: clamp(2rem, 8vh, 5.25rem) var(--inset) calc(var(--edge) + 2rem) 0;
+}
+
+.reading-content {
+  width: min(100%, 56rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.reading h1 {
+  margin: 0 0 clamp(1.35rem, 3vw, 2.25rem);
+  padding-block-end: 0.55em;
+  border-bottom: 1px solid var(--rule);
+  font: 400 clamp(2rem, 3.2vw, 3rem)/1.2 var(--korean);
+  letter-spacing: 0.02em;
+}
+
+.prose {
+  max-width: 45rem;
+  font-size: var(--copy-size);
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.prose p { margin: 0; white-space: pre-line; }
+.prose p + p { margin-top: 1em; }
+.reading .prose { max-width: none; }
+.reading .prose p + p { margin-block-start: .45em; }
+#opening-copy, #opening-premise { white-space: pre-line; }
+
+.reading :is(.prose p, #opening-copy, .entry-facts dd) { text-wrap: pretty; }
+
+.opening-layout {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.7fr);
+  gap: clamp(1.4rem, 3.4vw, 3rem);
+  align-items: start;
+}
+
+.opening-menu ol { margin: 0; padding: 0; list-style: none; }
+.opening-menu a {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  word-break: keep-all;
+}
+.opening-menu a[aria-current] { border-color: var(--accent); }
+
+.opening-layout h2 {
+  margin: 0 0 0.75em;
+  font: 400 clamp(1.32rem, 1.8vw, 1.8rem)/1.45 var(--korean);
+  word-break: keep-all;
+}
+
+.load-notice { margin: var(--inset); }
+
+@media (max-width: 68rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(16rem, 34%); }
+  .reading { margin-left: max(19%, var(--inset)); }
+}
+
+@media (min-width: 48.01rem) and (max-width: 68rem) {
+  body[data-view="home"] .scene::after {
+    background: linear-gradient(90deg, transparent 34%, rgb(16 16 22 / 0.28) 51%, rgb(16 16 22 / 0.85) 65%, rgb(16 16 22 / 0.64));
+  }
+}
+
+@media (max-width: 48rem) {
+  .scene img { object-position: 35% center; }
+  .scene::after {
+    background: linear-gradient(180deg, rgb(16 16 22 / 0.42), transparent 20%, transparent 44%, rgb(16 16 22 / 0.83) 76%, var(--night));
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    padding: clamp(7rem, 35svh, 26rem) var(--inset) max(2.3rem, 6vh);
+  }
+  .hero-copy { grid-column: 1; gap: 0.62rem; }
+  .hero-latin { font-size: clamp(3.45rem, 11.5vw, 5.2rem); }
+  .hero-name { font-size: clamp(1.65rem, 5.5vw, 2.3rem); }
+
+  body:not([data-view="home"]) .scene::after {
+    background: linear-gradient(180deg, rgb(16 16 22 / 0.76), var(--night) 42%);
+  }
+  .reading { margin-left: 0; padding: 1.65rem var(--inset) calc(var(--edge) + 2rem); }
+  .reading-content { padding-inline: 0; }
+}
+
+@media (max-width: 36rem) {
+  .opening-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 48rem) and (max-height: 36rem) {
+  .hero { padding-top: 4.5rem; }
+}
+
+/* Quill cursors use the nib pixel (1, 14) as their hotspot. */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url("https://cdn.imgchest.com/files/510d3cca0e87.webp") 1 14, auto;
+  }
+
+  :where(input, textarea, select, [contenteditable], :disabled, [aria-disabled="true"]),
+  :where(p, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, figcaption, pre, code, label, span, small):not(:where(a[href], button, summary, [role="button"]) *) {
+    cursor: auto;
+  }
+
+  :is(a[href], button, summary, [role="button"]):not(:disabled, [aria-disabled="true"]):hover {
+    cursor: url("https://cdn.imgchest.com/files/63a9cbd8926b.webp") 1 14, pointer;
+  }
+}
+
+/* The name follows the ink fade used on Isolde's status card. */
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    #hero-name {
+      inline-size: fit-content;
+      max-inline-size: 100%;
+      background-image: linear-gradient(90deg, var(--ink) 6%, color-mix(in srgb, var(--ink) 52%, transparent));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+/* Korean display and section headings share the body face as their fallback. */
+#site-content .reading h1,
+#hero-name,
+#site-menu #atlas-destination {
+  --korean: "ElegantSerif", var(--body);
+  font-family: var(--korean);
+  font-weight: 500;
+}
+
+#site-content .reading :is(h2, h3, h4, .isolde-guide-subtitle),
+body dialog :is(h2, h3),
+#site-content .guide-topics summary {
+  --korean: "KookminUniversitySunggokSerif", var(--body);
+  font-family: var(--korean);
+  font-weight: 400;
+}
+
+#site-content :is(.prose, .profile-lead, .opening-preview > p),
+#hero-quote,
+body dialog .prose {
+  --korean: var(--body);
+  font-family: var(--korean);
+}
+
+@media (max-height: 32rem) {
+  .site-header { --header-clearance: .45rem; }
+}

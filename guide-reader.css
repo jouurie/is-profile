@@ -1,0 +1,368 @@
+#guide-platform-tabs {
+  display: flex;
+  align-items: end;
+  gap: .35rem;
+  border-block-end: 1px solid var(--rule);
+}
+
+#guide-platform-tabs .isolde-guide-platform-tab,
+#guide-body .isolde-guide-copy-button {
+  min-inline-size: 4.5em;
+  min-block-size: max(44px, 2.45em);
+  padding: .4em .85em;
+  border: 1px solid var(--rule);
+  background: var(--night);
+  color: var(--muted);
+  font: 400 var(--copy-size)/1.4 var(--body);
+  cursor: pointer;
+}
+
+#guide-platform-tabs .isolde-guide-platform-tab {
+  margin-block-end: -1px;
+  border-start-start-radius: .38rem;
+  border-start-end-radius: .38rem;
+}
+
+#guide-platform-tabs .isolde-guide-platform-tab[aria-selected="true"] {
+  border-block-start-color: var(--accent);
+  border-block-end-color: var(--night);
+  color: var(--ink);
+}
+
+#guide-platform-tabs .isolde-guide-platform-tab:hover,
+#guide-body .isolde-guide-copy-button:hover {
+  color: var(--accent);
+}
+
+/* Keep text inside the panel frame even midway through a long table. */
+#guide-body:has(> .isolde-guide-platform-panel:not([hidden])) {
+  border: 1px solid var(--rule);
+  border-block-start: 0;
+  --panel-block-inset: clamp(.75rem, 1.6svh, 1.25rem);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  scrollbar-gutter: auto;
+  padding-block: var(--panel-block-inset);
+  background: var(--night);
+}
+#guide-body .isolde-guide-platform-panel {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0 clamp(.72rem, 2vw, 1.12rem);
+}
+#guide-body > .isolde-guide-platform-panel[hidden] {
+  display: none;
+}
+
+@media (min-width: 40.01rem) {
+  #guide-panel:has(> #guide-platform-tabs:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0;
+  }
+  #guide-panel #guide-title { padding-inline-end: .5em; }
+  #guide-platform-tabs { grid-column: 2; }
+  #guide-body { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  #guide-panel:has(> #guide-platform-tabs:not([hidden])) {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+}
+
+#guide-body .isolde-guide-section {
+  min-inline-size: 0;
+  line-height: 1.8;
+}
+
+#guide-body .isolde-guide-section + .isolde-guide-section,
+#guide-body .isolde-guide-section + p {
+  margin-block-start: 1.3rem;
+}
+
+#guide-body :is(.isolde-guide-subtitle, .source-group h4) {
+  margin: 0 0 .42rem;
+  color: var(--ink);
+  font: 600 1.08rem/1.55 var(--korean);
+}
+
+#guide-body .isolde-guide-section p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#guide-body .isolde-guide-section p + p {
+  margin-block-start: .45em;
+}
+
+#guide-body .isolde-guide-section:has(> .isolde-guide-subtitle) > :is(p, dl),
+#guide-body .source-group:has(> h4) > p {
+  margin-inline-start: .875rem;
+}
+
+#guide-body .isolde-guide-list {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+#guide-body .isolde-guide-list li + li {
+  margin-block-start: .45em;
+}
+
+#guide-body .play-suggestions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+#guide-body .play-suggestions > li {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--play-card-rule, var(--hairline));
+  background: linear-gradient(145deg, var(--play-card-wash, transparent), transparent 65%), var(--night);
+  cursor: pointer;
+  word-break: keep-all;
+}
+#guide-body .play-suggestions > li + li { margin: 0; }
+#guide-body .play-suggestions > li:is([data-play-hover], :active, :has(> .play-card-title > .play-card-toggle:is(:focus-visible, [aria-pressed="true"]))) {
+  --play-card-rule: var(--rule);
+  --play-card-wash: var(--wash);
+  --play-card-art-brightness: var(--card-art-active);
+  --play-card-title-color: var(--accent);
+  --play-card-copy-color: var(--ink);
+}
+#guide-body .play-suggestions > li:has(> .play-card-title > .play-card-toggle[aria-pressed="true"]) {
+  --play-card-rule: var(--accent);
+}
+#guide-body .play-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 377 / 198;
+  background: var(--night);
+  filter: brightness(var(--play-card-art-brightness, var(--card-art-rest)));
+}
+#guide-body .play-card-title {
+  margin: 0;
+  border-block-start: 1px solid var(--hairline);
+  color: var(--play-card-title-color, var(--muted));
+  font-family: "KookminUniversitySunggokSerif", var(--body);
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#guide-body .play-card-toggle {
+  display: block;
+  inline-size: 100%;
+  padding: .8rem .85rem .55rem;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  word-break: inherit;
+}
+#guide-body .play-card-toggle:focus-visible { outline-offset: -4px; }
+#guide-body .play-suggestions > li > p {
+  padding: .75rem .85rem 1rem;
+  color: var(--play-card-copy-color, var(--muted));
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #guide-body .play-suggestions > li { transition: border-color .18s ease-out; }
+  #guide-body .play-card-art { transition: filter .18s ease-out; }
+  #guide-body :is(.play-card-title, .play-suggestions > li > p) { transition: color .18s ease-out; }
+}
+
+#guide-body :is(.isolde-guide-note, .isolde-guide-empty) {
+  color: var(--muted);
+}
+
+#guide-body .isolde-guide-location {
+  padding: .5rem .7rem;
+  border-inline-start: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+#guide-body .isolde-guide-section .isolde-guide-location + p {
+  margin-block-start: .75rem;
+}
+
+#guide-body .isolde-guide-rows {
+  --guide-row-label: 8rem;
+  margin: .35rem 0 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+#guide-body .isolde-guide-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, var(--guide-row-label)) minmax(0, 1fr);
+  gap: .75rem;
+  padding: .42rem 0;
+  border-block-end: 1px solid var(--rule);
+}
+
+#guide-body .isolde-guide-rows dt {
+  color: var(--muted);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+#guide-body .isolde-guide-rows dd {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+#guide-body .isolde-guide-models {
+  --guide-row-label: 11.5rem;
+}
+
+#guide-body .isolde-guide-fields {
+  --guide-row-label: 13rem;
+}
+
+#guide-body .isolde-guide-models dd { color: var(--ink); }
+
+#guide-body [aria-labelledby="isolde-guide-platform-elyn"] .isolde-guide-models dd p:first-child {
+  color: var(--muted);
+}
+
+#guide-body .isolde-guide-rows + .isolde-guide-note {
+  margin-block-start: .55rem;
+}
+
+#guide-body .isolde-guide-commands code {
+  font: inherit;
+  font-family: var(--body);
+  color: var(--accent);
+}
+
+#guide-body .isolde-model-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 6px;
+}
+
+#guide-body .isolde-model-chip {
+  max-inline-size: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--wash);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+#guide-body .isolde-model-arrow {
+  flex: 0 0 auto;
+  color: var(--accent);
+  line-height: 1;
+}
+
+#guide-body .isolde-guide-section :is(.isolde-model-separate, .isolde-model-flow + p),
+#guide-body .isolde-guide-section .isolde-guide-rows dd div + p {
+  margin-block-start: .4rem;
+}
+
+#guide-body .isolde-model-separate { color: var(--muted); }
+
+#guide-body .isolde-guide-copy {
+  padding: .7rem .85rem;
+  border: 1px solid var(--rule);
+}
+
+#guide-body .isolde-guide-code {
+  margin: .45rem 0 0;
+  padding: .65rem 0 0;
+  border-block-start: 1px solid var(--rule);
+  font: 400 .88rem/1.65 "Consolas", "Menlo", var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+#guide-body .isolde-guide-copy-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+#guide-body .isolde-guide-copy-heading .isolde-guide-subtitle { margin: 0; }
+#guide-body .isolde-guide-copy-heading button { flex: none; white-space: nowrap; }
+
+#guide-body .isolde-guide-preview a {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  #guide-body .isolde-guide-section:has(> .isolde-guide-subtitle) > :is(p, dl),
+  #guide-body .source-group:has(> h4) > p {
+    margin-inline-start: .5rem;
+  }
+
+  #guide-body :is(.isolde-guide-models, .isolde-guide-fields) > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .12rem;
+  }
+
+  #guide-body .isolde-guide-rows {
+    --guide-row-label: 6.25rem;
+  }
+}
+
+/* Recommended settings use route, group and field levels within the platform panel. */
+#guide-body .isolde-settings-panel {
+  --settings-inset: clamp(.55rem, 1.15vw, 1rem);
+  --settings-body-inset: clamp(.4rem, .8vw, .75rem);
+}
+
+#guide-body .isolde-settings-route + .isolde-settings-route { margin-block-start: 1.9rem; }
+
+#guide-body .isolde-settings-route-title {
+  margin: 0 0 .85rem;
+  padding-block-end: .45rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--accent);
+  font: 400 1.12rem/1.45 "KookminUniversitySunggokSerif", var(--body);
+}
+#guide-body .isolde-settings-route-title > span { color: var(--muted); }
+
+#guide-body .isolde-settings-route > .isolde-guide-section {
+  margin-inline-start: var(--settings-inset);
+}
+
+#guide-body .isolde-settings-panel .isolde-guide-section + .isolde-guide-section {
+  border-block-start: 1px solid var(--hairline);
+  margin-block-start: 1.1rem;
+  padding-block-start: .9rem;
+}
+
+#guide-body .isolde-settings-panel .isolde-guide-section > .isolde-guide-subtitle {
+  margin: 0 0 .35rem;
+  color: var(--ink);
+  font: 400 1.08rem/1.45 "KookminUniversitySunggokSerif", var(--body);
+}
+
+#guide-body .isolde-settings-panel .isolde-guide-section > :is(p, dl) {
+  margin-inline-start: var(--settings-body-inset);
+}
+
+#guide-body .isolde-settings-panel .isolde-guide-rows {
+  margin-block: 0;
+  border-block-start: 0;
+}
+#guide-body .isolde-settings-panel .isolde-guide-rows > div {
+  padding-block: .32rem;
+  border-block-end: 0;
+}
+#guide-body .isolde-settings-panel .isolde-guide-rows > div + div {
+  border-block-start: 1px solid var(--hairline);
+}
+#guide-body .isolde-settings-panel .isolde-guide-rows + p { margin-block-start: .55rem; }

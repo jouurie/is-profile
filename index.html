@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>캐릭터 소개</title>
+  <link rel="icon" type="image/webp" sizes="16x16" href="https://cdn.imgchest.com/files/1372c04a268d.webp">
+  <link rel="icon" type="image/webp" sizes="32x32" href="https://cdn.imgchest.com/files/0d7da72112cb.webp">
+  <link rel="stylesheet" href="site.css?v=reader-frame-curse-20261126-7">
+  <link rel="stylesheet" href="details.css?v=story-panel-8">
+  <link rel="stylesheet" href="sigils/sigils.css">
+  <link rel="stylesheet" href="npc-catalog-preview-20261126.css?v=people-inset-1">
+  <link rel="stylesheet" href="music.css?v=tarot-music-20261126-1">
+  <link rel="stylesheet" href="guide-reader.css?v=card-light-6">
+  <link rel="stylesheet" href="motion.css?v=card-light-6">
+  <script src="character.js?v=reader-frame-curse-20261126-7" defer></script>
+  <script src="page-content.js?v=reader-frame-curse-20261126-7" defer></script>
+  <script src="profile-text.js?v=guide-label-2" defer></script>
+  <script src="guide-reader.js?v=copy-header-2" defer></script>
+  <script src="site.js?v=story-tarot-20261126-1" defer></script>
+  <script src="opening-reader.js?v=reader-frame-curse-20261126-7" defer></script>
+  <script src="ui-audio.js?v=kenney-1" defer></script>
+  <script src="music.js?v=reader-frame-curse-20261126-7" defer></script>
+  <script src="motion.js?v=motion-full-1" defer></script>
+<!-- isolde lettering study -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&amp;family=Noto+Sans+JP:wght@400&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&amp;text=%E2%8C%84&amp;display=swap">
+<link rel="stylesheet" href="type-and-art.css">
+<script>
+
+  document.documentElement.dataset.lettering =
+    new URLSearchParams(location.search).get("effects") === "off" ? "off" : "on";
+
+  function markIsoldeText(elementId, phrase, attribute) {
+    const element = document.getElementById(elementId);
+    if (!element || element.querySelector("[" + attribute + "]")) return;
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const start = node.data.indexOf(phrase);
+      if (start < 0) continue;
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, start + phrase.length);
+      const mark = document.createElement("span");
+      mark.setAttribute(attribute, "");
+      range.surroundContents(mark);
+      return;
+    }
+  }
+
+  function markIsoldePhrases() {
+    markIsoldeText("hero-quote", "“", "data-lettering-quote");
+    markIsoldeText("intro-hook", "‘마녀의 신부’", "data-study-term");
+  }
+
+  window.addEventListener("DOMContentLoaded", () => requestAnimationFrame(markIsoldePhrases), { once: true });
+  window.addEventListener("hashchange", () => requestAnimationFrame(markIsoldePhrases));
+
+</script>
+<!-- end isolde lettering study -->
+</head>
+<body data-view="home">
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="engraving-paper" color-interpolation-filters="sRGB">
+        <!-- Lift the blue in pale paper only. The colored inks remain visible. -->
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 .9 .5 0 -.40" result="paperMask"/>
+        <feComponentTransfer in="SourceGraphic" result="coolPaper">
+          <feFuncR type="linear" slope=".80"/>
+          <feFuncG type="linear" slope=".87"/>
+          <feFuncB type="linear" slope="1.09" intercept=".025"/>
+        </feComponentTransfer>
+        <feComposite in="coolPaper" in2="paperMask" operator="in"/>
+        <feComposite in2="SourceGraphic" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sigil-quill" viewBox="0 0 42 32">
+      <path d="M13 24c2-4 4-9 11-15 4-3 9-5 15-6-2 5-5 8-9 10l-4 .5 2 1c-3 4-8 6-13 7L11 27m2-3c7-8 14-13 23-18M12 25c-4 3-9 3-9 1s5-4 10-2c4 2 9 3 13 1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sigil-diamond" viewBox="0 0 42 32">
+      <path d="m21 4 11 12-11 12-11-12zM21 10l5 6-5 6-5-6z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="isolde-frame-corner" viewBox="0 0 22 22" fill="none" stroke="currentColor">
+      <path d="M0 22V0H22" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".6"/>
+      <path d="M3 18V9Q9 9 9 3H18M9 9L17 17M13 15L15 13" stroke-width=".85" vector-effect="non-scaling-stroke" opacity=".6"/>
+    </symbol>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <img id="character-art" alt="" fetchpriority="high">
+    <img id="home-background" alt="">
+    <div id="home-stars-floor" class="home-stars home-stars--floor"></div>
+    <div id="home-stars" class="home-stars"></div>
+    <img id="home-portrait" alt="" fetchpriority="high">
+  </div>
+  <div class="frame" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+    <svg class="frame-corner frame-corner--top-left" viewBox="0 0 22 22" focusable="false"><use href="#isolde-frame-corner"/></svg>
+    <svg class="frame-corner frame-corner--top-right" viewBox="0 0 22 22" focusable="false"><use href="#isolde-frame-corner"/></svg>
+    <svg class="frame-corner frame-corner--bottom-left" viewBox="0 0 22 22" focusable="false"><use href="#isolde-frame-corner"/></svg>
+    <svg class="frame-corner frame-corner--bottom-right" viewBox="0 0 22 22" focusable="false"><use href="#isolde-frame-corner"/></svg>
+  </div>
+
+  <header class="site-header" hidden>
+    <div class="brand-group">
+      <a class="brand" href="#home" aria-label="홈">
+        <svg class="brand-sigil" aria-hidden="true"><use id="brand-sigil" href="#sigil-quill"></use></svg>
+        <span id="brand-name" lang="en"></span>
+      </a>
+      <details class="other-characters" hidden>
+        <summary><span>캐릭터 목록</span><span class="current-character" lang="en"></span></summary>
+        <div class="other-list">
+          <a href="https://jouurie.github.io/">소개 페이지</a>
+          <a href="https://jouurie.github.io/ww-profile/">와이어트, 웨이드</a>
+          <a href="https://jouurie.github.io/ig-profile/">이결</a>
+          <a href="https://jouurie.github.io/cr-profile/">채린</a>
+          <a href="https://jouurie.github.io/sh-profile/">세혁</a>
+        </div>
+      </details>
+    </div>
+    <div class="menu">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-label">메뉴</span> <span class="menu-mark" aria-hidden="true"></span>
+      </button>
+      <nav id="site-menu" data-layout="branch" aria-label="페이지 메뉴" hidden>
+        <div class="atlas-art" aria-hidden="true"><img alt=""><img alt=""></div>
+        <div class="atlas-rail" aria-label="목적지 선택">
+        <a href="#home">홈</a>
+        <a href="#intro">첫 만남</a>
+        <a href="#profile">프로필</a>
+        <a href="#world">세계관</a>
+        <a href="#openings">도입부</a>
+        <a href="#people">주변 인물</a>
+        <a href="#guide">이용 가이드</a>
+        <a href="#music">플레이리스트</a>
+        </div>
+        <a class="atlas-destination" id="atlas-destination" href="#home" aria-label="홈 열기"><span></span><span class="plate-en" lang="en" aria-hidden="true"></span></a>
+        <svg class="atlas-wire" aria-hidden="true" focusable="false"><line/><path class="atlas-wire-trace" pathLength="100"/><circle r="2.5"/></svg>
+      </nav>
+    </div>
+  </header>
+
+  <main id="site-content">
+    <section class="hero" data-screen="home" aria-labelledby="hero-heading" hidden>
+      <div class="hero-copy">
+        <p id="hero-epithet" class="hero-epithet"></p>
+        <h1 id="hero-heading" tabindex="-1">
+          <span id="hero-latin" class="hero-latin" lang="en"></span>
+          <span id="hero-name" class="hero-name"></span>
+        </h1>
+        <blockquote id="hero-quote"></blockquote>
+        <div id="home-meta">
+          <div class="work-meta" id="work-meta" hidden>
+            <ul id="work-tags" aria-label="장르와 키워드"></ul>
+            <button class="tw-trigger" id="tw-open" type="button" aria-haspopup="dialog" aria-controls="tw-dialog" hidden>⚠ TW</button>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="line-action" href="#intro">첫 만남</a>
+          <details class="chat-picker">
+            <summary id="character-link" class="line-action">대화 시작하기 <span aria-hidden="true">⌄</span></summary>
+            <div class="chat-options">
+              <a id="chat-elyn" target="_blank" rel="noopener">엘린</a>
+              <button type="button" disabled>노디 <small>준비 중</small></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading" data-screen="intro" aria-labelledby="intro-heading" hidden>
+      <div class="reading-content">
+        <h1 id="intro-heading" tabindex="-1">첫 만남</h1>
+        <div class="intro-layout">
+          <article>
+            <p class="profile-lead" id="intro-hook" hidden></p>
+            <div class="prose" id="intro-copy"></div>
+          </article>
+          <figure class="intro-plate" data-illustration-edge>
+            <img src="https://cdn.imgchest.com/files/3048326adfc3.webp" alt="빗속 돌 아치 아래, 은발의 마녀 이졸데가 검은 장갑을 낀 손으로 동행 여성의 손목에 새겨진 판결흔을 살핀다." width="1774" height="887" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading" data-screen="profile" aria-labelledby="profile-heading" hidden>
+      <div class="reading-content">
+        <h1 id="profile-heading" tabindex="-1">프로필</h1>
+        <div class="topic-navigation profile-navigation" id="profile-tabs" role="tablist" aria-label="프로필 항목"></div>
+        <div class="profile-record">
+          <div class="profile-portrait" data-illustration-edge aria-hidden="true" hidden><img alt=""></div>
+          <article class="topic-panel" id="profile-panel" role="tabpanel" tabindex="0">
+            <h2 id="profile-title"></h2>
+            <div class="prose" id="profile-body"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading" data-screen="world" aria-labelledby="world-heading" hidden>
+      <div class="reading-content">
+        <h1 id="world-heading" tabindex="-1">세계관</h1>
+        <div class="world-intro">
+          <div class="prose" id="world-copy"></div>
+          <div class="world-plate" data-illustration-edge><img id="world-art" hidden alt=""><i class="plate-rain" aria-hidden="true"></i></div>
+        </div>
+        <section class="chapter-group" id="world-terms" aria-labelledby="world-terms-heading" hidden>
+          <h2 id="world-terms-heading">세계관 사전</h2>
+          <div class="chapter-spread">
+            <div class="chapter-index">
+              <ul class="chapter-list" id="world-terms-list"></ul>
+              <select class="chapter-select" id="world-terms-select" aria-label="용어 선택" aria-controls="world-term"></select>
+            </div>
+            <article class="chapter-entry" id="world-term" aria-labelledby="world-term-title">
+              <h3 id="world-term-title"></h3>
+              <div class="world-term-art" id="world-term-frame" hidden>
+                <img id="world-term-art" width="256" height="256" loading="lazy" alt="" hidden>
+              </div>
+              <div class="prose" id="world-term-copy"></div>
+            </article>
+          </div>
+        </section>
+        <section class="chapter-group" id="world-story-topics" aria-labelledby="world-story-topics-heading" hidden>
+          <h2 id="world-story-topics-heading">진행 소재</h2>
+          <div id="world-story-topics-copy"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="reading" data-screen="openings" aria-labelledby="openings-heading" hidden>
+      <div class="reading-content">
+        <h1 id="openings-heading" tabindex="-1">도입부</h1>
+        <nav class="opening-gallery" aria-label="도입부 선택">
+          <button type="button" data-step="-1" aria-controls="opening-list" aria-label="이전 도입부"><svg aria-hidden="true" focusable="false" viewBox="0 0 44 24" fill="none"><path d="M6 12h31M25 4l13 8-13 8 5-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 12 3-2 3 2-3 2z" fill="currentColor"/></svg></button>
+          <ol id="opening-list"></ol>
+          <button type="button" data-step="1" aria-controls="opening-list" aria-label="다음 도입부"><svg aria-hidden="true" focusable="false" viewBox="0 0 44 24" fill="none"><path d="M6 12h31M25 4l13 8-13 8 5-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 12 3-2 3 2-3 2z" fill="currentColor"/></svg></button>
+        </nav>
+        <article id="opening-entry" aria-labelledby="opening-title">
+          <h2 id="opening-title" class="folio-sr" aria-live="polite"></h2>
+          <div class="folio-controls">
+            <span id="opening-position" aria-hidden="true"></span>
+            <button id="opening-read-button" class="line-action reader-trigger" type="button" aria-haspopup="dialog" aria-controls="opening-reader">전문 보기 <span aria-hidden="true">↗</span></button>
+          </div>
+          <section id="opening-extra" aria-labelledby="opening-extra-title">
+            <h3 id="opening-extra-title">사건 정보</h3>
+            <div class="folio-notes">
+              <p class="prose" id="opening-copy"></p>
+              <p class="prose" id="opening-dialogue" hidden></p>
+              <dl class="entry-facts opening-notes" id="opening-notes" hidden>
+              <div><dt>장소</dt><dd id="opening-place"></dd></div>
+              <div><dt>첫 단서</dt><dd id="opening-clue"></dd></div>
+              <div id="opening-premise-row" hidden><dt>사건 개요</dt><dd id="opening-premise"></dd></div>
+              </dl>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="reading" data-screen="people" aria-labelledby="people-heading" hidden>
+      <div class="reading-content">
+        <h1 id="people-heading" tabindex="-1">주변 인물</h1>
+        <div class="prose people-intro" id="people-intro" hidden></div>
+        <div class="chapter-spread" id="people-directory" hidden>
+          <div class="chapter-index">
+            <h2 id="people-directory-heading">인물 선택</h2>
+            <ul class="chapter-list" id="people-list" aria-labelledby="people-directory-heading"></ul>
+            <div class="people-picker">
+              <span class="witch-sigil" id="people-picker-sigil" aria-hidden="true"></span>
+              <select class="chapter-select" id="people-select" aria-label="인물 선택" aria-controls="person-entry"></select>
+            </div>
+          </div>
+          <article class="chapter-entry person-entry" id="person-entry" aria-labelledby="person-title">
+            <h2 id="person-title"></h2>
+            <p class="person-role" id="person-role"></p>
+            <button type="button" id="person-portrait-button" aria-haspopup="dialog" aria-controls="person-portrait-dialog" hidden>
+              <img id="person-plate" width="448" height="672" loading="lazy" decoding="async" alt="">
+              <img id="person-preview" width="416" height="608" sizes="(max-width: 48rem) min(58vw, 15rem), (min-width: 60rem) clamp(13rem, 30vh, 27rem), 160px" decoding="async" alt="">
+            </button>
+            <div class="prose" id="person-copy"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading" data-screen="guide" aria-labelledby="guide-heading" hidden>
+      <div class="reading-content">
+        <h1 id="guide-heading" tabindex="-1">이용 가이드</h1>
+        <div class="topic-navigation guide-navigation" id="guide-tabs" role="tablist" aria-label="이용 가이드 항목"></div>
+        <article class="topic-panel" id="guide-panel" role="tabpanel">
+          <h2 id="guide-title"></h2>
+          <div class="isolde-guide-platform-tabs" id="guide-platform-tabs" role="tablist" hidden></div>
+          <div class="prose" id="guide-body" role="region" aria-labelledby="guide-title" tabindex="0"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reading" data-screen="music" aria-labelledby="music-heading" hidden>
+      <div class="reading-content">
+        <h1 id="music-heading" tabindex="-1">플레이리스트</h1>
+        <div id="music-player"></div>
+        <ol class="track-list" id="track-list"></ol>
+      </div>
+    </section>
+
+    <p class="load-notice" id="data-error" hidden>소개를 불러오지 못했습니다. 새로고침해 주세요.</p>
+    <noscript><p class="load-notice">이 소개를 보려면 JavaScript를 사용하도록 설정해 주세요.</p></noscript>
+  </main>
+  <footer class="site-footer" id="site-footer" hidden>
+    <nav class="section-nav" aria-label="이전·다음 섹션">
+      <a class="section-nav-link section-nav-link--previous" rel="prev" hidden>
+        <svg aria-hidden="true" focusable="false"><use href="#arrow"></use></svg>
+        <span></span>
+      </a>
+      <p class="section-nav-current" aria-current="page">
+        <svg aria-hidden="true" focusable="false"><use href="#sigil-diamond"></use></svg>
+        <span></span>
+      </p>
+      <a class="section-nav-link section-nav-link--next" rel="next" hidden>
+        <span></span>
+        <svg aria-hidden="true" focusable="false"><use href="#arrow"></use></svg>
+      </a>
+    </nav>
+  </footer>
+  <div id="music-engine" aria-hidden="true" inert></div>
+  <dialog id="tw-dialog" aria-labelledby="tw-heading">
+    <div class="tw-header"><h2 id="tw-heading">TW · 콘텐츠 주의</h2><form method="dialog"><button type="submit" autofocus>닫기</button></form></div>
+    <p id="tw-copy"></p>
+  </dialog>
+  <dialog class="reading-dialog" id="person-portrait-dialog" aria-labelledby="person-portrait-dialog-title" closedby="any">
+    <header class="dialog-header">
+      <h2 id="person-portrait-dialog-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </header>
+    <img id="person-portrait-original" width="832" height="1216" alt="">
+  </dialog>
+</body>
+</html>
