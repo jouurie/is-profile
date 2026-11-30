@@ -659,24 +659,28 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .is-guide-folder > details[open]::details-content { display: contents; }
 .isolde-nody .is-guide-folder > details:not([open])::details-content { display: none; }
 #site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel,
-#site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
+#site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after,
+#site-content.isolde-nody .is-profile-topics > details > .topic-panel,
+#site-content.isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
   order: 1;
   box-sizing: border-box;
   min-block-size: 0;
-  block-size: var(--is-guide-panel-size);
+  block-size: var(--is-guide-panel-size, clamp(14rem, 38svh, 21rem));
   margin-block-start: .85rem;
   padding: clamp(.8rem, 2vw, 1.2rem);
   border: 1px solid var(--rule);
   background: linear-gradient(var(--wash), var(--wash)) var(--night);
 }
-#site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel {
+#site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel,
+#site-content.isolde-nody .is-profile-topics > details > .topic-panel {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   scrollbar-width: auto;
   scrollbar-color: var(--accent) var(--rule);
 }
-#site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
+#site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after,
+#site-content.isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
   content: "위에서 항목을 선택하면 여기에 안내가 표시됩니다.";
   color: var(--muted);
   font: 500 1rem/1.55 var(--korean);
@@ -951,26 +955,7 @@ html #site-content.isolde-nody #is-music h1 {
 }
 
 
-/* Keep the next section anchored while readers switch or close a selection. */
-#site-content.isolde-nody {
-  --is-reader-panel-size: clamp(16rem, 52svh, 33rem);
-}
-
 @supports selector(details::details-content) {
-  .isolde-nody .is-profile-topics > details > .topic-panel {
-    box-sizing: border-box;
-    min-block-size: 0;
-    block-size: var(--is-reader-panel-size);
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-  }
-
-  .isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
-    content: "";
-    order: 1;
-    block-size: var(--is-reader-panel-size);
-  }
-
   .isolde-nody .is-opening-gallery:has(> details[open]) > details:not([open])::details-content {
     display: contents;
     content-visibility: visible;
