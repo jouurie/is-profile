@@ -11,6 +11,9 @@ body #site-content.isolde-nody {
   --is-content-width: 70rem;
   --is-gutter: clamp(1.15rem, 6vw, 4.65rem);
   --is-section-space: clamp(2.1rem, 5vw, 4.4rem);
+  --is-reading-title-size: clamp(1.55rem, 3vw, 2rem);
+  --is-subtitle-size: clamp(1.125rem, 2vw, 1.35rem);
+  --is-group-space: clamp(1.35rem, 3vw, 2rem);
   position: relative;
   display: block;
   width: 100%;
@@ -23,6 +26,14 @@ body #site-content.isolde-nody {
   cursor: auto;
   background: var(--night);
   color: var(--ink);
+}
+
+#site-content.isolde-nody > .frame {
+  position: absolute;
+  z-index: 2;
+  inset: var(--edge);
+  margin: 0;
+  pointer-events: none;
 }
 
 .isolde-nody summary {
@@ -48,6 +59,7 @@ body #site-content.isolde-nody > .reading {
 }
 
 body #site-content.isolde-nody > .reading > .reading-content {
+  container: nody-reading / inline-size;
   display: block;
   width: min(100%, var(--is-content-width));
   height: auto;
@@ -60,6 +72,8 @@ body #site-content.isolde-nody > .reading > .reading-content {
 #site-content.isolde-nody > .reading h1 {
   width: fit-content;
   max-width: 100%;
+  margin-block-end: clamp(.85rem, 2vw, 1.2rem);
+  font-size: var(--is-reading-title-size);
 }
 
 #site-content.isolde-nody > .reading h1::after { content: none; }
@@ -163,7 +177,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .is-intro-heading {
   color: var(--ink);
   font-family: "ElegantSerif", var(--body);
-  font-size: clamp(1.65rem, 4.35vw, 3.15rem);
+  font-size: var(--is-reading-title-size);
   font-weight: 500;
   line-height: 1.22;
 }
@@ -216,10 +230,11 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody :is(.is-topics, .is-opening-gallery) details { min-width: 0; }
 .isolde-nody .is-topics details[name] > summary {
   min-height: 2.75rem;
-  padding: .65rem .75rem;
+  padding: .55rem .75rem;
   border-block-end: 1px solid var(--is-folder-rule);
   color: var(--muted);
-  font: 500 var(--copy-size)/1.38 var(--korean);
+  font: 500 1rem/1.38 var(--korean);
+  word-break: keep-all;
 }
 .isolde-nody .is-topics details[name] > summary:hover,
 .isolde-nody .is-topics details[name][open] > summary {
@@ -278,26 +293,78 @@ body #site-content.isolde-nody > .reading > .reading-content {
   background: none;
   mask: none;
 }
-.isolde-nody .witch-sigil img { width: 100%; height: 100%; object-fit: contain; }
+.isolde-nody .witch-sigil[data-sigil]:has(> svg)::before { content: none; }
+.isolde-nody .witch-sigil[data-sigil] > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
-.isolde-nody #world-story-topics-copy { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#site-content.isolde-nody #is-world :is(#world-terms, #world-story-topics) {
+  margin-block-start: var(--is-group-space);
+  padding-block-start: .85rem;
+}
+#site-content.isolde-nody #is-world .chapter-group > h2 {
+  margin-block-end: .65rem;
+  font-size: var(--is-subtitle-size);
+}
+#site-content.isolde-nody #world-story-topics-copy {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+}
+@container nody-reading (min-width: 30rem) {
+  #site-content.isolde-nody #world-story-topics-copy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container nody-reading (min-width: 46rem) {
+  #site-content.isolde-nody #world-story-topics-copy { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 .isolde-nody #world-story-topics-copy > details {
   --story-art-light: .77;
   display: grid;
+  align-self: start;
 }
-.isolde-nody .world-story-topic-card > summary.world-story-topic-front { height: 100%; }
+.isolde-nody .world-story-topic-card > summary.world-story-topic-front {
+  height: auto;
+  min-inline-size: 0;
+  aspect-ratio: 2 / 3;
+  align-self: start;
+}
 .isolde-nody .world-story-topic-card::details-content { display: contents; }
+.isolde-nody .world-story-topic-card:not([open])::details-content { display: none; }
 .isolde-nody .world-story-topic-card > .world-story-topic-back {
   visibility: hidden;
-  overflow: auto;
   pointer-events: none;
 }
+.isolde-nody .world-story-topic-card[open] { aspect-ratio: auto; }
 .isolde-nody .world-story-topic-card[open] > .world-story-topic-back {
   visibility: visible;
   transform: translateY(0);
   border-color: var(--accent);
+  padding: .65rem;
+  font-size: .9375rem;
+  line-height: 1.5;
+  overflow: visible;
+  word-break: keep-all;
 }
-.isolde-nody .world-story-topic-card[open] > summary { z-index: 1; background: transparent; }
+#site-content.isolde-nody #world-story-topics .world-story-topic-back p {
+  font-size: inherit;
+  line-height: inherit;
+  word-break: inherit;
+}
+.isolde-nody .world-story-topic-card[open] > summary {
+  z-index: 1;
+  height: 100%;
+  aspect-ratio: auto;
+  align-self: stretch;
+  background: transparent;
+}
+.isolde-nody .world-story-topic-card[open]::before {
+  content: "";
+  grid-area: 1 / 1;
+  aspect-ratio: 2 / 3;
+  align-self: start;
+  pointer-events: none;
+}
 .isolde-nody .world-story-topic-card[open] > summary > *,
 .isolde-nody .world-story-topic-card[open] > summary::before { visibility: hidden; }
 .isolde-nody .world-story-topic-card[open] > .world-story-topic-back { z-index: 2; }
@@ -390,28 +457,63 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .opening-entry { grid-row: 2; grid-column: 1 / -1; padding-block-start: .95rem; }
 .isolde-nody .opening-entry .prose { white-space: pre-line; }
 
-.isolde-nody .is-guide-folder + .is-guide-folder { margin-block-start: .95rem; }
-.isolde-nody #guide-body.is-guide-topics { display: flex; flex-direction: column; }
+#site-content.isolde-nody #guide-body.is-guide-topics {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
 .isolde-nody .is-guide-folder,
 .isolde-nody .is-guide-folder > details,
 .isolde-nody .is-guide-folder > details[open]::details-content { display: contents; }
 .isolde-nody .is-guide-folder > details:not([open])::details-content { display: none; }
-.isolde-nody .is-guide-folder > details > .is-guide-panel {
+#site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel {
   order: 1;
-  margin-block-start: clamp(.85rem, 3vw, 1.7rem);
-  padding: clamp(.8rem, 2.4vw, 1.6rem) 0 0;
+  margin-block-start: var(--is-group-space);
+  padding: 0;
   border: 0;
 }
-.isolde-nody .is-guide-folder > .is-folder-label {
-  margin: .78rem .75rem .3rem;
+#site-content.isolde-nody #guide-body .is-guide-folder > .is-folder-label {
+  margin: .8rem .75rem .25rem;
   color: var(--muted);
-  font-size: var(--note-size);
+  font-size: .9375rem;
+  line-height: 1.4;
 }
-.isolde-nody .is-guide-panel .isolde-guide-platform-panel {
+#site-content.isolde-nody #guide-body .is-guide-panel > h2 {
+  margin-block-end: .65rem;
+  font-size: var(--is-subtitle-size);
+}
+#site-content.isolde-nody #guide-body .is-guide-panel .isolde-guide-platform-panel {
   height: auto;
+  max-block-size: none;
   overflow: visible;
-  padding: clamp(.75rem, 2vw, 1.12rem);
+  scrollbar-gutter: auto;
+  padding: clamp(.8rem, 2vw, 1.2rem);
   border: 1px solid var(--rule);
+}
+#site-content.isolde-nody #guide-body :is(.isolde-guide-subtitle, .isolde-settings-route-title, .play-card-title) {
+  font-size: 1rem;
+}
+#site-content.isolde-nody #guide-body .isolde-guide-section + .isolde-guide-section {
+  margin-block-start: .9rem;
+  padding-block-start: .8rem;
+}
+#site-content.isolde-nody #guide-body .isolde-guide-list:not(.play-suggestions) {
+  padding-inline-start: 1.2em;
+  line-height: 1.58;
+}
+#site-content.isolde-nody #guide-body .isolde-guide-list:not(.play-suggestions) li + li { margin-block-start: .35em; }
+#site-content.isolde-nody #guide-body .isolde-guide-section :is(p, li, dd) {
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+#site-content.isolde-nody #guide-body .play-suggestions { padding: 0; }
+#site-content.isolde-nody #guide-body .play-card-toggle { padding: .55rem .7rem .3rem; }
+#site-content.isolde-nody #guide-body .play-suggestions > li > p {
+  padding: .35rem .7rem .65rem;
+  font-size: .9375rem;
+  line-height: 1.55;
 }
 .isolde-nody .is-guide-panel .play-suggestions > li { cursor: auto; }
 @media (hover: hover) {
@@ -466,13 +568,14 @@ html #site-content.isolde-nody #is-music h1 {
   border: 0;
   border-block-end: 1px solid color-mix(in srgb, var(--accent) 68%, var(--night));
   min-width: 0;
-  font: 600 clamp(1rem, 3.1vw, 1.52rem)/1.28 var(--serif);
+  font: 600 16px/1.4 var(--serif);
 }
 .isolde-nody #track-list.is-track-list > li::before { content: counter(is-track, decimal-leading-zero) "."; color: var(--accent); }
-.isolde-nody .is-track-title { min-width: 0; overflow-wrap: anywhere; }
+.isolde-nody .is-track-title { min-width: 0; overflow-wrap: break-word; }
+.isolde-nody .is-track-title .is-track-ja[lang="ja"] { font-family: "Noto Serif JP", serif; font-weight: 400; }
 
-@media (min-width: 46rem) {
-  .isolde-nody #guide-body.is-guide-topics {
+@container nody-reading (min-width: 40rem) {
+  #site-content.isolde-nody #guide-body.is-guide-topics {
     display: grid;
     grid-template-columns: repeat(4,minmax(0,1fr));
     grid-template-rows: auto repeat(5,auto) minmax(0,1fr);
@@ -483,6 +586,9 @@ html #site-content.isolde-nody #is-music h1 {
   .isolde-nody .is-guide-folder > details > summary { grid-column: var(--is-folder); }
   .isolde-nody .is-guide-folder > details > summary { grid-row: var(--is-topic); }
   .isolde-nody .is-guide-folder > details > .is-guide-panel { grid-area: 7 / 1 / auto / -1; }
+}
+
+@media (min-width: 46rem) {
   .isolde-nody .is-chapter {
     display: grid;
     grid-auto-flow: row;
@@ -503,7 +609,6 @@ html #site-content.isolde-nody #is-music h1 {
 }
 
 @media (max-width: 45.99rem) {
-  .isolde-nody #world-story-topics-copy { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .isolde-nody .is-home-scene > #home-portrait { width: 100%; }
   .isolde-nody .is-home-scene::after {
     background: linear-gradient(0deg, var(--night), rgb(16 16 22 / .68) 30%, transparent 75%);
