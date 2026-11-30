@@ -15,7 +15,7 @@ body #site-content.isolde-nody {
   --is-subtitle-size: clamp(1.125rem, 2vw, 1.35rem);
   --is-group-space: clamp(1.35rem, 3vw, 2rem);
   position: relative;
-  display: block;
+  display: flow-root;
   width: 100%;
   max-width: none;
   height: auto;
