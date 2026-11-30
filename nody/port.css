@@ -170,9 +170,45 @@ body #site-content.isolde-nody > .reading > .reading-content {
 }
 
 .isolde-nody .work-meta { position: relative; }
-.isolde-nody .work-meta:has(.is-tw[open]) .is-tw { flex-basis: 100%; width: 100%; }
 .isolde-nody .is-tw > summary { width: max-content; }
-.isolde-nody .is-tw > p { margin: .8rem 0 0; max-width: 65ch; }
+.isolde-nody .is-tw > #tw-copy {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 0;
+  inset-block-end: calc(100% + .5rem);
+  width: min(100%, 30rem);
+  max-height: min(16rem, 55dvh);
+  box-sizing: border-box;
+  margin: 0;
+  padding: .8rem 1rem;
+  overflow: auto;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  background: var(--night);
+}
+.isolde-nody .is-bookmark-target {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+.isolde-nody .is-guide-url { overflow-wrap: anywhere; user-select: all; }
+.isolde-nody #guide-body.is-guide-topics { position: relative; }
+.isolde-nody #guide-body .is-bookmark-target {
+  inset-inline-start: 0;
+  inset-block-end: calc(var(--is-reader-panel-size) - 1px);
+}
+.isolde-nody label:is(.guide-reference, .entry-related) {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.isolde-nody label[for^="read-is-"],
+.isolde-nody:has(details[open] > #is-person-0) label[for="jump-is-person-0"],
+.isolde-nody:has(details[open] > #is-term-10) label[for="jump-is-term-10"] { display: none; }
+.isolde-nody:has(details[open] > #is-person-0) label[for="read-is-person-0"],
+.isolde-nody:has(details[open] > #is-term-10) label[for="read-is-term-10"] { display: inline; }
 
 .isolde-nody .is-intro-heading {
   color: var(--ink);
@@ -273,31 +309,105 @@ body #site-content.isolde-nody > .reading > .reading-content {
 }
 .isolde-nody .is-chapter .chapter-entry { display: flow-root; }
 .isolde-nody .is-chapter .chapter-entry > h3 { color: var(--muted); }
-.isolde-nody .is-people .chapter-entry {
+#site-content.isolde-nody #is-people .people-intro {
+  margin-block-end: clamp(1.25rem, 3vw, 1.85rem);
+}
+.isolde-nody .is-people-directory {
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: .9rem;
+}
+.isolde-nody .is-people-directory > h2 { margin-block: 0 .75rem; }
+.isolde-nody .is-people { border-block-start: 0; }
+.isolde-nody .is-people > details[name="is-person"] > summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.isolde-nody .is-people > details[name="is-person"] > summary::after { content: none; }
+.isolde-nody .is-people .person-entry {
   display: grid;
   grid-template-columns: minmax(6rem, 27%) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: max-content max-content minmax(0, 1fr);
   gap: .15rem clamp(.65rem, 3vw, 1.8rem);
   align-content: start;
 }
-.isolde-nody .is-people .person-entry > h2 { grid-area: 1 / 2; margin: 0; display: flex; align-items: start; gap: .4em; }
-.isolde-nody .is-people .person-entry > .person-role { grid-area: 2 / 2; margin: .34rem 0; }
-.isolde-nody .is-people .person-entry > .is-zoom { grid-area: 1 / 1 / 4; }
-.isolde-nody .is-people .person-entry > .prose { grid-area: 3 / 2; }
-.isolde-nody .witch-sigil {
-  vertical-align: middle;
+.isolde-nody .is-people .person-entry > h2 { grid-area: 1 / 2; margin: 0; display: flex; align-items: center; gap: .4em; }
+.isolde-nody .is-people .person-entry > .person-role { grid-area: 2 / 2; margin: .1rem 0 .4rem; }
+.isolde-nody .is-people .person-entry > .is-zoom { grid-area: 1 / 1 / 4; align-self: start; }
+.isolde-nody .is-people .person-entry > .prose { grid-area: 3 / 2; margin-block-start: 0; }
+.isolde-nody .is-people .person-entry > .prose > :first-child { margin-block-start: 0; }
+.isolde-nody .is-people .witch-sigil {
   display: inline-grid;
-  width: 1.15em;
-  height: 1.15em;
-  margin-inline-end: .36em;
+  width: 1.75em;
+  height: auto;
+  aspect-ratio: 42 / 32;
+  color: var(--accent);
   background: none;
   mask: none;
 }
-.isolde-nody .witch-sigil[data-sigil]:has(> svg)::before { content: none; }
-.isolde-nody .witch-sigil[data-sigil] > svg {
+.isolde-nody .is-people .person-title-sigil { width: 1.25em; }
+.isolde-nody .is-people .witch-sigil[data-sigil]:has(> svg)::before { content: none; }
+.isolde-nody .is-people .witch-sigil[data-sigil] > svg {
   display: block;
   width: 100%;
   height: 100%;
+  stroke-width: 1.8;
+}
+
+.isolde-nody .is-people .is-zoom > summary { position: relative; }
+.isolde-nody .is-people .is-person-portrait-color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 340ms ease-in-out;
+}
+@media (any-hover: hover) {
+  .isolde-nody .is-people .is-zoom > summary:hover .is-person-portrait-color { opacity: 1; }
+}
+
+@supports selector(details::details-content) {
+  .isolde-nody .is-chapter.is-people {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    grid-template-rows: repeat(6, minmax(2.75rem, max-content)) auto;
+    gap: .25rem .75rem;
+    align-items: stretch;
+  }
+  .isolde-nody .is-chapter.is-people > details[name="is-person"],
+  .isolde-nody .is-chapter.is-people > details[name="is-person"]::details-content {
+    display: contents;
+    content-visibility: visible;
+  }
+  .isolde-nody .is-chapter.is-people > details[name="is-person"] > summary { grid-column: 1; }
+  .isolde-nody .is-chapter.is-people > details[name="is-person"][open] > summary {
+    pointer-events: none;
+  }
+  .isolde-nody .is-chapter.is-people > details[name="is-person"] > .person-entry {
+    grid-area: 7 / 1 / auto / -1;
+    margin: .4rem 0 0;
+  }
+  /* Every panel contributes to the shared area even while its contents are hidden. */
+  .isolde-nody .is-chapter.is-people > details[name="is-person"]:not([open]) > .person-entry {
+    visibility: hidden;
+  }
+  @container nody-reading (18rem <= width < 43rem) {
+    .isolde-nody .is-chapter.is-people {
+      grid-template-columns: repeat(2, minmax(0, 14rem)) minmax(0, 1fr);
+      grid-template-rows: repeat(3, minmax(2.75rem, max-content)) auto;
+    }
+    .isolde-nody .is-chapter.is-people > details[name="is-person"]:nth-child(even) > summary { grid-column: 2; }
+    .isolde-nody .is-chapter.is-people > details[name="is-person"] > .person-entry { grid-row: 4; }
+  }
+  @container nody-reading (width >= 43rem) {
+    .isolde-nody .is-chapter.is-people > details[name="is-person"] > .person-entry {
+      grid-area: 1 / 2 / -1;
+      margin: 0 0 0 .5rem;
+    }
+  }
 }
 
 #site-content.isolde-nody #is-world :is(#world-terms, #world-story-topics) {
@@ -605,7 +715,6 @@ html #site-content.isolde-nody #is-music h1 {
     margin-inline-start: 1.25rem;
     padding-block-start: .82rem;
   }
-  .isolde-nody .is-chapter.is-people > details > .chapter-entry { grid-row-end: span 6; }
 }
 
 @media (max-width: 45.99rem) {
@@ -613,12 +722,112 @@ html #site-content.isolde-nody #is-music h1 {
   .isolde-nody .is-home-scene::after {
     background: linear-gradient(0deg, var(--night), rgb(16 16 22 / .68) 30%, transparent 75%);
   }
-  .isolde-nody .is-people .person-entry { grid-template-columns: minmax(5rem, 36%) minmax(0,1fr); }
-  .isolde-nody .is-people .person-entry > .prose { grid-area: 4 / 1 / auto / -1; margin-block-start: .55rem; }
+  .isolde-nody .is-people .person-entry {
+    grid-template-columns: minmax(5rem, 36%) minmax(0, 1fr);
+    grid-template-rows: auto max-content max-content;
+  }
+  .isolde-nody .is-people .person-entry > h2 { align-self: end; }
+  .isolde-nody .is-people .person-entry > .is-zoom { grid-row-end: 3; }
+  .isolde-nody .is-people .person-entry > .prose { grid-area: 3 / 1 / auto / -1; margin-block-start: .35rem; }
   #site-content.isolde-nody .is-opening-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .28rem; }
   #site-content.isolde-nody .is-opening-gallery:has(> details[open]) {
     grid-template-columns: minmax(2.25rem,1fr) minmax(0,4.6fr) minmax(2.25rem,1fr);
   }
   .isolde-nody .is-opening-gallery summary { min-height: 2.75rem; }
   .isolde-nody .is-opening-gallery summary > span:last-child { padding: .26rem; font-size: .74rem; }
+}
+
+/* Keep the disclosure controls and the selected panel in independent rows. */
+@supports selector(details::details-content) {
+  .isolde-nody .is-profile-topics {
+    display: flex;
+    flex-direction: column;
+  }
+  .isolde-nody .is-profile-topics > details,
+  .isolde-nody .is-profile-topics > details[open]::details-content,
+  .isolde-nody .is-chapter:not(.is-people) > details,
+  .isolde-nody .is-chapter:not(.is-people) > details::details-content {
+    display: contents;
+  }
+  .isolde-nody .is-profile-topics > details:not([open])::details-content { display: none; }
+  .isolde-nody .is-profile-topics > details > .topic-panel {
+    order: 1;
+  }
+
+  .isolde-nody .is-chapter:not(.is-people) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(11, minmax(2.75rem, max-content)) 1fr;
+  }
+  .isolde-nody .is-chapter:not(.is-people) > details > summary {
+    grid-column: 1;
+    inline-size: min(100%, 19rem);
+  }
+  .isolde-nody .is-chapter:not(.is-people) > details > .chapter-entry { grid-area: 12 / 1; }
+
+  /* Size the shared panel row from all entries, including when all are closed. */
+  .isolde-nody .is-chapter:not(.is-people) > details:not([open])::details-content {
+    display: contents;
+    content-visibility: visible;
+  }
+  .isolde-nody .is-chapter:not(.is-people) > details:not([open]) > .chapter-entry {
+    visibility: hidden;
+  }
+
+  @media (min-width: 46rem) {
+    .isolde-nody .is-chapter:not(.is-people) {
+      grid-template-columns: clamp(8rem, 22%, 15.5rem) minmax(0, 1fr);
+    }
+    .isolde-nody .is-chapter:not(.is-people) > details > .chapter-entry { grid-area: 1 / 2 / -1; }
+  }
+}
+
+/* The shared artwork plate is square. Let the gallery frame size the artwork. */
+.isolde-nody .is-opening-gallery summary {
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: 2.55;
+}
+.isolde-nody .is-opening-gallery .opening-plate {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.isolde-nody .is-opening-gallery .opening-plate img {
+  object-fit: contain;
+  mask-image: none;
+}
+
+
+/* Keep the next section anchored while readers switch or close a selection. */
+#site-content.isolde-nody {
+  --is-reader-panel-size: clamp(16rem, 52svh, 33rem);
+  --is-opening-panel-size: clamp(10rem, 27svh, 13rem);
+}
+
+@supports selector(details::details-content) {
+  .isolde-nody .is-profile-topics > details > .topic-panel,
+  #site-content.isolde-nody #guide-body .is-guide-folder > details > .is-guide-panel,
+  .isolde-nody .is-opening-gallery > details > .opening-entry {
+    box-sizing: border-box;
+    min-block-size: 0;
+    block-size: var(--is-reader-panel-size);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .isolde-nody .is-profile-topics:not(:has(> details[open]))::after,
+  #site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
+    content: "";
+    order: 1;
+    block-size: var(--is-reader-panel-size);
+  }
+  #site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after {
+    grid-area: 7 / 1 / auto / -1;
+    margin-block-start: var(--is-group-space);
+  }
+
+  .isolde-nody .is-opening-gallery > details > .opening-entry {
+    block-size: var(--is-opening-panel-size);
+  }
 }
