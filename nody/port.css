@@ -220,7 +220,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
   position: relative;
   min-height: 1px;
   aspect-ratio: 1;
-  background: center / contain no-repeat var(--is-glossary-ink);
+  isolation: isolate;
 }
 .isolde-nody .is-role-world-term-frame > img {
   display: block;
@@ -228,6 +228,13 @@ body #site-content.isolde-nody > .reading > .reading-content {
   height: 100%;
   padding: 11%;
   object-fit: contain;
+}
+.isolde-nody .is-role-world-term-frame > .is-glossary-mount {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 0;
+  pointer-events: none;
 }
 .isolde-nody .is-chapter .chapter-entry { display: flow-root; }
 .isolde-nody .is-chapter .chapter-entry > h3 { color: var(--muted); }
