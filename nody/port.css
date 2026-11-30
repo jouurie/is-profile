@@ -207,6 +207,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
   background: var(--night);
 }
 .isolde-nody :is(#guide-body, .is-chapter) { position: relative; }
+.isolde-nody #guide-body { --is-folder-heading-inset: .8rem; }
 .isolde-nody .is-bookmark-target {
   /* Fragment navigation opens the disclosure and aligns the whole menu. */
   position: absolute;
@@ -217,6 +218,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
   clip-path: inset(50%);
 }
 .isolde-nody .is-section .is-bookmark-target:target { scroll-margin-block-start: 0; }
+.isolde-nody #guide-body .is-bookmark-target { inset-block-start: var(--is-folder-heading-inset); }
 .isolde-nody :is(meter, button).is-bookmark-target {
   block-size: 100cqh;
   margin: 0;
@@ -628,7 +630,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
   border: 0;
 }
 #site-content.isolde-nody #guide-body .is-guide-folder > .is-folder-label {
-  margin: .8rem .75rem .25rem;
+  margin: var(--is-folder-heading-inset) .75rem .25rem;
   color: var(--muted);
   font-size: .9375rem;
   line-height: 1.4;
