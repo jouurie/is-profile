@@ -1,5 +1,3 @@
-@import url("./opening-text.css");
-
 /* NODY's continuous layout and native disclosure controls. Shared artwork and type live in the site stylesheets. */
 html:has(.is-nody-scroll), body:has(> .is-nody-scroll) {
   width: 100%;
@@ -621,12 +619,6 @@ body #site-content.isolde-nody > .reading > .reading-content {
   font: 600 1rem/1.5 var(--serif);
   font-variant-numeric: tabular-nums;
 }
-.isolde-nody .is-opening-reader > summary {
-  width: fit-content;
-  margin-inline-start: auto;
-  color: var(--accent);
-  font-weight: 600;
-}
 .isolde-nody .is-opening-facts-heading {
   clear: both;
   margin: .75rem 0 .5rem;
@@ -638,13 +630,6 @@ body #site-content.isolde-nody > .reading > .reading-content {
 .isolde-nody .opening-entry .opening-notes { margin-block-start: 1rem; }
 .isolde-nody .opening-entry .opening-notes dd > p { margin: 0; }
 .isolde-nody .opening-entry .opening-notes dd > p + p { margin-block-start: .4em; }
-.isolde-nody .is-full-text {
-  clear: both;
-  max-block-size: min(60svh, 32rem);
-  overflow-y: auto;
-  padding: .5rem 1rem;
-  line-height: 1.75;
-}
 
 #site-content.isolde-nody #guide-body.is-guide-topics {
   --is-guide-panel-size: clamp(18rem, 66svh, 48rem);
