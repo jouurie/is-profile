@@ -647,7 +647,7 @@ body #site-content.isolde-nody > .reading > .reading-content {
 }
 
 #site-content.isolde-nody #guide-body.is-guide-topics {
-  --is-guide-panel-size: clamp(12rem, 34svh, 18rem);
+  --is-guide-panel-size: clamp(18rem, 66svh, 48rem);
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -676,8 +676,8 @@ body #site-content.isolde-nody > .reading > .reading-content {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-  scrollbar-width: auto;
-  scrollbar-color: var(--accent) var(--rule);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
 }
 #site-content.isolde-nody #guide-body:not(:has(.is-guide-folder > details[open]))::after,
 #site-content.isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
@@ -856,6 +856,7 @@ html #site-content.isolde-nody #is-music h1 {
   .isolde-nody .is-profile-topics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block-start: 0;
   }
   .isolde-nody .is-profile-topics > details,
   .isolde-nody .is-profile-topics > details[open]::details-content,
@@ -870,12 +871,14 @@ html #site-content.isolde-nody #is-music h1 {
     place-items: center;
     padding-inline: .35rem;
     text-align: center;
+    border: 0;
   }
   .isolde-nody .is-profile-topics > details[name] > summary::after { content: none; }
   .isolde-nody .is-profile-topics > details[name][open] > summary::after {
     content: "";
     position: absolute;
-    inset: auto .35rem 0;
+    inset: auto auto .2rem;
+    inline-size: 1.5rem;
     margin: 0;
     border-block-end: 2px solid var(--accent);
   }
@@ -883,6 +886,10 @@ html #site-content.isolde-nody #is-music h1 {
   .isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
     grid-column: 1 / -1;
     order: 1;
+  }
+  #site-content.isolde-nody .is-profile-topics > details > .topic-panel,
+  #site-content.isolde-nody .is-profile-topics:not(:has(> details[open]))::after {
+    border: 0;
   }
 
   @container nody-reading (min-width: 36rem) {
