@@ -1011,6 +1011,15 @@ a.track-label:focus-visible {
 }
 #world-copy > p:first-child + p,
 #people-intro > p:first-child + p { margin-block-start: 0; }
+
+#intro-hook:not([hidden]),
+#world-copy:has(> p + p) > p:first-child,
+#people-intro:has(> p + p) > p:first-child,
+.topic-panel .source-group > h4,
+#guide-body .isolde-guide-section > .isolde-guide-subtitle {
+  border-inline-start: 1px solid var(--accent);
+  padding-inline-start: .55em;
+}
 .hero-actions #character-link { color: var(--ink); border-color: var(--accent); }
 .hero-actions #character-link svg { color: var(--accent); }
 .hero-actions #character-link:hover { color: var(--accent); }
