@@ -931,6 +931,11 @@ a.track-label:focus-visible {
 }
 
 @media (max-width: 48rem) {
+  :is(#intro-hook, #world-copy > p:first-child, #people-intro > p:first-child) {
+    font-size: var(--reading-lead-size);
+    font-weight: 600;
+    line-height: 1.5;
+  }
   .person-entry { grid-template-columns: minmax(0, 1fr) auto; }
   .person-entry > #person-copy { grid-column: 1 / -1; }
   #person-portrait {
