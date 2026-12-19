@@ -117,7 +117,6 @@ window.characterDetails = {
       title: "엘린과 노디의 명령어",
       lines: [
         "엘린 명령어 · /이어서, /힌트, /사건, /이벤트",
-        "노디 명령어 · /이어서, /힌트, /사건, /이벤트",
         "‘이어서’로 지금 장면을 계속하고, ‘힌트’로 다음에 무엇을 살펴볼지 확인합니다. ‘사건’은 새 사건을 시작할 때, ‘이벤트’는 선물이나 장난 같은 일을 시작할 때 씁니다. 상태창의 버튼으로도 명령어를 보낼 수 있습니다."
       ]
     },
@@ -130,8 +129,7 @@ window.characterDetails = {
     }
   ],
   statusPreviews: [
-    { label: "엘린 상태창 보기", url: "component-preview/elyn.html" },
-    { label: "노디 상태창 보기", url: "component-preview/nody.html" }
+    { label: "엘린 상태창 보기", url: "component-preview/elyn.html" }
   ],
   tracks: [
     { label: "Fernando Velázquez - Lullaby Variation", url: "https://h1.nu/1vP7W" },

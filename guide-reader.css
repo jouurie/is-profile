@@ -396,3 +396,9 @@
 }
 #guide-body .isolde-guide-external-row:is(:hover, :active) > :first-child { text-decoration: underline; text-underline-offset: .22em; }
 #guide-body .isolde-guide-external-row:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+#guide-platform-tabs .isolde-guide-platform-unavailable,
+#guide-platform-tabs .isolde-guide-platform-unavailable:hover {
+  cursor: default;
+  color: var(--muted);
+}

@@ -453,11 +453,11 @@ window.profileText = {
         },
         {
           "lines": [
-            "가성비: 3.7 Flash / 3.8 Flash ↔ 엘린 FREE",
+            "가성비: 3.8 Flash / 4 Hydrogen ↔ 엘린 FREE",
             "엘린 FREE는 가벼운 장면에서만 가끔 사용합니다.",
-            "일반: 3.7 Flash / 3.8 Flash ↔ 4 Argon / 2.5 Pro / 3.1 Pro Preview",
-            "고가: Opus ↔ 4 Argon / 별도 선택: GPT 5.6 Sol",
-            "NSFW: 3.7 Flash / 3.8 Flash / 4 Argon / 2.5 Pro / 3.1 Pro Preview ↔ Opus"
+            "일반: 3.8 Flash / 4 Hydrogen ↔ 4 Argon / 2.5 Pro / 3.1 Pro Preview",
+            "고가: Opus ↔ 4 Argon / 4 Carbon / 별도 선택: GPT 5.6 Sol",
+            "NSFW: 3.7 Flash / 3.8 Flash / 4 Argon / 4 Carbon / 2.5 Pro / 3.1 Pro Preview ↔ Opus"
           ],
           "title": "운용"
         },
@@ -475,6 +475,10 @@ window.profileText = {
             "장면을 빠르게 NSFW로 이끌고 성적인 분위기를 강조하는 경향이 있습니다.",
             "4 Argon: 중간",
             "인물마다 다른 반응을 살리고 동작과 감각을 풍부하게 묘사합니다.",
+            "4 Carbon: 기본값",
+            "누가 무엇을 보고 들었는지 짚어, 다음 행동을 자연스럽게 이어 갑니다.",
+            "4 Hydrogen: 기본값",
+            "가벼운 농담과 다정한 대사를 짧은 호흡으로 주고받습니다.",
             "Opus: 2,304 - 3,072",
             "Opus 4.6: 순애를 그리거나 앞선 장면의 감정선을 다시 살리는 데 강합니다.",
             "Opus 5: 인물의 성격과 관계를 유지하며 이야기를 능동적으로 진행합니다.",
