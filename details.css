@@ -858,7 +858,7 @@ a.track-label:focus-visible {
   margin: 0 0 clamp(1rem, 2.5vh, 1.85rem);
   padding: 0;
   border: 0;
-  font-size: var(--reading-page-title-size, clamp(2.05rem, 3.2vw, 3rem));
+  font-size: var(--reading-page-title-size, clamp(1.5625rem, max(calc(.25rem + 2.734375vw), calc(-.1661538rem + 3.384615vw)), 3rem));
   letter-spacing: -.035em;
 }
 .reading h1::after {
@@ -873,6 +873,10 @@ a.track-label:focus-visible {
 .reading :is(#guide-title, #profile-title, #person-title, #opening-title,
              #world-terms-heading, #world-term-title, #world-story-topics-heading) {
   color: var(--accent);
+}
+#site-content .reading :is(#guide-title, #profile-title, #person-title, #opening-title,
+             #world-terms-heading, #world-term-title, #world-story-topics-heading) {
+  font-weight: 600;
 }
 #person-entry .person-role { color: var(--muted); }
 #world-term #world-term-title { color: var(--muted); }
@@ -991,7 +995,7 @@ a.track-label:focus-visible {
   font-weight: 600;
 }
 
-.profile-lead { font-size: var(--reading-lead-size, clamp(1.35rem, 2.2vw, 2.15rem)); line-height: 1.5; }
+.profile-lead { font-size: var(--reading-lead-size, clamp(.96875rem, min(calc(.3125rem + 1.3671875vw), calc(.879806rem + .480769vw)), 1.3125rem)); font-weight: 600; line-height: 1.5; }
 .hero-actions #character-link { color: var(--ink); border-color: var(--accent); }
 .hero-actions #character-link svg { color: var(--accent); }
 .hero-actions #character-link:hover { color: var(--accent); }

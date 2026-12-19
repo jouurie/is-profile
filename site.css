@@ -30,9 +30,10 @@
   /* Keep the desktop design at its authored scale. */
   font-size: 100%;
   color-scheme: dark;
-  --menu-label-size: clamp(1.125rem, calc(1rem + .22vw), 1.25rem);
-  --copy-size: calc(var(--menu-label-size) - .09375rem);
-  --note-size: calc(var(--menu-label-size) - .28125rem);
+  --menu-label-size: clamp(.8125rem, min(calc(-.1724rem + 2.051875vw), calc(1rem + .22vw)), 1.25rem);
+  --copy-size: clamp(.8125rem, min(calc(.108475rem + 1.466719vw), calc(.90625rem + .22vw)), 1.15625rem);
+  --note-size: clamp(.75rem, min(calc(.42135rem + .684688vw), calc(.71875rem + .22vw)), .96875rem);
+  --section-group-size: clamp(.75rem, min(calc(.1401rem + 1.270625vw), calc(.8125rem + .22vw)), 1.0625rem);
   --night: #101016;
   --ink: #f0eff6;
   --muted: #b8b4c9;
@@ -339,15 +340,15 @@ body:not([data-view="home"]) .scene::after {
 
 .prose {
   max-width: 45rem;
-  font-size: var(--copy-size);
-  line-height: var(--reading-copy-leading, 1.9);
+  font-size: var(--reading-prose-size, clamp(.84375rem, min(calc(.375rem + .9765625vw), calc(.846154rem + .2403846vw)), 1.0625rem));
+  line-height: var(--reading-copy-leading, 1.7);
   word-break: keep-all;
 }
 
 .prose p { margin: 0; white-space: pre-line; }
 .prose p + p { margin-top: 1em; }
 .reading .prose { max-width: none; }
-.reading .prose p + p { margin-block-start: .45em; }
+.reading .prose p + p { margin-block-start: .55em; }
 #opening-copy, #opening-premise { white-space: pre-line; }
 
 .reading :is(.prose p, #opening-copy, .entry-facts dd) { text-wrap: pretty; }
@@ -394,8 +395,9 @@ body:not([data-view="home"]) .scene::after {
     --copy-size: .8125rem;
     --note-size: .75rem;
     --reading-base-size: .8125rem;
-    --reading-copy-leading: 1.625;
-    --reading-page-title-size: 1.4375rem;
+    --reading-copy-leading: 1.65;
+    --reading-prose-size: .84375rem;
+    --reading-page-title-size: 1.5625rem;
     --reading-record-title-size: 1.125rem;
     --reading-heading-size: 1.0625rem;
     --reading-lead-size: .96875rem;
@@ -470,8 +472,9 @@ body:not([data-view="home"]) .scene::after {
 #site-menu #atlas-destination {
   --korean: "ElegantSerif", var(--body);
   font-family: var(--korean);
-  font-weight: 500;
 }
+#site-content .reading h1 { font-weight: 700; }
+#hero-name, #site-menu #atlas-destination { font-weight: 500; }
 
 #site-content .reading :is(h2, h3, h4, .isolde-guide-subtitle),
 body dialog :is(h2, h3),
