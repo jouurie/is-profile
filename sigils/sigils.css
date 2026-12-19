@@ -1,0 +1,27 @@
+.witch-sigil {
+  display: inline-block;
+  flex: none;
+  width: 42px;
+  height: 32px;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.witch-sigil::before {
+  --sigil-shadow-offset: max(64px, 4rem);
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--sigil-image, none) center / contain no-repeat;
+  /* Clip the source raster above the box and paint only its alpha in currentColor. */
+  filter: drop-shadow(0 var(--sigil-shadow-offset) 0 currentColor);
+  transform: translateY(calc(-1 * var(--sigil-shadow-offset)));
+}
+
+.witch-sigil[data-sigil="morwen"] { --sigil-image: url("https://cdn.imgchest.com/files/b5acefcee880.webp"); }
+.witch-sigil[data-sigil="mirelle"] { --sigil-image: url("https://cdn.imgchest.com/files/492ff64ac238.webp"); }
+.witch-sigil[data-sigil="seraphine"] { --sigil-image: url("https://cdn.imgchest.com/files/88b18684079a.webp"); }
+.witch-sigil[data-sigil="orsel"] { --sigil-image: url("https://cdn.imgchest.com/files/28c2198f7c45.webp"); }
+.witch-sigil[data-sigil="risara"] { --sigil-image: url("https://cdn.imgchest.com/files/fbdf2a8d0856.webp"); }
+.witch-sigil[data-sigil="inquisitor"] { --sigil-image: url("https://cdn.imgchest.com/files/d075bc36c3f5.webp"); }
