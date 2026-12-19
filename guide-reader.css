@@ -18,6 +18,9 @@
 }
 
 #guide-platform-tabs .isolde-guide-platform-tab {
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
   margin-block-end: -1px;
   border-start-start-radius: .38rem;
   border-start-end-radius: .38rem;

@@ -118,7 +118,7 @@ body[data-view="home"] .hero { position: relative; isolation: isolate; }
 #site-menu {
   --menu-start: max(var(--reading-inset), calc((100% - var(--reader-gutter, 0px) - var(--reading-max-width)) / 2));
   --menu-end: calc(var(--menu-start) + var(--reader-gutter, 0px));
-  position: fixed; inset: var(--header-height, 4.5rem) 0 0; width: auto; max-height: none;
+  position: fixed; inset: calc(var(--header-height, 4.5rem) - 1px) 0 0; width: auto; max-height: none;
   overscroll-behavior: contain;
   display: flex; flex-direction: column; isolation: isolate;
   overflow: auto; padding: clamp(1.25rem, 3.5vh, 3rem) var(--menu-end) 0 var(--menu-start); border: none;

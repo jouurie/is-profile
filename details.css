@@ -996,6 +996,21 @@ a.track-label:focus-visible {
 }
 
 .profile-lead { font-size: var(--reading-lead-size, clamp(.96875rem, min(calc(.3125rem + 1.3671875vw), calc(.879806rem + .480769vw)), 1.3125rem)); font-weight: 600; line-height: 1.5; }
+
+/* Separate the reading lead from the continuing narrative on each route. */
+#intro-hook:not([hidden]),
+#world-copy:has(> p + p) > p:first-child,
+#people-intro:has(> p + p) > p:first-child {
+  padding-block-end: clamp(.85rem, 1.35vw, 1.35rem);
+  margin-block-end: clamp(1rem, 1.8vw, 1.65rem);
+  border-block-end: 1px solid var(--rule);
+}
+#intro-copy > p + p { margin-block-start: .8em; }
+#intro-copy > p:is(:nth-of-type(4), :nth-of-type(7), :nth-of-type(10), :nth-of-type(13)) {
+  margin-block-start: 1.35em;
+}
+#world-copy > p:first-child + p,
+#people-intro > p:first-child + p { margin-block-start: 0; }
 .hero-actions #character-link { color: var(--ink); border-color: var(--accent); }
 .hero-actions #character-link svg { color: var(--accent); }
 .hero-actions #character-link:hover { color: var(--accent); }
