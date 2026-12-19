@@ -4,9 +4,9 @@
   --card-art-active: 1;
   --reading-inset: var(--inset);
   --section-choice: 400 var(--menu-label-size)/1.35 "KookminUniversitySunggokSerif", var(--body);
-  --section-group: 400 calc(var(--menu-label-size) - .1875rem)/1.4 "KookminUniversitySunggokSerif", var(--body);
+  --section-group: 400 var(--section-group-size, calc(var(--menu-label-size) - .1875rem))/1.4 "KookminUniversitySunggokSerif", var(--body);
   --reading-index-columns: minmax(13rem, .58fr) minmax(0, 2fr);
-  --record-title-size: clamp(1.5rem, 2.1vw, 2rem);
+  --record-title-size: var(--reading-record-title-size, clamp(1.5rem, 2.1vw, 2rem));
   --reading-index-inset: clamp(.8rem, 2vw, 1.5rem);
 }
 
@@ -29,7 +29,7 @@
 #home-meta { width: 100%; container-type: inline-size; }
 .work-meta { display: flex; align-items: end; flex-wrap: wrap; gap: .25rem 1rem; }
 #work-tags { list-style: none; margin: 0; padding: 0; line-height: 1.8; }
-#work-tags li { display: inline; white-space: nowrap; font-size: calc(var(--menu-label-size) - .1875rem); color: var(--muted); }
+#work-tags li { display: inline; white-space: nowrap; font-size: var(--work-tag-size, calc(var(--menu-label-size) - .1875rem)); color: var(--muted); }
 #work-tags li:not(:last-child)::after { content: " "; white-space: pre; letter-spacing: .35em; }
 #work-tags li:nth-child(5):not(:last-child)::after { content: "\A"; }
 @container (max-width: 25rem) {
@@ -76,7 +76,7 @@
 }
 .dialog-header button, .tw-header button { padding-inline: 0; text-align: end; white-space: nowrap; }
 .dialog-header h2, .tw-header h2 { margin: 0; font: 400 clamp(1.1rem, 2vw, 1.4rem)/1.5 var(--korean); }
-.dialog-body, #tw-copy { margin: 0; padding: 1.25rem clamp(1rem, 3vw, 1.8rem); overflow: auto; line-height: 1.9; }
+.dialog-body, #tw-copy { margin: 0; padding: 1.25rem clamp(1rem, 3vw, 1.8rem); overflow: auto; line-height: var(--reading-copy-leading, 1.9); }
 .dialog-body p { margin: 0; white-space: pre-line; }
 .dialog-body p + p { margin-top: 1em; }
 .reading-dialog, #tw-dialog, .dialog-body { overscroll-behavior: contain; }
@@ -169,7 +169,7 @@ body:not([data-view="home"]) #character-art {
 
 .reading h2, .reading h3 {
   margin: 0 0 0.7em;
-  font: 400 clamp(1.24rem, 2.1vw, 1.72rem)/1.45 var(--korean);
+  font: 400 var(--reading-heading-size, clamp(1.24rem, 2.1vw, 1.72rem))/1.45 var(--korean);
   word-break: keep-all;
 }
 
@@ -197,7 +197,7 @@ body:not([data-view="home"]) #character-art {
 }
 
 .profile-scene { margin-block-start: 1.55rem; }
-.profile-scene .prose { font-size: 1rem; }
+.profile-scene .prose { font-size: var(--reading-base-size, 1rem); }
 .profile-scene .profile-quote { margin-block-start: 0.85rem; }
 
 .world-intro {
@@ -858,7 +858,7 @@ a.track-label:focus-visible {
   margin: 0 0 clamp(1rem, 2.5vh, 1.85rem);
   padding: 0;
   border: 0;
-  font-size: clamp(2.05rem, 3.2vw, 3rem);
+  font-size: var(--reading-page-title-size, clamp(2.05rem, 3.2vw, 3rem));
   letter-spacing: -.035em;
 }
 .reading h1::after {
@@ -909,7 +909,7 @@ a.track-label:focus-visible {
 .chapter-entry { border-color: var(--hairline); }
 .chapter-entry .person-role {
   margin: .2rem 0 .35rem;
-  font: 500 .92rem/1.55 var(--body);
+  font: 500 var(--person-role-size, .92rem)/1.55 var(--body);
 }
 .person-entry #person-title { margin-bottom: .65em; }
 
@@ -945,7 +945,7 @@ a.track-label:focus-visible {
   font-weight: 600;
 }
 .entry-facts dt {
-  font: 600 .9rem/1.7 var(--body);
+  font: 600 var(--small-copy-size, .9rem)/1.7 var(--body);
   padding-inline-start: .65rem;
 }
 .entry-facts > div { padding-block: .7rem; align-items: baseline; }
@@ -973,7 +973,7 @@ a.track-label:focus-visible {
 .topic-navigation button:focus-visible { outline-offset: -2px; }
 .topic-panel { margin-top: 1.2rem; }
 .reading #guide-body .isolde-guide-subtitle {
-  font: 600 1.08rem/1.55 var(--korean);
+  font: 600 var(--guide-subtitle-size, 1.08rem)/1.55 var(--korean);
   margin-bottom: .6rem;
 }
 .reading #guide-body .isolde-guide-section + .isolde-guide-section {
@@ -986,7 +986,7 @@ a.track-label:focus-visible {
   font-weight: 600;
 }
 
-.profile-lead { font-size: clamp(1.35rem, 2.2vw, 2.15rem); line-height: 1.5; }
+.profile-lead { font-size: var(--reading-lead-size, clamp(1.35rem, 2.2vw, 2.15rem)); line-height: 1.5; }
 .hero-actions #character-link { color: var(--ink); border-color: var(--accent); }
 .hero-actions #character-link svg { color: var(--accent); }
 .hero-actions #character-link:hover { color: var(--accent); }
@@ -997,7 +997,7 @@ a.track-label:focus-visible {
 }
 [data-screen="music"] .music-current {
   margin: 0 0 .5rem;
-  font: 400 clamp(1.25rem, 2.15vw, 2rem)/1.35 var(--serif), var(--korean);
+  font: 400 var(--reading-heading-size, clamp(1.25rem, 2.15vw, 2rem))/1.35 var(--serif), var(--korean);
 }
 [data-screen="music"] .track-list li:has([aria-current]) { background: var(--wash); }
 [data-screen="music"] .track-list li:has([aria-current])::marker { color: var(--accent); }

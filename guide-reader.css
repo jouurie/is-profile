@@ -13,7 +13,7 @@
   border: 1px solid var(--rule);
   background: var(--night);
   color: var(--muted);
-  font: 400 var(--copy-size)/1.4 var(--body);
+  font: 400 var(--guide-tab-size, var(--copy-size))/1.4 var(--body);
   cursor: pointer;
 }
 
@@ -75,7 +75,7 @@
 
 #guide-body .isolde-guide-section {
   min-inline-size: 0;
-  line-height: 1.8;
+  line-height: var(--reading-copy-leading, 1.8);
 }
 
 #guide-body .isolde-guide-section + .isolde-guide-section,
@@ -86,7 +86,7 @@
 #guide-body :is(.isolde-guide-subtitle, .source-group h4) {
   margin: 0 0 .42rem;
   color: var(--ink);
-  font: 600 1.08rem/1.55 var(--korean);
+  font: 600 var(--guide-subtitle-size, 1.08rem)/1.55 var(--korean);
 }
 
 #guide-body .isolde-guide-section p {
@@ -151,7 +151,7 @@
   border-block-start: 1px solid var(--hairline);
   color: var(--play-card-title-color, var(--muted));
   font-family: "KookminUniversitySunggokSerif", var(--body);
-  font-size: 1.08rem;
+  font-size: var(--guide-subtitle-size, 1.08rem);
   font-weight: 400;
   line-height: 1.4;
 }
@@ -168,7 +168,7 @@
 #guide-body .play-suggestions > li > p {
   padding: .75rem .85rem 1rem;
   color: var(--play-card-copy-color, var(--muted));
-  font-size: 1rem;
+  font-size: var(--reading-base-size, 1rem);
   line-height: 1.7;
 }
 
@@ -342,7 +342,7 @@
   padding-block-end: .45rem;
   border-block-end: 1px solid var(--rule);
   color: var(--accent);
-  font: 400 1.12rem/1.45 "KookminUniversitySunggokSerif", var(--body);
+  font: 400 var(--guide-route-title-size, 1.12rem)/1.45 "KookminUniversitySunggokSerif", var(--body);
 }
 #guide-body .isolde-settings-route-title > span { color: var(--muted); }
 
@@ -359,7 +359,7 @@
 #guide-body .isolde-settings-panel .isolde-guide-section > .isolde-guide-subtitle {
   margin: 0 0 .35rem;
   color: var(--ink);
-  font: 400 1.08rem/1.45 "KookminUniversitySunggokSerif", var(--body);
+  font: 400 var(--guide-subtitle-size, 1.08rem)/1.45 "KookminUniversitySunggokSerif", var(--body);
 }
 
 #guide-body .isolde-settings-panel .isolde-guide-section > :is(p, dl) {

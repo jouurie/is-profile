@@ -259,7 +259,7 @@ body[data-view="home"] .hero { position: relative; isolation: isolate; }
     border-right: 1px solid var(--rule);
   }
   #site-menu[data-layout="branch"] .atlas-rail a {
-    justify-content: flex-end; min-height: 44px; padding: 0 .7rem 0 0; font-size: 1.125rem;
+    justify-content: flex-end; min-height: 44px; padding: 0 .7rem 0 0; font-size: var(--menu-label-size);
   }
   [data-layout="branch"] .atlas-rail a::before { content: none; }
   [data-layout="branch"] .atlas-rail a::after {
@@ -271,8 +271,8 @@ body[data-view="home"] .hero { position: relative; isolation: isolate; }
     top: calc(var(--rail-top) + 2.5 * var(--row) + .64 * var(--arm));
     padding-top: .7rem; gap: .15rem;
   }
-  #site-menu[data-layout="branch"] .atlas-destination { font-size: clamp(1.35rem, .75rem + 3.1vw, 2.6rem); }
-  [data-layout="branch"] .plate-en { font-size: .95rem; }
+  #site-menu[data-layout="branch"] .atlas-destination { font-size: clamp(1.2rem, .65rem + 2.5vw, 2rem); }
+  [data-layout="branch"] .plate-en { font-size: var(--note-size); }
 }
 
 /* Light rain follows the diagonal cuts already carved into the market print. */
@@ -413,7 +413,7 @@ body:not([data-view="home"]) #site-content > .reading {
   border: 0; border-inline-start: 1px solid var(--rule);
   color: var(--muted); background: transparent; font: inherit;
 }
-.chat-options small { font-size: .75em; }
+.chat-options small { font-size: var(--small-copy-size, .75em); }
 .chat-options a:hover, .chat-options a:focus-visible { color: var(--accent); }
 @media (max-height: 28rem) { #site-menu { padding-block-start: .75rem; } }
 

@@ -58,7 +58,7 @@ body {
   overflow: hidden;
   background: var(--night);
   color: var(--ink);
-  font: 1rem/1.65 var(--body);
+  font: var(--reading-base-size, 1rem)/1.65 var(--body);
 }
 
 button, a { color: inherit; }
@@ -340,7 +340,7 @@ body:not([data-view="home"]) .scene::after {
 .prose {
   max-width: 45rem;
   font-size: var(--copy-size);
-  line-height: 1.9;
+  line-height: var(--reading-copy-leading, 1.9);
   word-break: keep-all;
 }
 
@@ -389,6 +389,24 @@ body:not([data-view="home"]) .scene::after {
 }
 
 @media (max-width: 48rem) {
+  :root {
+    --menu-label-size: .875rem;
+    --copy-size: .90625rem;
+    --note-size: .75rem;
+    --reading-base-size: .90625rem;
+    --reading-copy-leading: 1.72;
+    --reading-page-title-size: 1.625rem;
+    --reading-record-title-size: 1.25rem;
+    --reading-heading-size: 1.125rem;
+    --reading-lead-size: 1.125rem;
+    --guide-subtitle-size: .9375rem;
+    --guide-route-title-size: 1rem;
+    --guide-tab-size: .875rem;
+    --section-group-size: .75rem;
+    --small-copy-size: .75rem;
+    --work-tag-size: .8125rem;
+    --person-role-size: .8125rem;
+  }
   .scene img { object-position: 35% center; }
   .scene::after {
     background: linear-gradient(180deg, rgb(16 16 22 / 0.42), transparent 20%, transparent 44%, rgb(16 16 22 / 0.83) 76%, var(--night));
@@ -399,8 +417,8 @@ body:not([data-view="home"]) .scene::after {
     padding: clamp(7rem, 35svh, 26rem) var(--inset) max(2.3rem, 6vh);
   }
   .hero-copy { grid-column: 1; gap: 0.62rem; }
-  .hero-latin { font-size: clamp(3.45rem, 11.5vw, 5.2rem); }
-  .hero-name { font-size: clamp(1.65rem, 5.5vw, 2.3rem); }
+  .hero-latin { font-size: clamp(2.75rem, 9.5vw, 4.3rem); }
+  .hero-name { font-size: clamp(1.35rem, 4.7vw, 1.9rem); }
 
   body:not([data-view="home"]) .scene::after {
     background: linear-gradient(180deg, rgb(16 16 22 / 0.76), var(--night) 42%);
