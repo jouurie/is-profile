@@ -1,13 +1,22 @@
 /* Approved precision sub-stage. The home, menu, and persistent HUD retain
    their original declarations. The palette and type roles belong here only. */
+@font-face {
+  font-family: "KookminReadingPunctuation";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101542@kmu80sungkokserif/kmu80sungkokserif/KMU80SungkokSerif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00B7, U+2018-2019, U+201C-201D;
+}
 .reading.is-refined-stage {
   --is-abyss: #080a0f;
   --is-slate: #0e121b;
   --is-ink: #f5f5fa;
   --is-accent: #aab8ff;
   --is-silver: #9ca4ca;
-  --is-reading-font: "Pretendard Variable", Pretendard, sans-serif;
-  --is-heading-font: "Noto Serif KR", serif;
+  --is-reading-font: "ChosunIlboMyungjo", "KookminReadingPunctuation", "SUIT Variable", "Noto Sans Symbols 2", "STIX Two Math", "Noto Serif JP";
+  --is-heading-font: "KookminUniversitySunggokSerif", var(--is-reading-font);
+  --is-display-font: "ElegantSerif", var(--is-reading-font);
   --is-latin-font: "Cormorant Garamond", serif;
   --is-script-font: "Great Vibes", cursive;
   --is-copy-size: clamp(.9375rem, calc(.825rem + .22vw), 1.125rem);
@@ -39,7 +48,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 
 #site-content > .reading.is-refined-stage h1 {
   color: var(--ink);
-  font: 700 var(--is-title-size)/1.25 var(--is-heading-font);
+  font: 700 var(--is-title-size)/1.25 var(--is-display-font);
   letter-spacing: -.035em;
   word-break: keep-all;
   background: none;
@@ -105,6 +114,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 .reading.is-refined-stage .is-intro-tabs {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: round(nearest, clamp(.5rem, 1vw, 1rem), 4px);
   margin-block: 0 .75rem;
 }
@@ -295,7 +305,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   mask-composite: intersect;
 }
 .reading.is-refined-stage #opening-extra .entry-facts > div { border: 0; background: transparent; padding-block: .75rem; }
-.reading.is-refined-stage #opening-extra dt { color: var(--is-accent); font-family: var(--is-heading-font); }
+.reading.is-refined-stage #opening-extra dt { color: var(--is-accent); font-family: var(--is-heading-font); font-weight: 400; }
 .reading.is-refined-stage #opening-extra dd { color: var(--ink); }
 .reading.is-refined-stage #opening-read-button { border: 0; }
 
@@ -460,7 +470,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 /* Native full-text dialog remains modal; only its visual placement changes. */
 #opening-reader[open] {
   --night: #080a0f;
-  --body: "Pretendard Variable", Pretendard, sans-serif;
+  --body: "ChosunIlboMyungjo", "KookminReadingPunctuation", "SUIT Variable", "Noto Sans Symbols 2", "STIX Two Math", "Noto Serif JP";
   --ink: #f5f5fa;
   --accent: #aab8ff;
   --rule: color-mix(in srgb, var(--accent) 28%, transparent);
@@ -474,7 +484,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   background: var(--night);
   animation: is-dossier-enter 280ms cubic-bezier(.22,1,.36,1);
 }
-#opening-reader[open] :is(h2,h3) { --korean: "Noto Serif KR", serif; font-family: var(--korean); }
+#opening-reader[open] :is(h2,h3) { --korean: "KookminUniversitySunggokSerif", var(--body); font-family: var(--korean); }
 #opening-reader[open] .prose { font-family: var(--body); line-height: 1.72; }
 #opening-reader[open] .reader-story { max-inline-size: 38ic; margin-inline: auto; }
 #opening-reader[open] .reader-story p { max-inline-size: 38ic; }
@@ -497,7 +507,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   --night: #080a0f;
   --ink: #f5f5fa;
   --accent: #aab8ff;
-  --body: "Pretendard Variable", Pretendard, sans-serif;
+  --body: "ChosunIlboMyungjo", "KookminReadingPunctuation", "SUIT Variable", "Noto Sans Symbols 2", "STIX Two Math", "Noto Serif JP";
   --is-reader-copy: clamp(.9375rem, calc(.825rem + .22vw), 1.125rem);
   inline-size: min(42rem, calc(100vw - 8px));
   max-block-size: 88dvh;
@@ -508,7 +518,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 #world-story-topic-reader[open] { animation: is-world-reader-enter 180ms ease-out both; }
 #world-story-topic-reader::backdrop { background: rgb(8 10 15 / .58); }
 #world-story-topic-reader .dialog-header { border: 0; padding: 12px 16px; }
-#world-story-topic-reader .dialog-header h2 { --korean: "Noto Serif KR", serif; font-family: var(--korean); line-height: 1.3; }
+#world-story-topic-reader .dialog-header h2 { --korean: "KookminUniversitySunggokSerif", var(--body); font-family: var(--korean); line-height: 1.3; }
 #world-story-topic-reader .dialog-body { padding: 12px 16px 24px; font: 400 var(--is-reader-copy)/1.72 var(--body); word-break: keep-all; }
 #world-story-topic-reader .dialog-body p { max-inline-size: 34ic; margin-inline: auto; text-wrap: pretty; }
 @media (max-width: 48rem) { #world-story-topic-reader .dialog-body { padding-inline: 12px; } }
@@ -588,8 +598,16 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 #site-content .reading.is-refined-stage .opening-preview p { grid-row: 2; grid-column: 1 / -1; max-inline-size: 36ic; }
 #site-content .reading.is-refined-stage #opening-read-button { grid-row: 1; grid-column: 2; }
 #site-content .reading.is-refined-stage #world-story-topics .world-story-topic-back p { word-break: keep-all; }
+#site-content .reading.is-refined-stage .world-story-topic-card { align-self: start; min-block-size: 0; grid-template-rows: minmax(0,1fr); }
+#site-content .reading.is-refined-stage .world-story-topic-front img { object-fit: contain; }
+@media (min-width: 40rem) {
+  #site-content .reading.is-refined-stage #intro-clues p { max-inline-size: min(100%, 35ic); text-wrap: wrap; }
+}
 @media (max-width: 40rem) {
   #site-content .reading.is-refined-stage .opening-preview p { max-inline-size: 100%; }
+  #site-content .reading.is-refined-stage #world-term-copy p { text-wrap: wrap; }
+  #site-menu #atlas-destination, #site-footer .section-nav-link { min-inline-size: 44px; }
+  #site-content .reading.is-refined-stage #music-volume { min-block-size: 44px; }
 }
 
 #site-content .reading.is-refined-stage #opening-copy { max-inline-size: 34ic; }
