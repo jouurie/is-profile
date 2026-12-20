@@ -15,16 +15,16 @@
   <link rel="stylesheet" href="npc-catalog-preview-20261126.css?v=20261220-is-precision">
   <link rel="stylesheet" href="music.css?v=20261220-is-precision">
   <link rel="stylesheet" href="guide-reader.css?v=20261220-is-precision">
-  <link rel="stylesheet" href="motion.css?v=20261220-is-precision">
+  <link rel="stylesheet" href="motion.css?v=20261220-choice-rails">
   <script src="character.js?v=20261220-is-precision" defer></script>
   <script src="page-content.js?v=20261220-is-precision" defer></script>
   <script src="profile-text.js?v=20261220-is-precision" defer></script>
   <script src="guide-reader.js?v=20261220-is-precision" defer></script>
-  <script src="site.js?v=20261220-intro-scroll" defer></script>
+  <script src="site.js?v=20261220-choice-rails" defer></script>
   <script src="opening-reader.js?v=20261220-is-precision" defer></script>
   <script src="ui-audio.js?v=20261220-is-precision" defer></script>
   <script src="music.js?v=20261220-is-precision" defer></script>
-  <script src="motion.js?v=20261220-is-precision" defer></script>
+  <script src="motion.js?v=20261220-choice-rails" defer></script>
   <script src="optical-upgrade.js" defer></script>
 <!-- isolde lettering study -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
@@ -34,7 +34,8 @@
 <link rel="stylesheet" href="optical-upgrade.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&amp;family=Great+Vibes&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="isolde-stage-patch.css?v=20261220-intro-scroll">
+<link rel="stylesheet" href="isolde-stage-patch.css?v=20261220-choice-rails">
+<link rel="preload" as="image" type="image/svg+xml" href="sigils/choice-brush.svg">
 <script>
 
   document.documentElement.dataset.lettering =
@@ -228,7 +229,11 @@
           <h2 id="world-terms-heading">세계관 사전</h2>
           <div class="chapter-spread">
             <div class="chapter-index">
-              <ul class="chapter-list" id="world-terms-list"></ul>
+              <div class="is-choice-strip">
+                <button type="button" class="is-choice-arrow" data-strip-direction="previous" aria-label="이전 용어 보기" aria-controls="world-terms-list" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"><path d="M6 3L17 12L6 21" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter"/></svg></button>
+                <ul class="chapter-list" id="world-terms-list"></ul>
+                <button type="button" class="is-choice-arrow" data-strip-direction="next" aria-label="다음 용어 보기" aria-controls="world-terms-list" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"><path d="M6 3L17 12L6 21" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter"/></svg></button>
+              </div>
               <select class="chapter-select" id="world-terms-select" aria-label="용어 선택" aria-controls="world-term"></select>
             </div>
             <article class="chapter-entry" id="world-term" aria-labelledby="world-term-title">
@@ -284,7 +289,11 @@
         <div class="chapter-spread is-tarot-stage" id="people-directory" hidden>
           <div class="chapter-index">
             <h2 id="people-directory-heading">인물 선택</h2>
-            <ul class="chapter-list" id="people-list" aria-labelledby="people-directory-heading"></ul>
+            <div class="is-choice-strip">
+              <button type="button" class="is-choice-arrow" data-strip-direction="previous" aria-label="이전 인물 보기" aria-controls="people-list" disabled><svg aria-hidden="true" focusable="false"><use href="#arrow"></use></svg></button>
+              <ul class="chapter-list" id="people-list" aria-labelledby="people-directory-heading"></ul>
+              <button type="button" class="is-choice-arrow" data-strip-direction="next" aria-label="다음 인물 보기" aria-controls="people-list" disabled><svg aria-hidden="true" focusable="false"><use href="#arrow"></use></svg></button>
+            </div>
             <div class="people-picker">
               <span class="witch-sigil" id="people-picker-sigil" aria-hidden="true"></span>
               <select class="chapter-select" id="people-select" aria-label="인물 선택" aria-controls="person-entry"></select>

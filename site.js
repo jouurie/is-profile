@@ -275,8 +275,9 @@
       }
       if (navigableStrip && list.clientWidth && list.scrollWidth > list.clientWidth) {
         const button = buttons[index];
-        list.scrollLeft += button.getBoundingClientRect().left - list.getBoundingClientRect().left
-          - (list.clientWidth - button.offsetWidth) / 2;
+        const bounds = list.getBoundingClientRect();
+        const item = button.getBoundingClientRect();
+        if (item.left < bounds.left || item.right > bounds.right) list.scrollLeft += item.left - bounds.left;
       }
       if (portrait && previousIndex >= 0) {
         const distance = index > previousIndex ? 14 : -14;

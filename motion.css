@@ -327,11 +327,21 @@ body:not([data-view="home"]) #site-content {
   margin-inline: round(nearest, var(--reader-side-space), 4px);
   margin-block-end: calc(round(nearest, calc(var(--edge) + clamp(1.4rem, 3.7svh, 3.65rem)), 4px) + env(safe-area-inset-bottom, 0px));
 }
+@media (max-width: 48rem) {
+  body[data-view="world"] #site-content {
+    margin-block-end: calc(round(nearest, calc(var(--edge) + clamp(1.4rem, 3.7svh, 3.65rem)), 4px) + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
 body:not([data-view="home"]) #site-content[data-can-scroll-down="true"],
 :is(.profile-record, #guide-tabs, .chapter-index)[data-can-scroll-down="true"] {
   --scroll-fade: linear-gradient(to bottom, #000 0%, #000 calc(100% - 1.6rem), rgb(0 0 0 / .24) 100%);
   -webkit-mask-image: var(--scroll-fade);
   mask-image: var(--scroll-fade);
+}
+@media (max-width: 48rem) {
+  body[data-view="world"] #site-content[data-can-scroll-down="true"] {
+    mask-image: none;
+  }
 }
 .scroll-cue {
   display: none; align-self: end; justify-self: center;
@@ -673,13 +683,6 @@ body:not([data-view="home"]) #site-content > .reading {
   }
   #people-directory #people-list button[aria-pressed="true"] { border-color: var(--accent); }
   #people-list .witch-sigil { width: 1.65rem; height: 1.65rem; }
-}
-@media (max-width: 48rem) {
-  :is(#people-list, #world-terms-list)[data-can-scroll-right="true"] {
-    --tab-edge-fade: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent 100%);
-    -webkit-mask-image: var(--tab-edge-fade);
-    mask-image: var(--tab-edge-fade);
-  }
 }
 @media (max-width: 38rem) {
   #site-content [data-screen="openings"] .reading-content { --cover-width: 85%; }

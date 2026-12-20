@@ -141,52 +141,65 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
    diamond is the attachment's one approved state marker. */
 .reading.is-refined-stage :is(#profile-tabs, #guide-tabs, #world-terms .chapter-index, #people-directory .chapter-index),
 .reading.is-refined-stage :is(.topic-navigation .topic-group, #world-terms-list, #people-list) { border: 0; }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab {
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab) {
   position: relative;
+  isolation: isolate;
   min-block-size: 44px;
-  padding-block: .5rem;
-  padding-inline: 1.25rem .75rem;
-  color: var(--muted);
+  padding-block: 8px;
+  padding-inline: 12px;
+  color: var(--is-ink);
   border: 0;
   background: transparent;
   box-shadow: none;
   font-family: var(--is-reading-font);
   font-weight: 400;
-  text-align: start;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
   transition: opacity 180ms ease, transform 180ms cubic-bezier(.22,1,.36,1);
 }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab::before {
-  content: '❖';
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab)::before {
+  content: '';
+  display: block;
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: .125rem;
-  color: var(--is-accent);
+  inset: 0;
   width: auto;
   height: auto;
-  background: none;
-  font-size: .75rem;
-  opacity: 0;
-  transform: translateY(-50%);
+  z-index: -1;
+  background: color-mix(in srgb, var(--is-accent) 19%, transparent);
+  mask: url("sigils/choice-brush.svg") center / 100% 100% no-repeat;
+  opacity: 1;
+  transform: none;
+  translate: none;
   pointer-events: none;
 }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:is([aria-selected="true"],[aria-pressed="true"]) {
-  color: var(--muted);
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"]) {
+  color: var(--is-ink);
   border: 0;
   background: transparent;
   box-shadow: none;
 }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:is([aria-selected="true"],[aria-pressed="true"])::before { opacity: 1; }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab::after { content: none; }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:hover { opacity: .82; }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:focus-visible { outline: 1px solid var(--is-accent); outline-offset: -2px; }
-.reading.is-refined-stage #world-terms-list .is-side-tab::before {
-  display: block;
-  content: '❖';
-  text-shadow: none;
-  opacity: 0;
-  translate: none;
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::before { background: color-mix(in srgb, var(--is-accent) 38%, transparent); }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::after { content: none; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):hover { opacity: .82; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):focus-visible { outline: 1px solid var(--is-accent); outline-offset: -2px; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):nth-child(2n)::before,
+#site-content .reading.is-refined-stage :is(#world-terms-list,#people-directory #people-list) > li:nth-child(2n) > .is-side-tab::before { transform: scaleY(-1); }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):nth-child(3n)::before,
+#site-content .reading.is-refined-stage :is(#world-terms-list,#people-directory #people-list) > li:nth-child(3n) > .is-side-tab::before { transform: scaleX(-1); }
+.is-choice-strip { display: contents; }
+.is-choice-arrow { display: none; }
+.is-choice-strip[data-overflow="true"] { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: start; min-inline-size: 0; }
+.is-choice-strip[data-overflow="true"] .is-choice-arrow { display: grid; place-items: center; min-inline-size: 44px; min-block-size: 44px; padding: 0; margin-block-start: 4px; color: var(--is-accent); background: transparent; border: 0; cursor: pointer; }
+.is-choice-strip .is-choice-arrow:disabled { visibility: hidden; opacity: 0; }
+.is-choice-arrow svg { inline-size: 28px; block-size: 28px; }
+.is-choice-arrow[data-strip-direction="previous"] svg { transform: scaleX(-1); }
+#site-content .is-choice-strip[data-overflow="true"] :is(#world-terms-list,#people-list) {
+  min-inline-size: 0;
+  padding-inline: var(--rail-start-space, 0px) var(--rail-end-space, 0px);
+  mask-image: none;
 }
-.reading.is-refined-stage #world-terms-list .is-side-tab[aria-pressed="true"]::before { opacity: 1; }
+.is-choice-strip[data-overflow="true"] .chapter-list > li[data-rail-partial] { opacity: 0; pointer-events: none; }
 .reading.is-refined-stage #world-terms .chapter-entry { border: 0; }
 .reading.is-refined-stage #people-list .is-side-tab .witch-sigil { color: var(--is-accent); filter: none; }
 .reading.is-refined-stage #people-list .is-side-tab[aria-pressed="false"] .witch-sigil { color: var(--is-accent); filter: none; }
@@ -463,7 +476,6 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   .reading.is-refined-stage .profile-record .profile-portrait > img { block-size: 100%; object-position: 88% 38%; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 66%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 66%, transparent); mask-composite: intersect; }
   .reading.is-refined-stage #profile-panel { box-sizing: content-box; inline-size: 100%; margin-inline: -16px; padding-inline: 16px; padding-block-start: 16px; }
   .reading.is-refined-stage #profile-panel::before { content: none; }
-  .reading.is-refined-stage #people-list .is-side-tab { padding-inline: 1rem .5rem; }
   .reading.is-refined-stage #people-directory .is-person-notes { display: contents; }
   .reading.is-refined-stage #people-directory .is-person-notes > #person-role { grid-area: 1 / 1; }
   .reading.is-refined-stage #people-directory .is-person-notes > #person-title { grid-area: 2 / 1; }

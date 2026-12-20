@@ -42,7 +42,6 @@
     '.profile-record, #guide-tabs, #world-terms .chapter-index, #world-terms .chapter-entry'
   )];
   const horizontalStrips = main.querySelectorAll('#people-list, #world-terms-list');
-  const mobile = matchMedia('(max-width: 48rem)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionDuration = value => reducedMotion.matches ? 0 : value;
   let scrollFrame = 0;
@@ -56,6 +55,164 @@
     }
   }
 
+  const stripWidths = new WeakMap();
+  const stripTimers = new WeakMap();
+  const touchedStrips = new WeakSet();
+  const stripEdgeTolerance = 2;
+
+  function clearPartialStripItems(list) {
+    for (const item of list.children) item.removeAttribute('data-rail-partial');
+  }
+
+  function markPartialStripItems(list) {
+    const bounds = list.getBoundingClientRect();
+    for (const item of list.children) {
+      const rect = item.getBoundingClientRect();
+      const partial = rect.right > bounds.left && rect.left < bounds.right && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1);
+      item.toggleAttribute('data-rail-partial', partial);
+    }
+  }
+
+  function settleStrip(list) {
+    if (!list.parentElement.hasAttribute('data-overflow')) {
+      clearPartialStripItems(list);
+      return;
+    }
+    const bounds = list.getBoundingClientRect();
+    const items = [...list.children];
+    const complete = items.map(item => item.getBoundingClientRect()).filter(item => item.left >= bounds.left - 1 && item.right <= bounds.right + 1);
+    const max = list.scrollWidth - list.clientWidth;
+    if (list.scrollLeft <= stripEdgeTolerance) {
+      list.scrollLeft = 0;
+    } else if (list.scrollLeft >= max - stripEdgeTolerance) {
+      list.scrollLeft = max;
+    } else if (complete.length) {
+      const center = (complete[0].left + complete.at(-1).right) / 2;
+      const delta = center - (bounds.left + bounds.right) / 2;
+      if (Math.abs(delta) > 2) list.scrollLeft += delta;
+    }
+    markPartialStripItems(list);
+    syncHorizontalStrip(list);
+  }
+
+  function queueStripSettle(list) {
+    clearTimeout(stripTimers.get(list));
+    if (!touchedStrips.has(list)) stripTimers.set(list, setTimeout(() => settleStrip(list), 120));
+  }
+
+  function revealStripButton(list, button) {
+    if (!button || list.scrollWidth <= list.clientWidth) return;
+    const bounds = list.getBoundingClientRect();
+    const item = button.getBoundingClientRect();
+    if (item.left < bounds.left || item.right > bounds.right) list.scrollLeft += item.left - bounds.left;
+  }
+
+  function syncHorizontalStrip(list) {
+    const strip = list.parentElement;
+    const controls = strip.querySelectorAll('[data-strip-direction]');
+    const horizontal = /auto|scroll/.test(getComputedStyle(list).overflowX) && list.clientWidth > 0;
+    const available = strip.hasAttribute('data-overflow') ? strip.clientWidth : list.clientWidth;
+    const items = [...list.children].map(item => item.getBoundingClientRect());
+    const extent = items.length ? items.at(-1).right - items[0].left : 0;
+    const overflowing = horizontal && extent > available + 1;
+    if (overflowing) {
+      strip.dataset.overflow = 'true';
+      if (stripWidths.get(list) !== list.clientWidth && items.length) {
+        const firstGroup = items.filter(item => item.right - items[0].left <= list.clientWidth + 1);
+        const lastGroup = items.filter(item => items.at(-1).right - item.left <= list.clientWidth + 1);
+        const space = width => Math.max(0, Math.round((list.clientWidth - width) / 8) * 4) + 'px';
+        if (firstGroup.length) list.style.setProperty('--rail-start-space', space(firstGroup.at(-1).right - items[0].left));
+        if (lastGroup.length) list.style.setProperty('--rail-end-space', space(items.at(-1).right - lastGroup[0].left));
+        queueStripSettle(list);
+      }
+    } else {
+      delete strip.dataset.overflow;
+      list.style.removeProperty('--rail-start-space');
+      list.style.removeProperty('--rail-end-space');
+      clearPartialStripItems(list);
+    }
+    if (list.clientWidth && stripWidths.get(list) !== list.clientWidth) {
+      stripWidths.set(list, list.clientWidth);
+      revealStripButton(list, list.querySelector('button[aria-pressed="true"]'));
+      if (overflowing) markPartialStripItems(list);
+    }
+    const limit = list.scrollWidth - list.clientWidth;
+    const canPrevious = overflowing && list.scrollLeft > stripEdgeTolerance;
+    const canNext = overflowing && list.scrollLeft < limit - stripEdgeTolerance;
+    controls[0].disabled = !canPrevious;
+    controls[1].disabled = !canNext;
+    setScrollHint(list, 'left', canPrevious);
+    setScrollHint(list, 'right', canNext);
+  }
+
+  for (const list of horizontalStrips) {
+    const strip = list.parentElement;
+    strip.querySelectorAll('[data-strip-direction]').forEach(control => {
+      control.addEventListener('click', () => {
+        const bounds = list.getBoundingClientRect();
+        const items = [...list.children].map(item => item.getBoundingClientRect());
+        if (control.dataset.stripDirection === 'next') {
+          const next = items.find(item => item.right > bounds.right + 1 && item.left > bounds.left + 1);
+          list.scrollLeft += next ? next.left - bounds.left : list.clientWidth;
+        } else {
+          const previous = items.find(item => item.left >= bounds.left - list.clientWidth && item.left < bounds.left - 1);
+          list.scrollLeft += previous ? previous.left - bounds.left : -list.clientWidth;
+        }
+        settleStrip(list);
+      });
+    });
+    list.addEventListener('pointerdown', () => clearPartialStripItems(list), { passive: true });
+    list.addEventListener('touchstart', () => {
+      touchedStrips.add(list);
+      clearTimeout(stripTimers.get(list));
+    }, { passive: true });
+    for (const eventName of ['touchend', 'touchcancel']) list.addEventListener(eventName, () => {
+      touchedStrips.delete(list);
+      queueStripSettle(list);
+    }, { passive: true });
+    list.addEventListener('scroll', () => queueStripSettle(list), { passive: true });
+    list.addEventListener('focusin', event => {
+      revealStripButton(list, event.target.closest('button'));
+      settleStrip(list);
+    });
+  }
+
+  const worldCard = main.querySelector('#world-term');
+  const compactWorld = matchMedia('(max-width: 48rem)');
+  let worldReadingTimer = 0;
+
+  function settleWorldReading() {
+    if (!compactWorld.matches || document.body.dataset.view !== 'world') return;
+    const bottom = main.getBoundingClientRect().bottom;
+    const lineBoundary = bottom - 4;
+    const walker = document.createTreeWalker(worldCard, NodeFilter.SHOW_TEXT);
+    let adjustment = 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const line of range.getClientRects()) {
+        if (line.width && line.height && line.top < bottom && line.bottom > lineBoundary) {
+          adjustment = Math.max(adjustment, line.bottom - lineBoundary);
+        }
+      }
+    }
+    if (adjustment > 0.5) main.scrollTop += Math.ceil(adjustment);
+  }
+
+  function queueWorldReadingSettle() {
+    clearTimeout(worldReadingTimer);
+    if (compactWorld.matches && document.body.dataset.view === 'world') {
+      worldReadingTimer = setTimeout(settleWorldReading, 120);
+    }
+  }
+
+  main.addEventListener('scroll', queueWorldReadingSettle, { passive: true });
+  main.addEventListener('click', event => {
+    if (event.target.closest('#world-terms-list')) queueWorldReadingSettle();
+  });
+  window.addEventListener('resize', queueWorldReadingSettle);
+
   function queueScrollHints() {
     if (scrollFrame) return;
     scrollFrame = requestAnimationFrame(() => {
@@ -68,8 +225,7 @@
         setScrollHint(node, 'down', limit > threshold && node.scrollTop < limit - 12);
       }
       for (const node of horizontalStrips) {
-        const limit = node.scrollWidth - node.clientWidth;
-        setScrollHint(node, 'right', mobile.matches && limit > 8 && node.scrollLeft < limit - 8);
+        syncHorizontalStrip(node);
       }
     });
   }
