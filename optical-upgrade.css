@@ -324,10 +324,6 @@ body[data-view="home"] :is(.optical-rose-halo, .optical-moon-aura) {
   transition: opacity 180ms ease;
 }
 
-#people-directory #people-list button[aria-pressed="false"]:not(:hover, :focus-visible) {
-  opacity: .68;
-}
-
 #people-directory #people-list button[aria-pressed="true"]::after,
 #guide-platform-tabs .isolde-guide-platform-tab[aria-selected="true"]::after {
   content: "";
