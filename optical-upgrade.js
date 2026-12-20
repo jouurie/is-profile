@@ -4,6 +4,7 @@
   const main = document.querySelector('#site-content');
   const menu = document.querySelector('#site-menu');
   const root = document.documentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const body = document.body;
   const screens = [...main.querySelectorAll('section[data-screen]')];
 
@@ -51,9 +52,13 @@
       class: className, viewBox: '0 0 240 240', 'aria-hidden': 'true',
       focusable: 'false', fill: 'none', stroke: 'currentColor'
     }, parent);
-    const outer = svgNode('g', { class: 'optical-rose-outer', 'stroke-width': .6 }, svg);
-    const inner = svgNode('g', { class: 'optical-rose-inner', 'stroke-width': .65 }, svg);
-    for (const radius of [114, 108, 98]) svgNode('circle', { cx: 120, cy: 120, r: radius }, outer);
+    const musicDeck = className === 'optical-music-disc';
+    const outer = svgNode('g', { class: 'optical-rose-outer' + (musicDeck ? ' is-astrolabe-ring is-astrolabe-outer' : ''), 'stroke-width': musicDeck ? .75 : .6 }, svg);
+    const inner = svgNode('g', { class: 'optical-rose-inner' + (musicDeck ? ' is-astrolabe-ring is-astrolabe-inner' : ''), 'stroke-width': musicDeck ? .75 : .65 }, svg);
+    for (const radius of [114, 108, 98]) {
+      const track = musicDeck && radius === 108 ? { class: 'is-astrolabe-progress', pathLength: 100 } : {};
+      svgNode('circle', { cx: 120, cy: 120, r: radius, ...track }, outer);
+    }
     for (let index = 0; index < 12; index++) {
       const spoke = svgNode('g', { transform: 'rotate(' + (index * 30) + ' 120 120)' }, outer);
       svgNode('path', { d: 'M120 6v10 M117 10h6 M120 23 C106 32 106 51 120 66 C134 51 134 32 120 23Z' }, spoke);
@@ -68,8 +73,56 @@
   astrolabe(scene, 'optical-rose-halo');
   astrolabe(document.querySelector('#music-player'), 'optical-music-disc');
 
+  // Reuse the selected keyword's actual illustration and the existing
+  // astrolabe geometry. A motif appears only in a disjoint empty region.
+  function attachReadingMotif(panel, copy, title, termImage) {
+    if (!panel || !copy || !title) return;
+    const motif = termImage ? decoration('is-stage-motif is-stage-term-motif', panel, 'img') : astrolabe(panel, 'is-stage-motif is-stage-guide-motif');
+    if (termImage) motif.alt = '';
+    let job = 0;
+    const intersects = (a,b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const update = () => {
+      job = 0;
+      motif.hidden = false;
+      if (!panel.getBoundingClientRect().width || !matchMedia('(min-width: 60rem)').matches) { motif.hidden = true; return; }
+      if (termImage) {
+        if (!termImage.getAttribute('src') || termImage.hidden) { motif.hidden = true; return; }
+        if (motif.getAttribute('src') !== termImage.getAttribute('src')) motif.src = termImage.getAttribute('src');
+      } else {
+        const angle = [...title.textContent].reduce((sum, character) => sum + character.codePointAt(0), 0) % 90;
+        motif.style.setProperty('--is-motif-angle', angle + 'deg');
+      }
+      const panelBox = panel.getBoundingClientRect();
+      const regions = [];
+      for (const node of panel.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,button,a,img')) {
+        if (node === motif || node.contains(motif) || node.closest('[hidden]')) continue;
+        const bounds = node.getBoundingClientRect();
+        if (!bounds.width || !bounds.height || bounds.bottom <= panelBox.top || bounds.top >= panelBox.bottom) continue;
+        if (node.matches('img,button,a')) regions.push(bounds);
+        else { const range = document.createRange(); range.selectNodeContents(node); regions.push(...range.getClientRects()); }
+      }
+      const fits = () => {
+        const r = motif.getBoundingClientRect();
+        return r.width > 0 && r.left >= panelBox.left && r.right <= panelBox.right + 1 && r.top >= panelBox.top && r.bottom <= panelBox.bottom + 1
+          && !regions.some(region => intersects(r,region));
+      };
+      motif.dataset.anchor = 'bottom';
+      if (fits()) return;
+      motif.dataset.anchor = 'top';
+      if (!fits()) motif.hidden = true;
+    };
+    const schedule = () => { if (!job) job = requestAnimationFrame(update); };
+    new MutationObserver(schedule).observe(copy,{childList:true,subtree:true});
+    new ResizeObserver(schedule).observe(panel);
+    copy.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('hashchange',schedule);
+    schedule();
+  }
+  attachReadingMotif(document.querySelector('#world-term'), document.querySelector('#world-term-copy'), document.querySelector('#world-term-title'), document.querySelector('#world-term-art'));
+  attachReadingMotif(document.querySelector('#guide-panel'), document.querySelector('#guide-body'), document.querySelector('#guide-title'));
+
   function sweepPlate(plate) {
-    if (document.hidden || !menu.hidden) return;
+    if (reducedMotion.matches || document.hidden || !menu.hidden) return;
     const band = plate?.querySelector('.optical-sheen-band');
     if (!band?.getClientRects().length) return;
     sheenAnimations.get(band)?.cancel();
@@ -106,14 +159,14 @@
 
   function resolve(node) {
     return node.animate([
-      { clipPath: 'inset(0 100% 0 0)', opacity: .2, transform: 'translateX(-4px)' },
-      { clipPath: 'inset(0 0 0 0)', opacity: 1, transform: 'translateX(0)' }
-    ], { duration: 180, easing: ease });
+      { opacity: .2, transform: 'translateX(-4px)' },
+      { opacity: 1, transform: 'translateX(0)' }
+    ], { duration: reducedMotion.matches ? 0 : 180, easing: ease });
   }
 
   function animateLayer(layer, keyframes, timing) {
     layer.setAttribute('data-running', '');
-    const animation = layer.animate(keyframes, timing);
+    const animation = layer.animate(keyframes, reducedMotion.matches ? { ...timing, duration: 0 } : timing);
     layerAnimations.set(layer, animation);
     function hideLayer() {
       if (layerAnimations.get(layer) !== animation) return;
@@ -141,15 +194,15 @@
     const x = (sigil.width ? sigil.left + sigil.width / 2 : innerWidth / 2) - viewport.left;
     const y = (sigil.height ? sigil.top + sigil.height / 2 : 0) - viewport.top;
     const cover = viewport.width + viewport.height + Math.abs(x) + Math.abs(y);
-    const timings = { duration: 220, easing: ease };
+    if (reducedMotion.matches) return;
+    const initialScale = 14 / cover;
+    frontier.style.clipPath = "polygon(" + diamond(x, y, cover).join(",") + ")";
+    frontier.style.transformOrigin = x + "px " + y + "px";
+    rim.style.clipPath = diamondRim(x, y, cover, 2.5);
     sceneAnimations.push(animateLayer(frontier, [
-      { clipPath: 'polygon(' + diamond(x, y, 14).join(',') + ')', opacity: .72 },
-      { clipPath: 'polygon(' + diamond(x, y, cover).join(',') + ')', opacity: 0 }
-    ], timings));
-    sceneAnimations.push(rim.animate([
-      { clipPath: diamondRim(x, y, 14, 2.5) },
-      { clipPath: diamondRim(x, y, cover, 2.5) }
-    ], timings));
+      { transform: "scale(" + initialScale + ")", opacity: .72 },
+      { transform: "scale(1)", opacity: 0 }
+    ], { duration: 220, easing: ease }));
   }
 
   function openingCaption() {
@@ -282,6 +335,7 @@
   }
 
   function startBurst(rect, seal) {
+    if (reducedMotion.matches) return;
     if (!context || !rect?.width || !rect.height || document.hidden || !menu.hidden) return;
     if (!seal && burst?.seal) return;
     const x = seal ? rect.left + rect.width / 2 : rect.right - 10;
@@ -342,7 +396,7 @@
     if (caption) captionAnimation = resolve(caption);
     const plate = document.querySelector('#opening-list > li[data-offset="0"] .opening-plate');
     sweepPlate(plate);
-    startBurst(plate?.getBoundingClientRect(), false);
+    startBurst(plate?.getBoundingClientRect(), true);
   }).observe(opening, { attributes: true, attributeFilter: ['data-index'] });
 
   const portrait = document.querySelector('#person-plate');
@@ -369,7 +423,7 @@
     const details = window.characterDetails;
     const full = window.profileText;
     const roster = document.querySelector('[data-screen="people"]');
-    const menuPaths = new Set(routes.map(route => character.menuBlurBackgrounds[route]).filter(Boolean));
+    const menuPaths = new Set(routes.map(route => character.menuBackgrounds[route]).filter(Boolean));
     const retained = [];
     const known = new Set();
     let queue = [];
@@ -417,7 +471,7 @@
         .flatMap(group => (group.cards ?? []).map(card => card.art))),
       music: []
     };
-    for (const route of routes) queueImages(route, [character.menuBlurBackgrounds[route]]);
+    for (const route of routes) queueImages(route, [character.menuBackgrounds[route]]);
     for (const route of routes) queueImages(route, [character.menuBackgrounds[route], ...extras[route]]);
 
     function decode(path) {

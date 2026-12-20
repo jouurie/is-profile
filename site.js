@@ -83,7 +83,7 @@
 
   function paragraphNodes(entries, render = line => element('p', line)) {
     const lines = Array.isArray(entries) ? entries : [entries];
-    return lines.filter(Boolean).flatMap(line => proseSentences(line).map(render));
+    return lines.filter(Boolean).flatMap(line => line.split(/\r?\n\r?\n/u).map(render));
   }
 
   function paragraphs(target, entries) {
@@ -143,7 +143,17 @@
     return paragraph;
   }
 
-  const guideParagraphs = entries => paragraphNodes(entries, guideParagraph);
+  const guideParagraphs = entries => {
+    const nodes = paragraphNodes(entries, guideParagraph);
+    if (nodes.length < 4 || !nodes.every(node => node.localName === 'p' && !node.children.length)) return nodes;
+    const combined = [];
+    for (let index = 0; index < nodes.length; index += 2) {
+      const paragraph = nodes[index];
+      if (nodes[index + 1]) paragraph.append(' ', ...nodes[index + 1].childNodes);
+      combined.push(paragraph);
+    }
+    return combined;
+  };
 
   function appendStatusPreviews(explanation) {
     const previews = element('ul');
@@ -173,6 +183,15 @@
           block.append(...guideParagraphs(line));
         }
       }
+      // Keep the source group's ordered prose together instead of producing a run of isolated sentences.
+      const prose = [...block.children].filter(child => child.localName === 'p');
+      if (prose.length >= 4 && (target.id === 'profile-body' || prose.every(child => !child.children.length))) {
+        for (let index = 0; index + 1 < prose.length; index += 2) {
+          if (prose[index].nextElementSibling !== prose[index + 1]) continue;
+          prose[index].append(' ', ...prose[index + 1].childNodes);
+          prose[index + 1].remove();
+        }
+      }
       target.append(block);
     }
   }
@@ -198,6 +217,7 @@
       const label = labelFor(entry);
       const button = element('button');
       button.type = 'button';
+      button.classList.add('is-side-tab');
       button.setAttribute('aria-controls', select.getAttribute('aria-controls'));
       button.append(element('span', label));
       if (portrait && entry.portraitId) {
@@ -263,7 +283,7 @@
         for (const node of [byId('person-plate'), title, role, copy]) {
           node.getAnimations().forEach(animation => animation.cancel());
           node.animate([{opacity: .24, transform: 'translateX(' + distance + 'px)'}, {opacity: 1, transform: 'none'}],
-            {duration: 320, easing: 'cubic-bezier(.2,.7,.25,1)'});
+            {duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320, easing: 'cubic-bezier(.2,.7,.25,1)'});
         }
       }
       select.selectedIndex = index;
@@ -309,8 +329,16 @@
     const image = portrait.querySelector('img');
     portrait.classList.add('profile-portrait--landscape');
     image.addEventListener('error', () => { portrait.hidden = true; }, { once: true });
+    const fitProfileArtwork = () => {
+      if (!image.naturalHeight) return;
+      portrait.style.setProperty('--is-profile-native-height', image.naturalHeight + 'px');
+      portrait.toggleAttribute('data-native-limited', image.naturalHeight < innerHeight * .75);
+    };
+    image.addEventListener('load', fitProfileArtwork);
+    window.addEventListener('resize', fitProfileArtwork, { passive: true });
     image.loading = 'lazy';
     image.src = character.profileArt;
+    if (image.complete) fitProfileArtwork();
     portrait.hidden = false;
   }
 
@@ -398,6 +426,7 @@
       for (const title of group.items) {
         const button = element('button', title);
         button.type = 'button';
+        button.classList.add('is-side-tab');
         button.id = prefix + '-tab-' + (buttons.length + 1);
         button.setAttribute('role', 'tab');
         button.setAttribute('aria-controls', panel.id);
@@ -443,10 +472,70 @@
   const quote = profile.find(line => line?.startsWith('“'));
   const example = profile.filter(line => line && line !== quote);
   const intro = full?.intro ?? example;
-  paragraphs(byId('intro-copy'), intro);
+  // Preserve every supplied source paragraph. The authored six groups have
+  // separate scene/relationship and investigation roles; no text is rewritten.
+  const sceneGroups = intro.length === 6 ? [intro[1], intro[3], intro[5]] : intro.slice(0, Math.ceil(intro.length / 2));
+  const clueGroups = intro.length === 6 ? [intro[0], intro[2], intro[4]] : intro.slice(Math.ceil(intro.length / 2));
+  for (const [panelId, groups] of [['intro-copy', sceneGroups], ['intro-clues', clueGroups]]) {
+    const panel = byId(panelId);
+    for (const group of groups) {
+      const unit = element('div');
+      unit.className = 'is-intro-source-unit';
+      paragraphs(unit, group);
+      panel.append(unit);
+    }
+  }
+  const syncIntroScrollEdge = panel => {
+    panel.dataset.scrollEnd = panel.scrollHeight - panel.clientHeight - panel.scrollTop > 1 ? 'pending' : 'reached';
+  };
+  for (const panel of [byId('intro-copy'), byId('intro-clues')]) {
+    panel.addEventListener('scroll', () => syncIntroScrollEdge(panel), {passive:true});
+    const scrollObserver = new ResizeObserver(() => syncIntroScrollEdge(panel));
+    scrollObserver.observe(panel);
+  }
+  const introTabs = [byId('intro-story-tab'), byId('intro-clue-tab')];
+  const selectIntroTab = (index, focus = false) => {
+    introTabs.forEach((button, i) => {
+      const active = i === index;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+      const panel = byId(button.getAttribute('aria-controls'));
+      panel.hidden = !active;
+      if (active) { panel.scrollTop = 0; syncIntroScrollEdge(panel); }
+    });
+    if (focus) introTabs[index].focus({preventScroll:true});
+  };
+  introTabs.forEach((button, index) => {
+    button.addEventListener('click', () => selectIntroTab(index));
+    button.addEventListener('keydown', event => {
+      const target = {ArrowLeft:1-index, ArrowRight:1-index, Home:0, End:1}[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      selectIntroTab(target, true);
+    });
+  });
   if (full?.hook) {
-    byId('intro-hook').textContent = full.hook;
-    byId('intro-hook').hidden = false;
+    const hook = byId('intro-hook');
+    const connective = '그러다 저주가 닥치면';
+    const quotation = '‘마녀의 신부’라';
+    const phraseNode = text => { const span = element('span', text); span.className = 'is-hook-phrase'; return span; };
+    const breakAt = full.hook.indexOf(' ' + connective);
+    if (breakAt < 0) {
+      hook.textContent = full.hook;
+    } else {
+      const first = full.hook.slice(0, breakAt + 1);
+      const quoteAt = first.indexOf(quotation);
+      const firstNodes = quoteAt < 0 ? [document.createTextNode(first)] : [
+        document.createTextNode(first.slice(0, quoteAt)),
+        phraseNode(quotation),
+        document.createTextNode(first.slice(quoteAt + quotation.length))
+      ];
+      hook.replaceChildren(...firstNodes, document.createElement('br'),
+        phraseNode(connective),
+        document.createTextNode(' '),
+        phraseNode(full.hook.slice(breakAt + 1 + connective.length).trimStart()));
+    }
+    hook.hidden = false;
   }
 
   const traits = full?.traits ?? [];
@@ -477,7 +566,7 @@
     const frame = byId('world-term-frame');
     if (frame) {
       image.addEventListener('load', () => {
-        image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+        image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180, easing: 'ease-out' });
       });
     }
     renderEntryIndex({
@@ -494,6 +583,19 @@
   }
   if (storyTopics) {
     const copy = byId('world-story-topics-copy');
+    const storyReader = byId('world-story-topic-reader');
+    const storyReaderTitle = byId('world-story-topic-reader-title');
+    const storyReaderCopy = byId('world-story-topic-reader-copy');
+    let activeStory = null;
+    storyReader.addEventListener('close', () => {
+      if (!activeStory) return;
+      const {button, back} = activeStory;
+      back.replaceChildren(...storyReaderCopy.childNodes);
+      button.setAttribute('aria-expanded', 'false');
+      activeStory = null;
+      button.focus({preventScroll: true});
+    });
+    window.addEventListener('hashchange', () => { if (storyReader.open) storyReader.close(); });
     const groups = storyTopics.groups ?? [{ lines: [storyTopics.body] }];
     const artwork = {'재판': 'trial', '마을': 'village', '오염': 'stain', '적대자': 'inquisitors', '이졸데': 'isolde', '후일담': 'epilogue'};
     for (const [index, group] of groups.entries()) {
@@ -521,12 +623,17 @@
       button.type = 'button';
       button.className = 'world-story-topic-toggle';
       button.setAttribute('aria-label', title);
-      button.setAttribute('aria-controls', back.id);
+      button.setAttribute('aria-controls', storyReader.id);
+      button.setAttribute('aria-haspopup', 'dialog');
       button.setAttribute('aria-expanded', 'false');
       button.addEventListener('click', () => {
-        const expanded = button.getAttribute('aria-expanded') === 'false';
-        button.setAttribute('aria-expanded', String(expanded));
-        back.setAttribute('aria-hidden', String(!expanded));
+        if (storyReader.open) return;
+        activeStory = {button, back};
+        storyReaderTitle.textContent = title;
+        storyReaderCopy.replaceChildren(...back.childNodes);
+        button.setAttribute('aria-expanded', 'true');
+        storyReader.showModal();
+        storyReaderCopy.scrollTop = 0;
       });
       card.append(button, front, back);
       copy.append(card);
@@ -547,6 +654,33 @@
     let touchPreview = false;
     let previewReady = false;
     let pendingPointer = '';
+    let tiltFrame = 0;
+    let tiltPoint = null;
+    const applyTilt = () => {
+      tiltFrame = 0;
+      if (!tiltPoint) return;
+      const {x, y} = tiltPoint;
+      trigger.style.setProperty('--rx', (2 * (0.5 - y) * 4).toFixed(2) + 'deg');
+      trigger.style.setProperty('--ry', (2 * (x - 0.5) * 4).toFixed(2) + 'deg');
+      trigger.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      trigger.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      trigger.style.setProperty('--glow-alpha', '1');
+    };
+    const resetTilt = () => {
+      if (tiltFrame) cancelAnimationFrame(tiltFrame);
+      tiltFrame = 0; tiltPoint = null;
+      for (const variable of ['--rx','--ry','--gx','--gy','--glow-alpha']) trigger.style.removeProperty(variable);
+    };
+    trigger.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || dialog.open) return;
+      const box = trigger.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const clamp = value => Math.max(0, Math.min(1, value));
+      tiltPoint = {x:clamp((event.clientX-box.left)/box.width),y:clamp((event.clientY-box.top)/box.height)};
+      if (!tiltFrame) tiltFrame = requestAnimationFrame(applyTilt);
+    }, {passive:true});
+    trigger.addEventListener('pointerleave', resetTilt, {passive:true});
+    trigger.addEventListener('pointercancel', resetTilt, {passive:true});
 
     function updatePreview() {
       const wanted = mousePreview || touchPreview;
@@ -563,6 +697,7 @@
         }, () => {});
       }
       trigger.classList.toggle('show-color', wanted && previewReady);
+      if (!wanted) resetTilt();
     }
 
     function resetPreview() {
@@ -599,6 +734,7 @@
       expanded.alt = person.name + ' \uCEEC\uB7EC \uCD08\uC0C1';
       expanded.src = portraitImages[person.portraitId].full;
       trigger.focus({preventScroll: true});
+      resetTilt();
       dialog.showModal();
     });
     dialog.addEventListener('close', () => {
@@ -618,6 +754,7 @@
 
     return entry => {
       person = entry;
+      resetTilt();
       trigger.hidden = !entry.portraitId;
       trigger.setAttribute('aria-label', entry.name + ' \uCEEC\uB7EC \uCD08\uC0C1 \uD655\uB300 \uBCF4\uAE30');
       previewReady = false;
@@ -632,7 +769,10 @@
   if (details.people?.length) {
     if (full?.people?.length) {
       const introduction = byId('people-intro');
-      paragraphs(introduction, full.people);
+      const [firstParagraph, ...remainingParagraphs] = full.people;
+      const [lead, ...bodySentences] = proseSentences(firstParagraph ?? '');
+      paragraphs(introduction, [lead, bodySentences.join(' '), ...remainingParagraphs]);
+      byId('people-directory').after(introduction);
       introduction.hidden = false;
     }
     renderEntryIndex({
@@ -711,6 +851,11 @@
     return link;
   });
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function closeCharacterList() {
+    characterList.open = false;
+    menu.inert = false;
+  }
   let closingMenu;
   function setMenu(open) {
     closingMenu?.cancel();
@@ -718,7 +863,7 @@
     if (menu.hidden !== open) return;
     menu.hidden = !open;
     characterList.hidden = !open;
-    if (!open) characterList.open = false;
+    if (!open) closeCharacterList();
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.querySelector('.menu-label').textContent = open ? '닫기' : '메뉴';
     content.inert = open;
@@ -727,7 +872,7 @@
   }
   function dismissMenu() {
     if (closingMenu || menu.hidden) return;
-    closingMenu = menu.animate([{opacity: 1}, {opacity: 0}], {duration: 140, easing: 'ease-out'});
+    closingMenu = menu.animate([{opacity: 1}, {opacity: 0}], {duration: reducedMotion.matches ? 0 : 180, easing: 'ease-out'});
     closingMenu.onfinish = () => setMenu(false);
     menuButton.focus({preventScroll: true});
   }
@@ -736,7 +881,7 @@
     const opening = openings[index];
     byId('opening-entry').dataset.index = String(index);
     byId('opening-title').textContent = opening?.title ?? '';
-    byId('opening-copy').textContent = proseSentences(opening?.excerpt ?? '').join('\n');
+    byId('opening-copy').textContent = proseSentences(opening?.excerpt ?? '').join(' ');
     const dialogue = byId('opening-dialogue');
     dialogue.textContent = opening?.dialogue ?? '';
     dialogue.hidden = !dialogue.textContent;
@@ -978,13 +1123,29 @@
     }
   }
 
+  characterList.addEventListener('toggle', () => { menu.inert = characterList.open && !menu.hidden; });
+  let menuPressPointer = null;
+  function clearMenuPress(event) {
+    if (event.pointerId !== undefined && event.pointerId !== menuPressPointer) return;
+    menuPressPointer = null;
+    delete menuButton.dataset.pressed;
+  }
+  menuButton.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    menuPressPointer = event.pointerId;
+    menuButton.dataset.pressed = 'true';
+  });
+  window.addEventListener('pointerup', clearMenuPress);
+  window.addEventListener('pointercancel', clearMenuPress);
+  window.addEventListener('blur', clearMenuPress);
+  document.addEventListener('visibilitychange', event => { if (document.hidden) clearMenuPress(event); });
   menuButton.addEventListener('click', () => {
     if (menu.hidden || closingMenu) setMenu(true);
     else dismissMenu();
   });
 
   document.addEventListener('click', (event) => {
-    if (!characterList.contains(event.target)) characterList.open = false;
+    if (!characterList.contains(event.target)) closeCharacterList();
     if (!menu.hidden && !event.target.closest('.menu, .brand-group')) setMenu(false);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const link = event.target.closest('a[href^="#"]');
@@ -1004,18 +1165,44 @@
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || menu.hidden) return;
     if (characterList.open) {
-      characterList.open = false;
+      closeCharacterList();
       characterList.querySelector('summary').focus({preventScroll: true});
       return;
     }
     dismissMenu();
   });
   characterList.addEventListener('focusout', event => {
-    if (event.relatedTarget && !characterList.contains(event.relatedTarget)) characterList.open = false;
+    if (event.relatedTarget && !characterList.contains(event.relatedTarget)) closeCharacterList();
   });
 
   window.addEventListener('popstate', () => showRoute());
   window.addEventListener('hashchange', () => showRoute());
+
+  // One mirrored, tapered gothic ornament for the actual reading hierarchy.
+  const dividerArt = '<svg class="is-role-divider" viewBox="0 0 700 48" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
+    '<path fill="currentColor" opacity=".52" d="M0 24 234 23.25H268V24.75H234ZM700 24 466 23.25H432V24.75H466Z"/>' +
+    '<path stroke="currentColor" stroke-width="1.05" vector-effect="non-scaling-stroke" opacity=".82" d="M278 24C310 23 337 9 350 2C363 9 390 23 422 24C390 25 363 39 350 46C337 39 310 25 278 24Z M316 24Q323 16 331 15Q334 5 350 8Q366 5 369 15Q377 16 384 24Q377 32 369 33Q366 43 350 40Q334 43 331 33Q323 32 316 24Z M333 24C339 19 341 13 350 10C359 13 361 19 367 24C361 29 359 35 350 38C341 35 339 29 333 24Z M331 15Q337 21 331 24Q337 27 331 33M369 15Q363 21 369 24Q363 27 369 33"/>' +
+    '<path fill="currentColor" d="M350 15Q352 22 359 24Q352 26 350 33Q348 26 341 24Q348 22 350 15ZM265 18Q266 23 271 24Q266 25 265 30Q264 25 259 24Q264 23 265 18ZM435 18Q436 23 441 24Q436 25 435 30Q434 25 429 24Q434 23 435 18Z"/></svg>';
+  const worldDividerArt = '<svg class="is-role-divider is-world-divider" viewBox="0 0 460 40" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
+    '<path fill="currentColor" opacity=".52" d="M0 20 170 19H192V21H170ZM460 20 290 19H268V21H290Z"/>' +
+    '<path stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8" d="M192 20Q203 20 211 13Q218 13 221 6L230 1 239 6Q242 13 249 13Q257 20 268 20Q257 20 249 27Q242 27 239 34L230 39 221 34Q218 27 211 27Q203 20 192 20Z M216 20C217 14 223 13 226 15C221 9 230 7 230 12C230 7 239 9 234 15C237 13 243 14 244 20C243 26 237 27 234 25C239 31 230 33 230 28C230 33 221 31 226 25C223 27 217 26 216 20Z M187 20L192 16 197 20 192 24ZM263 20L268 16 273 20 268 24Z"/>' +
+    '<path fill="currentColor" d="M230 13Q231 19 237 20Q231 21 230 27Q229 21 223 20Q229 19 230 13Z"/></svg>';
+  const dividerSelectors = new Map([
+    ['#intro-hook:not([hidden])', dividerArt],
+    ['#world-copy:has(> p + p) > p:first-child', worldDividerArt]
+  ]);
+  const addReadingDividers = () => {
+    for (const [selector, ornament] of dividerSelectors) {
+      for (const heading of document.querySelectorAll(selector)) {
+        if (heading.nextElementSibling?.matches('.is-role-divider')) continue;
+        heading.insertAdjacentHTML('afterend', ornament);
+      }
+    }
+  };
+  addReadingDividers();
+  new MutationObserver(addReadingDividers).observe(document.getElementById('site-content'), {
+    childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']
+  });
 
   header.hidden = false;
   showRoute({ focus: false });

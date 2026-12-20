@@ -29,7 +29,7 @@ window.characterSite = {
   accent: "#aab8ff",
   ink: "#f5f5fa",
   muted: "#9ca4ca",
-  rule: "rgba(171, 184, 255, 0.35)",
+  rule: "rgba(170, 184, 255, 0.35)",
   sigil: "quill",
   link: "https://elyn.ai/characters/78a00c2b-c511-4aba-a866-67aed555b484",
   profile: [

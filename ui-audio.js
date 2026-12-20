@@ -1,14 +1,15 @@
 (() => {
   'use strict';
 
+  const resource = document.currentScript.src;
   const clips = {};
   for (const [kind, name, volume] of [
-    ['click', 'https://cdn.jsdelivr.net/gh/manuel-palacio/brickstorm@90673e14473430ef16a3b163431dc03d6adc6fd0/public/audio/ui-click.ogg', 0.23],
-    ['page', 'https://cdn.jsdelivr.net/gh/receptron/mulmocast-media@95ced27ff8e8e06b9e2f2341de40414d97c3a411/soundeffects/kenney/rpg-audio/bookFlip2.ogg', 0.28]
+    ['click', 'click_001.ogg', 0.23],
+    ['page', 'bookFlip2.ogg', 0.28]
   ]) {
     const audio = new Audio();
     audio.preload = 'auto';
-    audio.src = name;
+    audio.src = new URL('audio/' + name, resource).href;
     audio.volume = volume;
     audio.hidden = true;
     audio.setAttribute('aria-hidden', 'true');
@@ -18,6 +19,13 @@
 
   const views = new Set([...document.querySelectorAll('main [data-screen]')].map(screen => screen.dataset.screen));
   let active;
+  let pendingPage;
+  let recentScene;
+  function expectPage(view) {
+    const pending = {view};
+    pendingPage = pending;
+    setTimeout(() => { if (pendingPage === pending) pendingPage = undefined; }, 0);
+  }
   function stop() {
     if (!active) return;
     active.pause();
@@ -43,8 +51,28 @@
     const element = control(event.target, 'button, a[href], summary, [role="button"]');
     if (!element) return;
     const destination = element.matches('a[href^="#"]') ? element.hash.slice(1).split('/')[0] : '';
-    play(views.has(destination) && destination !== document.body.dataset.view ? 'page' : 'click');
+    if (views.has(destination) && destination !== document.body.dataset.view) { expectPage(destination); return; }
+    play('click');
   }, { capture: true });
+
+  document.getElementById('site-content').addEventListener('scenechange', event => {
+    if (event.detail?.transition !== true) return;
+    const scene = {view: event.detail.view, played: false};
+    recentScene = scene;
+    setTimeout(() => { if (recentScene === scene) recentScene = undefined; }, 0);
+    if (pendingPage?.view === scene.view) {
+      pendingPage = undefined;
+      scene.played = true;
+      play('page');
+    }
+  });
+
+  window.addEventListener('popstate', event => {
+    const view = location.hash.slice(1).split('/')[0] || 'home';
+    if (!event.isTrusted || recentScene?.view !== view || recentScene.played) return;
+    recentScene.played = true;
+    play('page');
+  });
 
   document.addEventListener('change', event => {
     if (event.isTrusted && control(event.target, 'select')) play('click');

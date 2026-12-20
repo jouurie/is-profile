@@ -27,10 +27,10 @@
     '<p class="music-position"></p>',
     '<p class="music-current" role="status" aria-live="polite"><span class="music-roll"><span></span><span aria-hidden="true"></span></span></p>',
     '<div class="music-transport" role="group" aria-label="재생 제어">',
-    '<button type="button" data-repeat aria-label="한 곡 반복" aria-pressed="false" title="한 곡 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"/></svg></button>',
-    '<button type="button" data-prev aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m13-14-10 7 10 7z"/></svg></button>',
-    '<button type="button" data-play aria-label="재생" title="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>',
-    '<button type="button" data-next aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>',
+    '<button type="button" data-component="transport-secondary" data-repeat aria-label="한 곡 반복" aria-pressed="false" title="한 곡 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"/></svg></button>',
+    '<button type="button" data-component="transport-secondary" data-prev aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m13-14-10 7 10 7z"/></svg></button>',
+    '<button type="button" data-component="transport-primary" data-play aria-label="재생" title="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>',
+    '<button type="button" data-component="transport-secondary" data-next aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>',
     '<a data-original target="_blank" rel="noopener noreferrer" title="YouTube에서 원곡 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg></a>',
     '</div>',
     '<div class="music-timeline"><span data-elapsed>0:00</span>',
@@ -81,7 +81,7 @@
     link.setAttribute('aria-label', track.label + ' · YouTube에서 원곡 열기');
   }
 
-  const displayLabel = track => track.label.replace(/ - /g, '\u00A0- ');
+  const displayLabel = track => track.label;
 
   const titles = tracks.map((track, index) => {
     const row = document.createElement('li');
@@ -89,16 +89,24 @@
     title.className = 'music-track';
     title.type = 'button';
     title.textContent = displayLabel(track);
+    if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(track.label)) title.lang = "ja";
     title.setAttribute('aria-label', track.label);
     title.addEventListener('click', () => selectTrack(index));
+    const live = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    live.setAttribute('class', 'is-track-playing');
+    live.setAttribute('viewBox', '0 0 12 12');
+    live.setAttribute('aria-hidden', 'true');
+    live.setAttribute('focusable', 'false');
+    const node = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    node.setAttribute('cx', '6'); node.setAttribute('cy', '6'); node.setAttribute('r', '2.6'); node.setAttribute('fill','currentColor'); live.append(node);
     const rowOriginal = document.createElement('a');
     rowOriginal.className = 'music-original';
     rowOriginal.target = '_blank';
     rowOriginal.rel = 'noopener noreferrer';
-    rowOriginal.textContent = '↗';
+    rowOriginal.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round"/></svg>';
     rowOriginal.title = original.title;
     setOriginalLink(rowOriginal, track);
-    row.append(title, rowOriginal);
+    row.append(title, rowOriginal, live);
     list.append(row);
     return title;
   });
@@ -114,6 +122,7 @@
     duration.textContent = formatTime(length);
     seek.value = length > 0 ? Math.min(100, Math.max(0, position / length * 100)) : 0;
     seek.style.setProperty('--range-progress', seek.value + '%');
+    panel.style.setProperty('--is-track-progress', String(Number(seek.value)));
     seek.setAttribute('aria-valuetext', elapsed.textContent + ' / ' + duration.textContent);
     seek.disabled = !ready || waitingForTrack || !length;
   }
@@ -152,6 +161,7 @@
   function drawTransport() {
     const active = requested || playing;
     panel.toggleAttribute('data-playing', active && !document.hidden);
+    if (active && !document.hidden) panel.setAttribute('data-playing', playing ? 'true' : '');
     if (active && !panel.hasAttribute('data-marquee')) {
       panel.setAttribute('data-marquee', '');
       current.style.setProperty('--roll-time', Math.max(8, titlePart.getBoundingClientRect().width / 32) + 's');

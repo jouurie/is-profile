@@ -1,6 +1,6 @@
 #music-player {
   max-inline-size: 52rem;
-  margin-block-end: 1.15rem;
+  margin-block-end: round(nearest, 1.15rem, 4px);
 }
 
 .music-timeline,
@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 0.45rem;
+  gap: round(nearest, 0.45rem, 4px);
   min-inline-size: 0;
   color: var(--muted);
   font-size: var(--small-copy-size, 0.86rem);
@@ -55,7 +55,7 @@ button.music-track {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
-  stroke-linecap: round;
+  stroke-linecap: butt;
   stroke-linejoin: round;
 }
 
@@ -135,7 +135,7 @@ button.music-track {
   display: block;
   inline-size: 100%;
   min-block-size: 44px;
-  padding: 0.45rem 0;
+  padding: round(nearest, 0.45rem, 4px) 0;
   text-align: start;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -156,6 +156,8 @@ button.music-track:hover,
   color: var(--muted);
 }
 
+.music-original svg { inline-size: 16px; block-size: 16px; }
+
 .music-track:focus-visible,
 .music-original:focus-visible {
   outline-offset: -1px;
@@ -165,7 +167,7 @@ button.music-track:hover,
   [data-screen="music"] .reading-content {
     display: grid;
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr);
-    gap: 0 var(--gutter);
+    gap: 0 round(nearest, var(--gutter), 4px);
     align-items: start;
   }
   [data-screen="music"] h1 { grid-column: 1 / -1; }
@@ -175,8 +177,8 @@ button.music-track:hover,
 
 [data-screen="music"] .music-bar {
   display: grid; grid-template-columns: minmax(0, 1fr);
-  gap: clamp(.7rem, 1.5vw, 1.35rem); padding: clamp(1rem, 2vw, 2rem) 0;
-  background: transparent; border-block: 1px solid var(--rule);
+  gap: round(nearest, clamp(.7rem, 1.5vw, 1.35rem), 4px); padding: round(nearest, clamp(1rem, 2vw, 2rem), 4px) 0;
+  background: transparent; border-block: 0;
 }
 .music-position { margin: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
 [data-screen="music"] .music-current {
@@ -199,7 +201,7 @@ button.music-track:hover,
 .music-transport {
   display: flex;
   align-items: center;
-  gap: clamp(.2rem, 1vw, .5rem);
+  gap: round(nearest, clamp(.2rem, 1vw, .5rem), 4px);
 }
 .music-transport [data-play] { border: 1px solid var(--rule); border-radius: 50%; }
 .music-transport [data-repeat][aria-pressed="true"] {
@@ -228,3 +230,5 @@ button.music-track:hover,
     justify-self: center;
   }
 }
+
+#track-list .music-track { font-family: "Noto Serif JP", serif; }

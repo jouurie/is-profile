@@ -1,0 +1,650 @@
+/* Approved precision sub-stage. The home, menu, and persistent HUD retain
+   their original declarations. The palette and type roles belong here only. */
+.reading.is-refined-stage {
+  --is-abyss: #080a0f;
+  --is-slate: #0e121b;
+  --is-ink: #f5f5fa;
+  --is-accent: #aab8ff;
+  --is-silver: #9ca4ca;
+  --is-reading-font: "Pretendard Variable", Pretendard, sans-serif;
+  --is-heading-font: "Noto Serif KR", serif;
+  --is-latin-font: "Cormorant Garamond", serif;
+  --is-script-font: "Great Vibes", cursive;
+  --is-copy-size: clamp(.9375rem, calc(.825rem + .22vw), 1.125rem);
+  --is-lead-size: clamp(1rem, calc(.9rem + .24vw), 1.25rem);
+  --is-title-size: var(--reading-page-title-size, clamp(1.5625rem, 3.2vw, 3rem));
+  --is-record-size: var(--record-title-size, clamp(1.25rem, 2.1vw, 2rem));
+  --is-gap: round(nearest, clamp(1rem, 2vw, 2rem), 4px);
+  --body: var(--is-reading-font);
+  --korean: var(--is-heading-font);
+  --serif: var(--is-latin-font);
+  --copy-size: var(--is-copy-size);
+  --night: var(--is-abyss);
+  --ink: var(--is-ink);
+  --accent: var(--is-accent);
+  --muted: var(--is-silver);
+  --rule: rgb(170 184 255 / .28);
+  --hairline: rgb(170 184 255 / .18);
+  --wash: rgb(170 184 255 / .08);
+  color: var(--ink);
+  font-family: var(--is-reading-font);
+}
+
+body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
+  padding-inline: round(nearest, max(.25rem, calc(var(--reading-inset) - var(--reader-side-space))), 4px);
+}
+#site-content > .reading.is-refined-stage:not([data-screen="guide"]) {
+  padding-block: round(nearest, clamp(1.1rem, 3.4vh, 2.5rem), 4px) round(nearest, var(--reading-bottom-space), 4px);
+}
+
+#site-content > .reading.is-refined-stage h1 {
+  color: var(--ink);
+  font: 700 var(--is-title-size)/1.25 var(--is-heading-font);
+  letter-spacing: -.035em;
+  word-break: keep-all;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+#site-content .reading.is-refined-stage :is(h2, h3, h4, .heading-ink, .isolde-guide-subtitle, .play-card-title) {
+  --korean: var(--is-heading-font);
+  font-family: var(--is-heading-font);
+  line-height: 1.3;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.reading.is-refined-stage :is(.prose, .source-group, .entry-facts dd, .isolde-guide-section) {
+  font-family: var(--is-reading-font);
+  font-size: var(--is-copy-size);
+  line-height: 1.72;
+  word-break: keep-all;
+}
+.reading.is-refined-stage :is(.prose p, .source-group p) { text-wrap: pretty; }
+.reading.is-refined-stage :is(.profile-lead, #world-copy > p:first-child, #people-intro > p:first-child) {
+  color: var(--is-accent);
+  font-size: var(--is-lead-size);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.reading.is-refined-stage :is(#intro-hook [data-study-term], .heading-ink) { color: inherit; }
+.reading.is-refined-stage .heading-script { font-family: var(--is-latin-font); }
+.reading.is-refined-stage #person-title .heading-script {
+  font-family: var(--is-script-font);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--is-silver);
+}
+
+/* On the three-column tablet world grid, the bottom scroll-edge mask must
+   not darken an otherwise fully visible tarot caption. The existing scroll
+   cue remains available at this width. */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  body[data-view="world"] #site-content[data-can-scroll-down="true"]:has(> .reading.is-refined-stage[data-screen="world"]:not([hidden])) {
+    --scroll-fade: none;
+  }
+}
+
+/* 1. Preserve the accepted illustrations and ornament, and fade the frame
+   at its actual edges. No new picture, thumbnail, or SVG asset is generated. */
+.reading.is-refined-stage .is-illust-bleed {
+  position: relative;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.reading.is-refined-stage .is-illust-bleed > img {
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 42% 45%, #000 52%, rgb(0 0 0 / .35) 78%, transparent 100%), linear-gradient(to bottom, #000 65%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 92% 88% at 42% 45%, #000 52%, rgb(0 0 0 / .35) 78%, transparent 100%), linear-gradient(to bottom, #000 65%, transparent);
+  mask-composite: intersect;
+  mask-repeat: no-repeat;
+}
+.reading.is-refined-stage :is(.intro-plate, .world-plate)::before { content: none; }
+.reading.is-refined-stage .intro-plate > :is(.optical-reticles,.optical-sheen),
+.reading.is-refined-stage .world-plate > .plate-rain { display: none; }
+.reading.is-refined-stage .is-intro-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: round(nearest, clamp(.5rem, 1vw, 1rem), 4px);
+  margin-block: 0 .75rem;
+}
+.reading.is-refined-stage .is-intro-panel[data-scroll-end="pending"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
+.reading.is-refined-stage .is-intro-panel {
+  max-inline-size: 38ic;
+  min-inline-size: 0;
+  align-self: stretch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.reading.is-refined-stage[data-screen="intro"] .intro-layout > article {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  align-self: center;
+  justify-content: center;
+  max-block-size: min(50dvh, 27rem);
+}
+.reading.is-refined-stage .is-role-divider { color: var(--is-accent); }
+.reading.is-refined-stage .is-intro-source-unit + .is-intro-source-unit { margin-block-start: .75rem; }
+
+/* 2. One visual selection cue, shared by the sidebar controls. The selected
+   diamond is the attachment's one approved state marker. */
+.reading.is-refined-stage :is(#profile-tabs, #guide-tabs, #world-terms .chapter-index, #people-directory .chapter-index),
+.reading.is-refined-stage :is(.topic-navigation .topic-group, #world-terms-list, #people-list) { border: 0; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab {
+  position: relative;
+  min-block-size: 44px;
+  padding-block: .5rem;
+  padding-inline: 1.25rem .75rem;
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--is-reading-font);
+  font-weight: 400;
+  text-align: start;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(.22,1,.36,1);
+}
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab::before {
+  content: '❖';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: .125rem;
+  color: var(--is-accent);
+  width: auto;
+  height: auto;
+  background: none;
+  font-size: .75rem;
+  opacity: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:is([aria-selected="true"],[aria-pressed="true"]) {
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:is([aria-selected="true"],[aria-pressed="true"])::before { opacity: 1; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab::after { content: none; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:hover { opacity: .82; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab:focus-visible { outline: 1px solid var(--is-accent); outline-offset: -2px; }
+.reading.is-refined-stage #world-terms-list .is-side-tab::before {
+  display: block;
+  content: '❖';
+  text-shadow: none;
+  opacity: 0;
+  translate: none;
+}
+.reading.is-refined-stage #world-terms-list .is-side-tab[aria-pressed="true"]::before { opacity: 1; }
+.reading.is-refined-stage #world-terms .chapter-entry { border: 0; }
+.reading.is-refined-stage #people-list .is-side-tab .witch-sigil { color: var(--is-accent); filter: none; }
+.reading.is-refined-stage #people-list .is-side-tab[aria-pressed="false"] .witch-sigil { color: var(--is-accent); filter: none; }
+
+/* The profile's four ordered layers share the existing portrait. The text
+   occupies a narrow, darkened foreground track to the left of the face. */
+.reading.is-refined-stage[data-screen="profile"] .profile-record {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 0;
+  display: block;
+  overflow: auto;
+}
+.reading.is-refined-stage .profile-record .profile-portrait {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 75vh;
+  width: 100%;
+  z-index: 0;
+  opacity: .68;
+  pointer-events: none;
+}
+.reading.is-refined-stage .profile-record .profile-portrait > img {
+  inline-size: 100%;
+  block-size: min(100%, var(--is-profile-native-height, 100%));
+  object-fit: cover;
+  object-position: 38% center;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 42% 45%, #000 52%, rgb(0 0 0 / .35) 78%, transparent 100%), linear-gradient(90deg, transparent, #000 22%, #000 79%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 62%, transparent);
+  mask-image: radial-gradient(ellipse 92% 88% at 42% 45%, #000 52%, rgb(0 0 0 / .35) 78%, transparent 100%), linear-gradient(90deg, transparent, #000 22%, #000 79%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 62%, transparent);
+  mask-composite: intersect;
+}
+.reading.is-refined-stage .profile-record .profile-portrait[data-native-limited] { background: linear-gradient(180deg, transparent 72%, var(--is-abyss) 100%); }
+.reading.is-refined-stage .profile-record .profile-portrait::after { content: none; }
+.reading.is-refined-stage #profile-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: min(100%, calc(38ic + 24px));
+  gap: 1.25rem;
+  padding: round(nearest, clamp(1.5rem, 4vh, 3rem), 4px) 20px 2rem 20px;
+  background: none;
+  isolation: isolate;
+}
+.reading.is-refined-stage #profile-panel::before {
+  content: ""; position: absolute; inset: 0 -24px -20px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(8 10 15 / .74) 14%, rgb(8 10 15 / .52) 54%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 76%, transparent);
+}
+.reading.is-refined-stage #profile-panel #profile-title { color: var(--is-accent); }
+.reading.is-refined-stage #profile-body { width:100%; }
+.reading.is-refined-stage #profile-body :is(.entry-facts > div,.source-group) { background: transparent; border: 0; }
+
+/* 3. Existing keyword pictures/astrolabe appear in an empty reserved cell,
+   rather than behind readable letters. Both layers have disjoint bounds. */
+.reading.is-refined-stage :is(#world-term,#guide-panel) { position: relative; isolation: isolate; }
+.reading.is-refined-stage .is-stage-motif {
+  position: absolute;
+  inset-inline-end: .75rem;
+  inset-block-end: .75rem;
+  width: min(40%, 13rem);
+  height: auto;
+  max-inline-size: 13rem;
+  align-self: center;
+  justify-self: center;
+  opacity: .04;
+  color: var(--is-accent);
+  pointer-events: none;
+}
+
+.reading.is-refined-stage .is-stage-motif[data-anchor="top"] { inset-block: .75rem auto; }
+.reading.is-refined-stage .is-stage-guide-motif { transform: rotate(var(--is-motif-angle, 0deg)); }
+@media (max-width: 59.99rem) { .reading.is-refined-stage .is-stage-motif { display: none; } }
+
+/* 4. Three-column reading altar. The card's actual portrait and frame stay
+   inside the tilt transform, and its foreground remains keyboard accessible. */
+.reading.is-refined-stage #people-directory { align-items: center; }
+.reading.is-refined-stage #people-directory .person-entry { min-inline-size: 0; }
+.reading.is-refined-stage #person-title { color: var(--is-accent); font-size: var(--is-record-size); }
+.reading.is-refined-stage #person-role { color: var(--is-silver); }
+#site-content .reading.is-refined-stage :is(#person-copy,#people-intro) p { max-inline-size: min(100%, 38ic); }
+.reading.is-refined-stage #person-portrait-button.is-tarot-card {
+  border: 1px solid rgb(170 184 255 / .38);
+  background: transparent;
+  transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transform-style: preserve-3d;
+  transition: transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.reading.is-refined-stage #people-directory.is-tarot-stage { perspective: 1100px; }
+.reading.is-refined-stage #person-portrait-button.is-tarot-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgb(245 245 250 / .14), transparent 55%);
+  opacity: var(--glow-alpha,0);
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+/* 5. The prologue archive stays a carousel and native reader. Metadata uses
+   labels and distance, with no nested chart boxes. */
+.reading.is-refined-stage #opening-list .opening-plate { border: 0; background: transparent; }
+.reading.is-refined-stage #opening-list > li[data-offset="1"] .opening-plate {
+  -webkit-mask-image: linear-gradient(90deg, #000 8%, rgb(0 0 0 / .75) 35%, transparent 95%);
+  mask-image: linear-gradient(90deg, #000 8%, rgb(0 0 0 / .75) 35%, transparent 95%);
+}
+.reading.is-refined-stage #opening-list > li[data-offset="-1"] .opening-plate {
+  -webkit-mask-image: linear-gradient(270deg, #000 8%, rgb(0 0 0 / .75) 35%, transparent 95%);
+  mask-image: linear-gradient(270deg, #000 8%, rgb(0 0 0 / .75) 35%, transparent 95%);
+}
+.reading.is-refined-stage #opening-list > li[data-offset="0"] .opening-plate {
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent 100%), linear-gradient(180deg, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 85%, transparent 100%), linear-gradient(180deg, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+.reading.is-refined-stage #opening-extra .entry-facts > div { border: 0; background: transparent; padding-block: .75rem; }
+.reading.is-refined-stage #opening-extra dt { color: var(--is-accent); font-family: var(--is-heading-font); }
+.reading.is-refined-stage #opening-extra dd { color: var(--ink); }
+.reading.is-refined-stage #opening-read-button { border: 0; }
+
+/* The model names are explicitly requested rectangular seal tags. One
+   restrained outline per informational tag, no row rules or capsule radius. */
+.reading.is-refined-stage #guide-body .isolde-guide-models,
+.reading.is-refined-stage #guide-body .isolde-guide-models > div { border: 0; }
+.reading.is-refined-stage #guide-body .isolde-guide-models { display: grid; gap: .75rem; }
+.reading.is-refined-stage #guide-body .isolde-guide-models > div { padding: .75rem; background: rgb(255 255 255 / .02); }
+.reading.is-refined-stage #guide-body .is-sigil-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: round(nearest, .375rem, 4px);
+  padding: .25rem .5rem;
+  border: 1px solid rgb(170 184 255 / .28);
+  border-radius: 0;
+  background: rgb(14 18 27 / .75);
+  color: var(--ink);
+  font-family: var(--is-reading-font);
+  font-size: max(.75rem, .85em);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.reading.is-refined-stage #guide-body .isolde-model-flow { gap: .5rem; }
+.reading.is-refined-stage #guide-body .isolde-model-flow > .isolde-model-chip { font: inherit; }
+#site-content .reading.is-refined-stage #guide-body .is-model-seal-groups { display: grid; gap: .75rem; }
+#site-content .reading.is-refined-stage #guide-body .is-model-seal-group { display: block; inline-size: 100%; padding: .5rem; }
+#site-content .reading.is-refined-stage #guide-body .is-model-seal-group .isolde-guide-rows { display: grid; gap: .5rem; margin: 0; }
+#site-content .reading.is-refined-stage #guide-body .is-model-seal-group .isolde-guide-rows > div { background: rgb(255 255 255 / .02); padding: .5rem; border: 0; }
+#site-content .reading.is-refined-stage #guide-body .is-model-seal-entry { border: 0; background: transparent; padding: 0; }
+#site-content .reading.is-refined-stage #guide-body .is-model-seal-entry > .isolde-model-chip { color: var(--is-accent); }
+.reading.is-refined-stage #guide-platform-tabs button { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
+.reading.is-refined-stage #guide-platform-tabs button[aria-selected="true"] { color: var(--is-accent); }
+.reading.is-refined-stage #guide-body .isolde-model-arrow { color: var(--is-accent); }
+#site-content .reading.is-refined-stage #guide-body .guide-reference { min-block-size: 44px; display: inline-flex; align-items: center; vertical-align: middle; }
+#site-content .reading.is-refined-stage #guide-body :is(.isolde-guide-subtitle,.isolde-settings-route-title) { line-height: 1.3; }
+@media (max-width: 48rem) {
+  #site-content .reading.is-refined-stage :is(#person-role,#guide-tabs .topic-group > p,.music-position) { font-size: max(14px, var(--note-size)); }
+
+}
+#site-content .reading.is-refined-stage #guide-body .isolde-guide-command-platform { border: 0; padding: 0; color: var(--is-accent); }
+#site-content .reading.is-refined-stage #guide-body .isolde-guide-copy-button { border: 0; color: var(--is-accent); background: transparent; }
+#site-content .reading.is-refined-stage #guide-body .isolde-guide-copy-button:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+#site-content .reading.is-refined-stage #world-story-topics .world-story-topic-back p { font-family: var(--is-reading-font); font-size: var(--is-copy-size); line-height: 1.72; }
+#site-content .reading.is-refined-stage :is(#profile-body,#world-copy,#world-term-copy) p { max-inline-size: min(100%, 34ic); }
+#site-content .reading.is-refined-stage #world-term-copy:has(> .source-group + .source-group) { grid-template-columns: minmax(0,1fr); }
+#site-content .reading.is-refined-stage #guide-body :is(.isolde-guide-section p,.prose p) { max-inline-size: min(100%, 35ic); }
+#site-content .reading.is-refined-stage #guide-body .isolde-guide-section > p:has(+p) { max-inline-size: min(100%, 33ic); }
+
+#site-content .reading.is-refined-stage #guide-body .is-guide-source-unit + .is-guide-source-unit { margin-block-start: .75rem; }
+
+#site-content .reading.is-refined-stage #guide-tabs .topic-group > p { line-height: 1.72; }
+
+/* 6. The existing diegetic astrolabe becomes an actual counter-rotating
+   deck. Motion is limited to real playback; the menu/visibility pause stays. */
+.reading.is-refined-stage[data-screen="music"] .optical-music-disc {
+  color: var(--is-accent);
+  opacity: .28;
+  inline-size: min(75%, 23rem);
+  animation: none;
+}
+.reading.is-refined-stage .is-astrolabe-ring {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: is-astrolabe-spin 48s linear infinite;
+  animation-play-state: paused;
+}
+.reading.is-refined-stage .is-astrolabe-inner { animation-direction: reverse; }
+.reading.is-refined-stage #music-player[data-playing="true"] .is-astrolabe-progress { stroke-dasharray: var(--is-track-progress, 0) 100; }
+.reading.is-refined-stage #music-player[data-playing="true"] .is-astrolabe-ring { animation-play-state: running; }
+html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { animation-play-state: paused; }
+@keyframes is-astrolabe-spin { to { transform: rotate(360deg); } }
+.reading.is-refined-stage #track-list .music-track[aria-current] {
+  color: var(--is-accent);
+  background: transparent;
+  text-shadow: none;
+}
+.reading.is-refined-stage #track-list li:has(.music-track[aria-current]) { background: transparent; border: 0; }
+.reading.is-refined-stage #track-list li:has(.music-track[aria-current])::before { content: none; }
+.reading.is-refined-stage #track-list > li { position: relative; border: 0; background: transparent; }
+.reading.is-refined-stage #track-list .is-track-playing { position: absolute; inset-inline-start: -.875rem; inset-block-start: 50%; width: .75rem; height: .75rem; translate: 0 -50%; color: var(--is-accent); opacity: 0; pointer-events: none; }
+.reading.is-refined-stage #music-player[data-playing="true"] + #track-list .music-track[aria-current] { color: var(--muted); }
+.reading.is-refined-stage #music-player[data-playing="true"] + #track-list > li:has(.music-track[aria-current]) .is-track-playing { opacity: 1; filter: drop-shadow(0 0 .25rem var(--is-accent)); }
+
+@media (min-width: 60rem) {
+  .reading.is-refined-stage[data-screen="intro"] .intro-layout {
+    flex: 1;
+    min-block-size: 0;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
+    gap: round(nearest, var(--is-gap), 4px);
+  }
+  .reading.is-refined-stage[data-screen="intro"] .intro-plate { align-self: center; }
+  .reading.is-refined-stage[data-screen="profile"] .profile-record { min-block-size: 75vh; }
+  .reading.is-refined-stage #people-directory {
+    display: grid;
+    grid-template-columns: minmax(8rem, .20fr) minmax(0, .80fr);
+    gap: round(nearest, var(--is-gap), 4px);
+    align-self: center;
+  }
+  .reading.is-refined-stage #people-list { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+  .reading.is-refined-stage #people-list .is-side-tab { min-block-size: 52px; white-space: normal; }
+  .reading.is-refined-stage #people-directory .person-entry {
+    grid-template-columns: minmax(0, .42fr) minmax(0, .58fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0 round(nearest, var(--is-gap), 4px);
+    align-content: center;
+    align-self: center;
+  }
+  .reading.is-refined-stage #people-directory .is-person-notes {
+    grid-area: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-content: center;
+    min-inline-size: 0;
+    max-inline-size: 36ic;
+    gap: .5rem;
+  }
+  #site-content .reading.is-refined-stage[data-screen="people"] #people-intro { grid-area: 3 / 1; justify-self: center; max-inline-size: 44ic; }
+  .reading.is-refined-stage #person-portrait-button.is-tarot-card {
+    grid-area: 1 / 1;
+    align-self: center;
+    inline-size: min(100%, 39dvh);
+    max-block-size: 62dvh;
+    justify-self: center;
+  }
+  .reading.is-refined-stage #people-directory .is-person-notes > :is(#person-role,#person-title,#person-copy) {
+    align-self: stretch;
+    max-inline-size: 36ic;
+  }
+  .reading.is-refined-stage #people-directory .is-person-notes > #person-role { font-size: clamp(.75rem,.84vw,.9rem); }
+  .reading.is-refined-stage #people-directory .is-person-notes > #person-title { font-size: clamp(1.75rem,2.4vw,2.5rem); margin-block: round(nearest, .2rem, 4px) 1rem; }
+  .reading.is-refined-stage #people-directory .is-person-notes > #person-copy { padding-top: 0; }
+
+
+
+  #site-content .reading.is-refined-stage[data-screen="openings"] .reading-content { gap: 1rem; }
+}
+
+@media (max-width: 59.99rem) {
+  .reading.is-refined-stage[data-screen="intro"] .intro-layout { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .reading.is-refined-stage[data-screen="intro"] .intro-layout > article { grid-row: 2; }
+  .reading.is-refined-stage[data-screen="intro"] .intro-plate { grid-row: 1; }
+  .reading.is-refined-stage[data-screen="profile"] .profile-record { min-block-size: 75vh; overflow: visible; }
+  .reading.is-refined-stage .profile-record .profile-portrait { position: relative; inset: auto; block-size: min(32vh, 280px); opacity: .92; }
+  .reading.is-refined-stage .profile-record .profile-portrait > img { block-size: 100%; object-position: 88% 38%; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 66%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 66%, transparent); mask-composite: intersect; }
+  .reading.is-refined-stage #profile-panel { box-sizing: content-box; inline-size: 100%; margin-inline: -16px; padding-inline: 16px; padding-block-start: 16px; }
+  .reading.is-refined-stage #profile-panel::before { content: none; }
+  .reading.is-refined-stage #people-list .is-side-tab { padding-inline: 1rem .5rem; }
+  .reading.is-refined-stage #people-directory .is-person-notes { display: contents; }
+  .reading.is-refined-stage #people-directory .is-person-notes > #person-role { grid-area: 1 / 1; }
+  .reading.is-refined-stage #people-directory .is-person-notes > #person-title { grid-area: 2 / 1; }
+  .reading.is-refined-stage #people-directory .is-person-notes > #person-copy { grid-area: 3 / 1 / auto / -1; }
+  .reading.is-refined-stage #guide-body .is-sigil-tag { padding-inline: round(nearest, .375rem, 4px); }
+}
+
+/* Native full-text dialog remains modal; only its visual placement changes. */
+#opening-reader[open] {
+  --night: #080a0f;
+  --body: "Pretendard Variable", Pretendard, sans-serif;
+  --ink: #f5f5fa;
+  --accent: #aab8ff;
+  --rule: color-mix(in srgb, var(--accent) 28%, transparent);
+  margin: 0 0 0 auto;
+  inset: 0 0 0 auto;
+  inline-size: min(100%, 42rem);
+  block-size: 100dvh;
+  max-block-size: none;
+  border: 0;
+  color: var(--ink);
+  background: var(--night);
+  animation: is-dossier-enter 280ms cubic-bezier(.22,1,.36,1);
+}
+#opening-reader[open] :is(h2,h3) { --korean: "Noto Serif KR", serif; font-family: var(--korean); }
+#opening-reader[open] .prose { font-family: var(--body); line-height: 1.72; }
+#opening-reader[open] .reader-story { max-inline-size: 38ic; margin-inline: auto; }
+#opening-reader[open] .reader-story p { max-inline-size: 38ic; }
+@keyframes is-dossier-enter { from { transform: translateX(100%); opacity: .35; } to { transform: translateX(0); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab,
+  .reading.is-refined-stage #person-portrait-button.is-tarot-card,
+  .reading.is-refined-stage #person-portrait-button.is-tarot-card::after { transition: none; }
+  .reading.is-refined-stage .is-astrolabe-ring, #opening-reader[open] { animation: none; }
+}
+#site-content:has(> noscript > .is-nojs-fallback) { overflow: auto; }
+.is-nojs-fallback { margin: auto; max-inline-size: 45rem; padding: 2rem; line-height: 1.72; }
+.is-nojs-fallback img { display: block; width: 100%; height: auto; }
+
+/* Reuse the archive reader as a wide, focus-trapped overlay on the existing
+   world-card grid. The selected card still uses its original slide/flip;
+   the actual source paragraph nodes move into the reader until it closes. */
+#world-story-topic-reader {
+  --night: #080a0f;
+  --ink: #f5f5fa;
+  --accent: #aab8ff;
+  --body: "Pretendard Variable", Pretendard, sans-serif;
+  --is-reader-copy: clamp(.9375rem, calc(.825rem + .22vw), 1.125rem);
+  inline-size: min(42rem, calc(100vw - 8px));
+  max-block-size: 88dvh;
+  border: 1px solid rgb(170 184 255 / .28);
+  background: var(--night);
+  color: var(--ink);
+}
+#world-story-topic-reader[open] { animation: is-world-reader-enter 180ms ease-out both; }
+#world-story-topic-reader::backdrop { background: rgb(8 10 15 / .58); }
+#world-story-topic-reader .dialog-header { border: 0; padding: 12px 16px; }
+#world-story-topic-reader .dialog-header h2 { --korean: "Noto Serif KR", serif; font-family: var(--korean); line-height: 1.3; }
+#world-story-topic-reader .dialog-body { padding: 12px 16px 24px; font: 400 var(--is-reader-copy)/1.72 var(--body); word-break: keep-all; }
+#world-story-topic-reader .dialog-body p { max-inline-size: 34ic; margin-inline: auto; text-wrap: pretty; }
+@media (max-width: 48rem) { #world-story-topic-reader .dialog-body { padding-inline: 12px; } }
+@keyframes is-world-reader-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Shared responsive type roles. Existing Korean/body/display faces and colors remain. */
+:root {
+  --is-type-label: clamp(12px, calc(9.6px + .333vw), 14.4px);
+  --is-type-body: calc(var(--is-type-label) * 1.25);
+  --is-type-lead: calc(var(--is-type-body) * 1.2);
+  --is-type-record: calc(var(--is-type-lead) * 1.2);
+  --is-type-page: calc(var(--is-type-record) * 1.65);
+  --is-type-hero: calc(var(--is-type-page) * 1.86667);
+  --menu-label-size: var(--is-type-body);
+  --copy-size: var(--is-type-body);
+  --note-size: var(--is-type-label);
+  --reading-base-size: var(--is-type-body);
+  --reading-prose-size: var(--is-type-body);
+  --reading-page-title-size: var(--is-type-page);
+  --reading-record-title-size: var(--is-type-record);
+  --reading-heading-size: var(--is-type-record);
+  --reading-lead-size: var(--is-type-lead);
+  --guide-subtitle-size: var(--is-type-lead);
+  --guide-route-title-size: var(--is-type-lead);
+  --guide-tab-size: var(--is-type-body);
+  --section-group-size: var(--is-type-body);
+  --small-copy-size: var(--is-type-label);
+  --work-tag-size: var(--is-type-label);
+  --person-role-size: var(--is-type-body);
+}
+#hero-latin { font-size: var(--is-type-hero); }
+#hero-name { font-size: var(--is-type-page); }
+#hero-epithet,#hero-quote { font-size: var(--is-type-body); }
+#site-menu .atlas-rail a,.other-list a,.current-character { font-size: var(--is-type-body); }
+.other-characters summary,#brand-name,.section-nav { font-size: var(--is-type-label); }
+.reading.is-refined-stage {
+  --is-copy-size: var(--is-type-body);
+  --is-lead-size: var(--is-type-lead);
+  --is-title-size: var(--is-type-page);
+  --is-record-size: var(--is-type-record);
+}
+#site-content .reading.is-refined-stage :is(h2,h3) { font-size: var(--is-type-record); }
+#site-content .reading.is-refined-stage h4 { font-size: var(--is-type-lead); }
+#site-content .reading.is-refined-stage #person-title { font-size: var(--is-type-record); }
+#site-content .reading.is-refined-stage :is(#person-role,#guide-tabs .topic-group > p,.music-position) { font-size: var(--is-type-body); }
+#site-content .reading.is-refined-stage .story-card-caption { font-size: var(--is-type-body); }
+#world-story-topic-reader { --is-reader-copy: var(--is-type-body); }
+@media (max-width: 48rem) {
+  :root { --is-type-label: 12px; --is-type-body: 15px; --is-type-lead: 18px; --is-type-record: 18px; --is-type-page: 24px; --is-type-hero: 45px; }
+}
+@media (max-width: 40rem) {
+  #site-content .reading.is-refined-stage .is-intro-panel { max-inline-size: 100%; }
+  #site-content .reading.is-refined-stage[data-screen="openings"] #opening-entry { width: 100%; }
+  #site-content .reading.is-refined-stage :is(#intro-copy,#intro-clues,#profile-body,#world-copy,#world-term-copy,#person-copy,#people-intro,#guide-body) p { max-inline-size: 100%; }
+  #world-story-topic-reader .dialog-body { scrollbar-gutter: auto; }
+  #world-story-topic-reader .dialog-body p,#opening-reader .reader-story,#opening-reader .reader-story p { max-inline-size: 100%; }
+}
+@media (min-width: 60rem) {
+  .reading.is-refined-stage #music-player { min-block-size: min(28rem, 55dvh); display: grid; align-content: center; }
+}
+
+/* Reading measure and visible hierarchy use the same source roles. */
+#hero-epithet { letter-spacing: .05em; word-break: keep-all; text-wrap: balance; }
+#site-content .reading.is-refined-stage #opening-read-button { padding: 4px 8px; }
+#world-story-topic-reader .dialog-header h2 { word-break: keep-all; text-wrap: balance; }
+#site-content .reading.is-refined-stage :is(#person-role,#guide-tabs .topic-group > p) { word-break: keep-all; text-wrap: balance; }
+#site-content .reading.is-refined-stage #intro-hook { line-height: 1.6; font-weight: 400; }
+#site-content .reading.is-refined-stage :is(#intro-copy,#intro-clues,#world-copy,#person-copy,#people-intro,#guide-body) p { word-break: keep-all; }
+@media (min-width: 40rem) {
+  #site-content .reading.is-refined-stage :is(#intro-copy,#intro-clues,#world-copy,#person-copy,#people-intro,#guide-body,#world-term-copy) p, #site-content .reading.is-refined-stage #intro-hook { max-inline-size: min(100%, 31ic); }
+  #world-story-topic-reader .dialog-body p { max-inline-size: 31ic; }
+}
+
+
+#hero-latin { line-height: 1.1; }
+#site-content .reading.is-refined-stage .opening-preview { grid-template-columns: minmax(0,1fr) auto; }
+#site-content .reading.is-refined-stage .opening-preview p { grid-row: 2; grid-column: 1 / -1; max-inline-size: 36ic; }
+#site-content .reading.is-refined-stage #opening-read-button { grid-row: 1; grid-column: 2; }
+#site-content .reading.is-refined-stage #world-story-topics .world-story-topic-back p { word-break: keep-all; }
+@media (max-width: 40rem) {
+  #site-content .reading.is-refined-stage .opening-preview p { max-inline-size: 100%; }
+}
+
+#site-content .reading.is-refined-stage #opening-copy { max-inline-size: 34ic; }
+@media (max-width: 40rem) {
+  #site-content .reading.is-refined-stage #opening-extra .entry-facts > div { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  #site-content .reading.is-refined-stage #opening-extra .entry-facts dd { padding-inline-end: 0; }
+  #site-content .reading.is-refined-stage #opening-copy { max-inline-size: 100%; }
+}
+
+@media (max-width: 48rem) {
+  #site-content .reading.is-refined-stage #people-directory .is-person-notes > #person-copy { grid-area: 4 / 1; }
+}
+@media (min-width: 48.01rem) and (max-width: 59.99rem) {
+  #site-content .reading.is-refined-stage #people-directory #person-portrait-button { grid-area: 1 / 1 / 3 / 2; }
+  #site-content .reading.is-refined-stage #people-directory .is-person-notes > #person-role { grid-area: 1 / 2; }
+  #site-content .reading.is-refined-stage #people-directory .is-person-notes > #person-title { grid-area: 2 / 2; }
+}
+
+html[data-lettering="on"] #hero-quote [data-lettering-quote] { font-size: var(--is-type-page); }
+#hero-epithet { letter-spacing: .045em; }
+#world-story-topic-reader .dialog-header h2 { font-size: var(--is-type-lead); }
+#site-content .reading.is-refined-stage[data-screen="profile"] .heading-script { font-size: var(--is-type-body); }
+#site-content .reading.is-refined-stage[data-screen="people"] #person-title .heading-script { font-size: var(--is-type-lead); }
+#site-content .reading.is-refined-stage #opening-list > li a > span:last-child { font-size: var(--is-type-lead); }
+#site-menu[data-layout="branch"] .plate-en { font-size: var(--is-type-body); }
+#site-menu[data-layout="branch"] .atlas-destination { font-size: var(--is-type-page); }
+#tw-heading { display: inline-flex; align-items: center; gap: 8px; font-size: var(--is-type-record); }
+#tw-heading svg { flex: none; }
+
+html[data-lettering="on"] #hero-latin { text-shadow: none; }
+html[data-lettering="on"] #hero-quote [data-lettering-quote] { font-weight: 400; }
+html[data-lettering="on"] #intro-hook [data-study-term] { color: inherit; font-weight: inherit; }
+#site-content .reading.is-refined-stage :is(#guide-title,#profile-title,#person-title,#opening-title,#world-terms-heading,#world-term-title,#world-story-topics-heading) { font-weight: 400; }
+
+#site-content .reading.is-refined-stage h1 { font-weight: 400; }
+#site-content .reading.is-refined-stage #intro-heading { font-weight: 700; }
+#site-content .reading.is-refined-stage #opening-list > li[data-offset="0"] a > span:last-child { text-shadow: none; }
+
+#site-content .reading.is-refined-stage #opening-list > li:not([data-offset="0"]) .opening-plate::after { content: none; }
+#site-content .reading.is-refined-stage #profile-body :is(.source-group > h4,.entry-facts dt) { font-weight: 400; }
+
+@media (max-width: 48rem) {
+  #site-content .reading.is-refined-stage #world-term-frame { float: none; margin: 0 0 8px auto; }
+}
+
+.is-hook-phrase { white-space: nowrap; }
+
+#site-content .reading.is-refined-stage #intro-hook { position: relative; isolation: isolate; padding-block: 16px 20px; }
+#site-content .reading.is-refined-stage #intro-hook::before,
+#site-content .reading.is-refined-stage #intro-hook::after { position: absolute; z-index: -1; pointer-events: none; font: 400 clamp(3.25rem,5vw,5rem)/1 var(--is-latin-font); color: var(--is-accent); opacity: .12; }
+#site-content .reading.is-refined-stage #intro-hook::before { content: "‘" / ""; inset-block-start: -16px; inset-inline-start: 0; }
+#site-content .reading.is-refined-stage #intro-hook::after { content: "’" / ""; inset-block-end: -12px; inset-inline-end: 0; }
+
+/* The profile artwork is mirrored by its existing base style; the
+   mobile object-position therefore moves toward the source left. */
+@media (max-width: 39.99rem) {
+  .reading.is-refined-stage .profile-record .profile-portrait > img { object-position: 32% 38%; }
+}
