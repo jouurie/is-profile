@@ -504,6 +504,16 @@
       if (active) { panel.scrollTop = 0; syncIntroScrollEdge(panel); }
     });
     if (focus) introTabs[index].focus({preventScroll:true});
+    if (matchMedia('(max-width: 59.99rem)').matches) {
+      const panel = byId(introTabs[index].getAttribute('aria-controls'));
+      const owner = panel.closest('#site-content');
+      const tabs = introTabs[index].closest('[role="tablist"]');
+      const bounds = owner.getBoundingClientRect();
+      const firstLines = Math.min(panel.clientHeight, parseFloat(getComputedStyle(panel).lineHeight) * 6);
+      if (panel.getBoundingClientRect().top + firstLines > bounds.bottom) {
+        owner.scrollTop += tabs.getBoundingClientRect().top - bounds.top;
+      }
+    }
   };
   introTabs.forEach((button, index) => {
     button.addEventListener('click', () => selectIntroTab(index));
