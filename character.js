@@ -25,7 +25,7 @@ window.characterSite = {
   },
   homeBackground: "https://cdn.imgchest.com/files/f0aee37170b8.webp",
   homePortrait: "https://cdn.imgchest.com/files/a174114f1a36.webp",
-  profileArt: "https://cdn.imgchest.com/files/24cc7a07817c.webp",
+  profileArt: "https://cdn.imgchest.com/files/1bdee05d1bd2.png",
   accent: "#aab8ff",
   ink: "#f5f5fa",
   muted: "#9ca4ca",

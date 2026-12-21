@@ -181,7 +181,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::before { background: color-mix(in srgb, var(--is-accent) 38%, transparent); }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::after { content: none; }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):hover { opacity: .82; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):not([aria-selected="true"],[aria-pressed="true"]):hover { opacity: .82; }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):focus-visible { outline: 1px solid var(--is-accent); outline-offset: -2px; }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):nth-child(2n)::before,
 #site-content .reading.is-refined-stage :is(#world-terms-list,#people-directory #people-list) > li:nth-child(2n) > .is-side-tab::before { transform: scaleY(-1); }
@@ -623,6 +623,8 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 @media (max-width: 40rem) {
   #site-content .reading.is-refined-stage .opening-preview p { max-inline-size: 100%; }
   #site-content .reading.is-refined-stage #world-term-copy p { text-wrap: wrap; }
+}
+@media (max-width: 48rem) {
   #site-menu #atlas-destination, #site-footer .section-nav-link { min-inline-size: 44px; }
   #site-content .reading.is-refined-stage #music-volume { min-block-size: 44px; }
 }
