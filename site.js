@@ -380,6 +380,7 @@
   byId('tw-open').addEventListener('click', () => triggerWarning.showModal());
 
   // Each tab owns one panel. Selecting a topic leaves the page's navigation and scroll owner in place.
+  const profileOrdinals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   function topicNavigation(prefix, groups, onSelect) {
     const nav = byId(prefix + '-tabs');
     const panel = byId(prefix + '-panel');
@@ -428,6 +429,7 @@
         const button = element('button', title);
         button.type = 'button';
         button.classList.add('is-side-tab');
+        if (prefix === 'profile') button.dataset.profileIndex = profileOrdinals[buttons.length];
         button.id = prefix + '-tab-' + (buttons.length + 1);
         button.setAttribute('role', 'tab');
         button.setAttribute('aria-controls', panel.id);
@@ -445,7 +447,7 @@
       const sidebar = matchMedia('(min-width: 60rem)');
       const setRole = () => {
         nav.setAttribute('role', compactMenus.length && narrow.matches ? 'group' : 'tablist');
-        if (sidebar.matches) nav.setAttribute('aria-orientation', 'vertical');
+        if (sidebar.matches || prefix === 'profile') nav.setAttribute('aria-orientation', 'vertical');
         else nav.removeAttribute('aria-orientation');
       };
       narrow.addEventListener('change', setRole);
@@ -562,10 +564,42 @@
     '말투': 'Voice', '특징': 'Traits', '취향': 'Preferences'
   };
   topicNavigation('profile', [{ items: profileSections.map(s => s.title) }], title => {
-    signedHeading(byId('profile-title'), title, profileScripts[title]);
+    const heading = byId('profile-title');
+    heading.dataset.profileIndex = profileOrdinals[profileSections.findIndex(s => s.title === title)];
+    signedHeading(heading, title, profileScripts[title]);
     const section = profileSections.find(s => s.title === title);
     const groups = section.groups ?? section.facts.map(([title, value]) => ({ title, lines: [value] }));
-    writeGroups(byId('profile-body'), groups);
+    const body = byId('profile-body');
+    const basic = section.title === '기본 정보' && section.facts?.length === 4;
+    body.classList.toggle('profile-basic-facts', basic);
+    writeGroups(body, groups);
+    if (basic) {
+      heading.querySelector('.heading-script')?.removeAttribute('aria-hidden');
+      const [identity, age, relation, items] = body.children;
+      [identity, age, relation, items].forEach((field, index) => {
+        field.classList.add('profile-fact', ['profile-fact--identity', 'profile-fact--age', 'profile-fact--relation', 'profile-fact--items'][index]);
+      });
+      const value = identity.querySelector('p');
+      const match = value?.textContent.match(/^(.*?) \(([^()]+)\)$/);
+      if (match) {
+        const name = element('span', match[1]);
+        name.className = 'profile-name-kr';
+        const latin = element('span', `(${match[2]})`);
+        latin.className = 'profile-name-latin';
+        latin.lang = 'en';
+        value.replaceChildren(name, document.createTextNode(' '), latin);
+      }
+      const itemValue = items.querySelector('p');
+      if (itemValue) {
+        const fragments = itemValue.textContent.split(/(\s+\/\s+)/).map((part, index) => {
+          const token = element('span', part);
+          token.className = index % 2 ? 'profile-item-separator' : 'profile-item-tag';
+          return token;
+        });
+        itemValue.replaceChildren(...fragments);
+      }
+      body.append(items, relation);
+    }
   });
 
   const worldEntries = full?.world ?? details.world ?? [];
