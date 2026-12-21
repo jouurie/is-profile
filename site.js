@@ -218,6 +218,7 @@
       const button = element('button');
       button.type = 'button';
       button.classList.add('is-side-tab');
+      if (!portrait) button.dataset.choiceIndex = choiceOrdinals[index];
       button.setAttribute('aria-controls', select.getAttribute('aria-controls'));
       button.append(element('span', label));
       if (portrait && entry.portraitId) {
@@ -381,6 +382,7 @@
 
   // Each tab owns one panel. Selecting a topic leaves the page's navigation and scroll owner in place.
   const profileOrdinals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  const choiceOrdinals = [...profileOrdinals, 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
   function topicNavigation(prefix, groups, onSelect) {
     const nav = byId(prefix + '-tabs');
     const panel = byId(prefix + '-panel');
@@ -430,6 +432,7 @@
         button.type = 'button';
         button.classList.add('is-side-tab');
         if (prefix === 'profile') button.dataset.profileIndex = profileOrdinals[buttons.length];
+        else button.dataset.choiceIndex = choiceOrdinals[buttons.length];
         button.id = prefix + '-tab-' + (buttons.length + 1);
         button.setAttribute('role', 'tab');
         button.setAttribute('aria-controls', panel.id);

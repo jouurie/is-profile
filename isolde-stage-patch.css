@@ -137,25 +137,32 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 .reading.is-refined-stage .is-role-divider { color: var(--is-accent); }
 .reading.is-refined-stage .is-intro-source-unit + .is-intro-source-unit { margin-block-start: .75rem; }
 
-/* 2. One visual selection cue, shared by the sidebar controls. The selected
-   diamond is the attachment's one approved state marker. */
+/* 2. Hollow 4C medallions, shared across the reading controls. */
 .reading.is-refined-stage :is(#profile-tabs, #guide-tabs, #world-terms .chapter-index, #people-directory .chapter-index),
 .reading.is-refined-stage :is(.topic-navigation .topic-group, #world-terms-list, #people-list) { border: 0; }
+#site-content .reading.is-refined-stage :is(#profile-tabs,.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab) {
+  --profile-metal-edge: linear-gradient(180deg,rgb(245 245 250/.099),rgb(170 184 255/.0585) 7%,transparent 19%,transparent 81%,rgb(8 10 15/.239) 100%) center / calc(100% - 32px) 42px no-repeat;
+  --profile-medallion-light: radial-gradient(ellipse 14px 17px at 15.5px 50%,rgb(245 245 250/.126),rgb(170 184 255/.054) 53%,transparent 100%);
+}
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab) {
   position: relative;
   isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center start;
   min-block-size: 44px;
-  padding-block: 8px;
-  padding-inline: 12px;
+  min-inline-size: 0;
+  padding: 3px 28px 3px 36px;
   color: var(--is-ink);
   border: 0;
-  background: transparent;
+  --choice-outer: rgb(170 184 255/.266);
+  --choice-inner: rgb(170 184 255/.126);
+  --choice-lines: linear-gradient(to bottom,transparent 0 1px,var(--choice-outer) 1px 2.1px,transparent 2.1px 4px,var(--choice-inner) 4px 4.65px,transparent 4.65px 40px,var(--choice-inner) 40px 40.65px,transparent 40.65px 43px,var(--choice-outer) 43px 44px) left 31px center / calc(100% - 56px) 44px no-repeat;
+  background: var(--choice-lines), var(--profile-metal-edge);
   box-shadow: none;
-  font-family: var(--is-reading-font);
-  font-weight: 400;
-  text-align: center;
-  justify-content: center;
-  align-items: center;
+  font: 400 14.5px/1.28 var(--is-reading-font);
+  text-align: start;
+  word-break: keep-all;
   transition: opacity 180ms ease, transform 180ms cubic-bezier(.22,1,.36,1);
 }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab)::before {
@@ -166,27 +173,44 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   width: auto;
   height: auto;
   z-index: -1;
-  background: color-mix(in srgb, var(--is-accent) 19%, transparent);
-  mask: url("sigils/choice-brush.svg") center / 100% 100% no-repeat;
-  opacity: 1;
+  background: var(--is-accent);
+  mask: url("sigils/gothic-tab-cap-left.svg") left center / 32px 44px no-repeat,
+    url("sigils/gothic-tab-cap-right.svg") right center / 26px 44px no-repeat;
+  opacity: .28;
   transform: none;
   translate: none;
   pointer-events: none;
 }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list) :is(.is-side-tab,.isolde-guide-platform-tab)::after {
+  content: attr(data-choice-index) / "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  inline-size: 31px;
+  translate: 0 -50%;
+  font: 600 12px/1 var(--is-latin-font);
+  color: inherit;
+  text-align: center;
+  pointer-events: none;
+}
+#site-content .reading.is-refined-stage #guide-platform-tabs .isolde-guide-platform-tab:first-child::after { content: "I" / ""; }
+#site-content .reading.is-refined-stage #guide-platform-tabs .isolde-guide-platform-tab:nth-child(2)::after { content: "II" / ""; }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"]) {
   color: var(--is-ink);
   border: 0;
-  background: transparent;
+  --choice-outer: rgb(170 184 255/.95);
+  --choice-inner: rgb(170 184 255/.45);
+  background: var(--choice-lines), var(--profile-medallion-light), var(--profile-metal-edge), radial-gradient(ellipse at center,rgb(170 184 255/.16),transparent 78%);
   box-shadow: none;
 }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::before { background: color-mix(in srgb, var(--is-accent) 38%, transparent); }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::after { content: none; }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):not([aria-selected="true"],[aria-pressed="true"]):hover { opacity: .82; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::before { opacity: 1; }
+#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):not([aria-selected="true"],[aria-pressed="true"]):hover { opacity: .92; }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):focus-visible { outline: 1px solid var(--is-accent); outline-offset: -2px; }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):nth-child(2n)::before,
-#site-content .reading.is-refined-stage :is(#world-terms-list,#people-directory #people-list) > li:nth-child(2n) > .is-side-tab::before { transform: scaleY(-1); }
-#site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):nth-child(3n)::before,
-#site-content .reading.is-refined-stage :is(#world-terms-list,#people-directory #people-list) > li:nth-child(3n) > .is-side-tab::before { transform: scaleX(-1); }
+#site-content .reading.is-refined-stage #people-list .is-side-tab::after { content: none; }
+#site-content .reading.is-refined-stage #people-list .is-side-tab > .witch-sigil { position: absolute; inset-block-start: 50%; inset-inline-start: 5px; inline-size: 21px; block-size: 16px; translate: 0 -50%; margin: 0; }
+@media (max-width: 37.5rem) {
+  #site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab) { font-size: 13px; }
+}
 .is-choice-strip { display: contents; }
 .is-choice-arrow { display: none; }
 .is-choice-strip[data-overflow="true"] { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: start; min-inline-size: 0; }
@@ -200,6 +224,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   mask-image: none;
 }
 .is-choice-strip[data-overflow="true"] .chapter-list > li[data-rail-partial] { opacity: 0; pointer-events: none; }
+.is-choice-strip[data-overflow="true"] :is(#world-terms-list,#people-list) .is-side-tab > span:last-child { scroll-margin-inline: 36px 28px; }
 .reading.is-refined-stage #world-terms .chapter-entry { border: 0; }
 .reading.is-refined-stage #people-list .is-side-tab .witch-sigil { color: var(--is-accent); filter: none; }
 .reading.is-refined-stage #people-list .is-side-tab[aria-pressed="false"] .witch-sigil { color: var(--is-accent); filter: none; }
@@ -222,8 +247,6 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   padding: 4px 30px 4px 42px;
   border: 0;
   box-shadow: none;
-  --profile-metal-edge: linear-gradient(180deg,rgb(245 245 250/.099),rgb(170 184 255/.0585) 7%,transparent 19%,transparent 81%,rgb(8 10 15/.239) 100%) center / calc(100% - 32px) 42px no-repeat;
-  --profile-medallion-light: radial-gradient(ellipse 14px 17px at 15.5px 50%,rgb(245 245 250/.126),rgb(170 184 255/.054) 53%,transparent 100%);
   background: linear-gradient(rgb(170 184 255/.266),rgb(170 184 255/.266)) left 31px top 1px / calc(100% - 56px) 1.1px no-repeat,
     linear-gradient(rgb(170 184 255/.126),rgb(170 184 255/.126)) left 31px top 4px / calc(100% - 56px) .65px no-repeat,
     linear-gradient(rgb(170 184 255/.126),rgb(170 184 255/.126)) left 31px top 40px / calc(100% - 56px) .65px no-repeat,

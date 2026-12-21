@@ -134,8 +134,8 @@
     if (list.clientWidth && stripWidths.get(list) !== list.clientWidth) {
       stripWidths.set(list, list.clientWidth);
       revealStripButton(list, list.querySelector('button[aria-pressed="true"]'));
-      if (overflowing) markPartialStripItems(list);
     }
+    if (overflowing && !touchedStrips.has(list)) markPartialStripItems(list);
     const limit = list.scrollWidth - list.clientWidth;
     const canPrevious = overflowing && list.scrollLeft > stripEdgeTolerance;
     const canNext = overflowing && list.scrollLeft < limit - stripEdgeTolerance;

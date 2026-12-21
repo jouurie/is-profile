@@ -20,11 +20,11 @@
   <script src="page-content.js?v=20261220-is-precision" defer></script>
   <script src="profile-text.js?v=20261220-is-precision" defer></script>
   <script src="guide-reader.js?v=20261220-is-precision" defer></script>
-  <script src="site.js?v=gothic-dfbd9e0542f5" defer></script>
+  <script src="site.js?v=20261222-4c-choices" defer></script>
   <script src="opening-reader.js?v=20261220-is-precision" defer></script>
   <script src="ui-audio.js?v=20261220-is-precision" defer></script>
   <script src="music.js?v=20261220-is-precision" defer></script>
-  <script src="motion.js?v=20261220-choice-rails" defer></script>
+  <script src="motion.js?v=20261222-4c-rail" defer></script>
   <script src="optical-upgrade.js" defer></script>
 <!-- isolde lettering study -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
@@ -34,8 +34,7 @@
 <link rel="stylesheet" href="optical-upgrade.css?v=20261221-choice-arrow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&amp;family=Great+Vibes&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="isolde-stage-patch.css?v=gothic-e2b79cd753b3">
-<link rel="preload" as="image" type="image/svg+xml" href="sigils/choice-brush.svg">
+<link rel="stylesheet" href="isolde-stage-patch.css?v=20261222-4c-rail">
 <script>
 
   document.documentElement.dataset.lettering =
@@ -191,8 +190,8 @@
           <article>
             <p class="profile-lead" id="intro-hook" hidden></p>
             <div class="is-intro-tabs" role="tablist" aria-label="첫 만남 기록">
-              <button type="button" id="intro-story-tab" role="tab" aria-controls="intro-copy" aria-selected="true" class="is-side-tab">장면 서사</button>
-              <button type="button" id="intro-clue-tab" role="tab" aria-controls="intro-clues" aria-selected="false" tabindex="-1" class="is-side-tab">심문 단서</button>
+              <button type="button" id="intro-story-tab" role="tab" aria-controls="intro-copy" aria-selected="true" class="is-side-tab" data-choice-index="I">장면 서사</button>
+              <button type="button" id="intro-clue-tab" role="tab" aria-controls="intro-clues" aria-selected="false" tabindex="-1" class="is-side-tab" data-choice-index="II">심문 단서</button>
             </div>
             <div class="prose is-intro-panel" id="intro-copy" role="tabpanel" aria-labelledby="intro-story-tab" tabindex="0"></div>
             <div class="prose is-intro-panel" id="intro-clues" role="tabpanel" aria-labelledby="intro-clue-tab" tabindex="0" hidden></div>
