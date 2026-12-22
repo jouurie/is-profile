@@ -1,7 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 20">
-  <path fill="none" stroke="black" stroke-width="0.7" opacity="0.45" d="M17 2L26 10L17 18L8 10ZM2 10L9 7L13 10L9 13ZM32 10L25 7L21 10L25 13Z"/>
-  <path fill="black" opacity="0.9" d="M17 3L18.4 7.3L21 6L19.7 8.7L24 10L19.7 11.3L21 14L18.4 12.7L17 17L15.6 12.7L13 14L14.3 11.3L10 10L14.3 8.7L13 6L15.6 7.3Z"/>
-  <path fill="none" stroke="black" stroke-width="1.2" opacity="0.95" d="M1 10L7 5L13 5M1 10L7 15L13 15M23 6L26.497 6.223L29.25 6.83L31.397 7.751L33.053 8.95L34 10L232 10"/>
-  <path fill="none" stroke="black" stroke-width="0.7" opacity="0.45" d="M23 14L25.184 14.818L27.756 15.238L30.801 15.211L34.417 14.651L38.709 13.451L40 13L295 13M32 10L35.902 8.073L39.711 6.708L43.452 5.864L47.155 5.513L50.851 5.643L54.571 6.259L58.346 7.381L62.202 9.045L64 10M45 10L47.633 8.625L50.173 7.812L52.661 7.504L55.143 7.679L57.664 8.35L60.267 9.563L61 10"/>
-  <path fill="black" opacity="0.9" d="M232 9.4L356 10L232 10.6ZM33 8L41 10L33 12Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 20" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity=".95" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+<path stroke-width=".7" stroke-opacity=".45" transform="translate(17 10)" d="M0 -8L9 0 0 8 -9 0ZM-15 0L-8 -3 -4 0 -8 3ZM15 0L8 -3 4 0 8 3Z"/><path fill="currentColor" fill-opacity=".9" stroke="none" transform="translate(17 10)" d="M0 -7L1.4 -2.7 4 -4 2.7 -1.3 7 0 2.7 1.3 4 4 1.4 2.7 0 7 -1.4 2.7 -4 4 -2.7 1.3 -7 0 -2.7 -1.3 -4 -4 -1.4 -2.7Z"/><path  d="M1 10L7 5 13 5M1 10L7 15 13 15M23 6Q31 6 34 10H232"/><path stroke-width=".7" stroke-opacity=".45" d="M23 14Q29 17 40 13H295M32 10Q48 1 64 10M45 10Q53 5 61 10"/><path fill="currentColor" fill-opacity=".9" stroke="none" d="M232 9.4L356 10 232 10.6ZM33 8L41 10 33 12Z"/>
 </svg>

@@ -110,11 +110,9 @@
       : line === 'https://rentry.co/rp-status-recovery-isolde' ? '상태창 복원 방법' : '';
     if (resourceLabel) {
       const link = element('a');
-      const arrow = element('span', '↗');
       link.className = 'isolde-guide-external-row';
       link.href = line;
-      arrow.setAttribute('aria-hidden', 'true');
-      link.append(element('span', resourceLabel), arrow);
+      link.textContent = resourceLabel;
       return link;
     }
     const paragraph = element('p');
@@ -920,7 +918,7 @@
   }
   function dismissMenu() {
     if (closingMenu || menu.hidden) return;
-    closingMenu = menu.animate([{opacity: 1}, {opacity: 0}], {duration: reducedMotion.matches ? 0 : 180, easing: 'ease-out'});
+    closingMenu = menu.animate([{opacity: 1}, {opacity: 0}], {duration: reducedMotion.matches ? 0 : 95, easing: 'ease-out'});
     closingMenu.onfinish = () => setMenu(false);
     menuButton.focus({preventScroll: true});
   }

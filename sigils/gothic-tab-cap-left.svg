@@ -1,5 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 44">
-  <path fill="none" stroke="black" stroke-width="1.2" opacity="0.95" d="M32 1L16 1L1 13L1 31L16 43L32 43M16 1L30 13L30 31L16 43"/>
-  <path fill="none" stroke="black" stroke-width="0.7" opacity="0.45" d="M16 5L27 14L27 30L16 39L4 30L4 14ZM32 4L20 4M32 40L20 40"/>
-  <path fill="black" opacity="0.9" d="M16 4L18 7L16 10L14 7ZM16 34L18 37L16 40L14 37Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 44" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity=".95" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+<path  d="M32 1H16L1 13V31L16 43H32M16 1L30 13V31L16 43"/><path stroke-width=".7" stroke-opacity=".45" d="M16 5L27 14V30L16 39 4 30V14ZM32 4H20M32 40H20"/><path fill="currentColor" fill-opacity=".9" stroke="none" d="M16 4L18 7 16 10 14 7ZM16 34L18 37 16 40 14 37Z"/>
 </svg>

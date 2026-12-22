@@ -159,7 +159,7 @@
 
   function resolve(node) {
     return node.animate([
-      { opacity: .2, transform: 'translateX(-4px)' },
+      { opacity: .2, transform: node.id === 'intro-hook' ? 'none' : 'translateX(-4px)' },
       { opacity: 1, transform: 'translateX(0)' }
     ], { duration: reducedMotion.matches ? 0 : 180, easing: ease });
   }

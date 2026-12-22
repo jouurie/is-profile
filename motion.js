@@ -358,40 +358,57 @@
     layers[index] = image;
     const path = window.characterSite.menuBackgrounds[link.hash.slice(1)];
     const entry = { image, path };
-    entry.decoded = new Promise(resolve => { entry.complete = resolve; });
     menuArt.set(path, entry);
     return entry;
   });
-  let menuWarming = false;
-  let menuWarmInFlight = 0;
-  function warmMenuArt() {
-    while (menuWarming && !document.hidden && menuWarmInFlight < 2 && menuWarmEntries.length) {
-      const { image, path, complete } = menuWarmEntries.shift();
-      if (!path) {
-        complete(false);
-        continue;
-      }
-      menuWarmInFlight++;
-      image.src = path;
-      image.decode().then(() => complete(true), () => complete(false)).finally(() => {
-        menuWarmInFlight--;
-        warmMenuArt();
+  const activeMenuIndex = () => Math.max(0, links.findIndex(link => link.hash === '#' + document.body.dataset.view));
+
+  function decodeMenuArt(entry, priority) {
+    if (!entry?.path) return Promise.resolve(false);
+    if (priority || !entry.decoded) entry.image.fetchPriority = priority ? 'high' : 'low';
+    if (!entry.decoded) {
+      entry.image.src = entry.path;
+      entry.decoded = entry.image.decode().then(() => true, () => {
+        entry.decoded = null;
+        return false;
       });
     }
+    return entry.decoded;
   }
-  requestAnimationFrame(() => setTimeout(() => {
-    menuWarming = true;
-    warmMenuArt();
-  }, 80));
+
+  function primeActiveMenuArt() {
+    return decodeMenuArt(menuWarmEntries[activeMenuIndex()], true);
+  }
+
+  const menuButton = document.querySelector('.menu-button');
+  for (const event of ['pointerenter', 'pointerdown', 'focus']) {
+    menuButton.addEventListener(event, primeActiveMenuArt, { passive: true });
+  }
+  const onIdle = window.requestIdleCallback
+    ? callback => requestIdleCallback(callback, { timeout: 150 })
+    : callback => setTimeout(callback, 0);
+  let menuWarmIndex = 0;
+  async function warmMenuArt() {
+    if (document.hidden) return;
+    await primeActiveMenuArt();
+    while (!document.hidden && menuWarmIndex < menuWarmEntries.length) {
+      await decodeMenuArt(menuWarmEntries[menuWarmIndex++], false);
+    }
+  }
+  onIdle(warmMenuArt);
   document.addEventListener('visibilitychange', warmMenuArt);
   menu.addEventListener('opticalmenuwarmup', event => {
     const entry = menuArt.get(event.detail.path);
-    if (entry) event.detail.accept(entry.decoded);
+    if (entry) event.detail.accept(decodeMenuArt(entry, entry === menuWarmEntries[activeMenuIndex()]));
   });
 
-  function showMenuArt(index, previous) {
-    layers[previous]?.classList.remove('shown');
-    layers[index].classList.add('shown');
+  let shownArt;
+  async function showMenuArt(index) {
+    const entry = menuWarmEntries[index];
+    if (!await decodeMenuArt(entry, true) || index !== current || shownArt === entry.image) return;
+    shownArt?.classList.remove('shown');
+    entry.image.classList.add('shown');
+    shownArt = entry.image;
   }
   new ResizeObserver(() => {
     root.style.setProperty('--header-height', header.offsetHeight + 'px');
@@ -427,7 +444,7 @@
       { opacity: 0 },
       { opacity: .92, offset: .22 },
       { opacity: 0 }
-    ], { duration: motionDuration(170), easing: 'linear' });
+    ], { duration: motionDuration(95), easing: 'linear' });
   }
   function queueWire() {
     if (!wireFrame) wireFrame = requestAnimationFrame(drawWire);
@@ -435,20 +452,14 @@
   function alignBranches() {
     alignmentFrame = 0;
     if (menu.hidden) return;
-    const railBottom = rail.getBoundingClientRect().bottom - menu.getBoundingClientRect().top;
-    const railEnd = (railBottom - 4.5) + 'px';
-    if (menu.style.getPropertyValue('--rail-end') !== railEnd) {
-      menu.style.setProperty('--rail-end', railEnd);
-      queueAlignment();
-      return;
-    }
     geometry = {
       origin: wire.getBoundingClientRect(),
       linkRects: links.map(link => link.getBoundingClientRect()),
       title: destination.getBoundingClientRect(),
       vertical: links[1].offsetTop !== links[0].offsetTop
     };
-    queueWire();
+    if (wireFrame) cancelAnimationFrame(wireFrame);
+    drawWire();
   }
   function queueAlignment() {
     if (!menu.hidden && !alignmentFrame) alignmentFrame = requestAnimationFrame(alignBranches);
@@ -456,6 +467,7 @@
   const menuGeometry = new ResizeObserver(queueAlignment);
   for (const node of [menu, rail, destination, ...links]) menuGeometry.observe(node);
   window.addEventListener('resize', queueAlignment, { passive: true });
+  document.fonts.ready.then(queueAlignment);
 
   function preview(index) {
     const item = links[index];
@@ -464,17 +476,17 @@
     links[previous]?.classList.remove('preview');
     current = index;
     item.classList.add('preview');
-    showMenuArt(index, previous);
+    showMenuArt(index);
     destination.href = item.hash;
     destination.firstElementChild.textContent = item.textContent;
     destination.lastElementChild.textContent = captions[item.hash.slice(1)];
     tracePending = true;
-    queueWire();
+    if (geometry) queueWire();
     destination.setAttribute('aria-label', item.textContent + ' 열기');
     titleAnimation?.cancel();
     titleAnimation = destination.firstElementChild.animate([
       { opacity: .3, transform: 'translateY(.17em)' }, { opacity: 1, transform: 'none' }
-    ], { duration: motionDuration(180), easing: ease });
+    ], { duration: motionDuration(95), easing: ease });
     menu.style.setProperty('--art-pan', (16 - 32 * index / (links.length - 1)) + 'px');
   }
   links.forEach((link, i) => {
@@ -502,9 +514,6 @@
       previewedFrom = view;
       preview(Math.max(0, links.findIndex(link => link.hash === '#' + view)));
     }
-    atlasArt.animate([
-      { opacity: .6, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'none' }
-    ], { duration: motionDuration(180), easing: ease });
   });
 
   hero.addEventListener('pointermove', event => {
@@ -539,6 +548,7 @@
     const from = links.findIndex(link => link.hash === '#' + lastView);
     const to = links.findIndex(link => link.hash === '#' + view);
     lastView = view;
+    onIdle(primeActiveMenuArt);
     syncStars();
     if (transition) {
       turn?.cancel();
@@ -547,7 +557,7 @@
       const animation = sheet.animate([
         { transform: 'translateX(' + (-65 * direction) + '%)' },
         { transform: 'translateX(' + (100 * direction) + '%)' }
-      ], {duration: motionDuration(280), easing: 'ease-out'});
+      ], {duration: motionDuration(140), easing: 'ease-out'});
       turn = animation;
       animation.onfinish = () => {
         if (turn === animation) { sheet.hidden = true; turn = null; }

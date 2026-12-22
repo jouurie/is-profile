@@ -89,7 +89,7 @@ Fill this template in Korean; output only these three lines:
     block.append(...guideParagraphs(group.lines));
   }
 
-  function rows(target, entries, { commands = false, modelPairs = false, className = '', renderDescription = value => [element('p', '', value)] } = {}) {
+  function rows(target, entries, { modelPairs = false, className = '', renderDescription = value => [element('p', '', value)] } = {}) {
     const list = element('dl', `isolde-guide-rows ${className}`);
     const sealGroups = modelPairs ? element('div', 'is-model-seal-groups') : null;
     let activeList = list;
@@ -101,9 +101,7 @@ Fill this template in Korean; output only these three lines:
         sealGroups.append(group);
       }
       const row = element('div');
-      const label = element('dt');
-      if (commands) label.append(element('span', 'isolde-guide-command-platform', '엘린'), element('span', 'isolde-guide-command-platform', '노디'), element('code', '', name));
-      else label.textContent = name;
+      const label = element('dt', '', name);
       const description = element('dd');
       for (const value of [].concat(values)) {
         if (modelPairs) description.append(modelValue(value));
@@ -113,6 +111,24 @@ Fill this template in Korean; output only these three lines:
       activeList.append(row);
     }
     target.append(sealGroups ?? list);
+  }
+
+  function commandTable(target, entries, guideParagraphs) {
+    const table = element('table', 'isolde-guide-commands');
+    const header = table.createTHead().insertRow();
+    for (const label of ['플랫폼', '명령어', '효과']) {
+      const cell = element('th', '', label);
+      cell.scope = 'col';
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const [name, description] of entries) {
+      const row = body.insertRow();
+      row.insertCell().append(element('span', 'isolde-guide-command-platform', '엘린'), element('span', 'isolde-guide-command-platform', '노디'));
+      row.insertCell().append(element('code', '', name));
+      row.insertCell().append(...guideParagraphs(description));
+    }
+    target.append(table);
   }
 
   function modelValue(value) {
@@ -136,19 +152,22 @@ Fill this template in Korean; output only these three lines:
 
   function copyBlock(target, title, payload, note) {
     const block = section(target, title);
-    block.classList.add('isolde-guide-copy');
-    if (note) block.append(element('p', 'isolde-guide-note', note));
-    const pre = element('pre', 'isolde-guide-code', payload);
+    block.classList.add('isolde-guide-copy-block');
+    const heading = block.querySelector('.isolde-guide-subtitle');
+    if (note) heading.append(' ', element('span', 'isolde-guide-copy-option', note));
+    const pre = element('pre', 'isolde-guide-code');
+    appendGuideText(pre, payload);
     const header = element('div', 'isolde-guide-copy-heading');
     const button = element('button', 'isolde-guide-copy-button');
     button.type = 'button';
     button.setAttribute('aria-live', 'polite');
     function label(text) {
       button.textContent = text;
+      button.toggleAttribute('data-copied', text === '복사됨');
       button.setAttribute('aria-label', `${title} ${text}`);
     }
     label('복사');
-    header.append(block.querySelector('.isolde-guide-subtitle'), button);
+    header.append(heading, button);
     block.prepend(header);
     let reset;
     button.addEventListener('click', async () => {
@@ -264,15 +283,28 @@ Fill this template in Korean; output only these three lines:
     }
   }
 
+  function appendGuideText(target, text) {
+    for (const part of text.split(/([›–])/u)) {
+      if (!part) continue;
+      target.append(part === '›' || part === '–' ? element('span', 'isolde-guide-latin-mark', part) : part);
+    }
+  }
+
+  function guideLocation(path) {
+    const line = element('p', 'isolde-guide-location');
+    appendGuideText(line, path.replace(/\s+[→>]\s+/g, ' › '));
+    return line;
+  }
+
   function settingsPath(target, path) {
-    section(target).append(element('p', 'isolde-guide-location', path));
+    section(target).append(guideLocation(path));
   }
 
   function settingsRoute(target, path) {
     const route = element('section', 'isolde-settings-route');
     const heading = element('h3', 'isolde-settings-route-title');
     const [menu, tab] = splitRow(path, ' → ');
-    heading.append(element('span', '', menu + ' → '), document.createTextNode(tab));
+    heading.append(element('span', '', menu + ' › '), document.createTextNode(tab));
     route.append(heading);
     target.append(route);
     return route;
@@ -289,8 +321,7 @@ Fill this template in Korean; output only these three lines:
     const [location, ...notes] = usage.lines;
     const nody = platform === 'nody';
     const intro = section(target);
-    intro.append(element('p', 'isolde-guide-location',
-      nody ? '채팅방 설정 → 대화 → 출력 가이던스' : location));
+    intro.append(guideLocation(nody ? '채팅방 설정 → 대화 → 출력 가이던스' : location));
     const guidanceNotes = nody ? [
       '진행을 안정시키려면 아래 기본 가이던스 2개를 추가하세요. 분량과 리듬도 조절하려면 선택 가이던스를 함께 추가하세요.',
       '더 긴 답변과 일정한 문단 구성을 원할 때만 분량·리듬 가이던스를 추가하세요.'
@@ -372,7 +403,7 @@ Fill this template in Korean; output only these three lines:
       const commands = platform === 'nody'
         ? nodyCommands.map(([name, description]) => ['/' + name, description])
         : groups[0].lines.filter(line => line.startsWith('/')).map(line => splitRow(line, ' | '));
-      rows(block, commands, { commands: true, className: 'isolde-guide-commands', renderDescription: guideParagraphs });
+      commandTable(block, commands, guideParagraphs);
       return;
     }
     if (platform === 'nody') {
@@ -384,7 +415,7 @@ Fill this template in Korean; output only these three lines:
     else if (title === '출력 가이던스') outputGuidance(target, groups, platform, guideParagraphs);
     else if (title === '기억 지침') {
       const [location, ...payload] = groups[0].lines;
-      section(target).append(element('p', 'isolde-guide-location', location));
+      section(target).append(guideLocation(location));
       copyBlock(target, '추가 요약 지침', payload.join('\n'));
     } else groups.forEach(group => paragraphs(target, group, guideParagraphs));
   }
@@ -433,7 +464,7 @@ Fill this template in Korean; output only these three lines:
       });
     });
     body.replaceChildren(panel);
-    select(selectedByTopic.get(title));
+    select(selectedByTopic.get(title) ?? 0);
   }
 
   window.renderIsoldeGuide = context => {

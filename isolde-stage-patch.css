@@ -54,7 +54,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   background: none;
   -webkit-text-fill-color: currentColor;
 }
-#site-content .reading.is-refined-stage :is(h2, h3, h4, .heading-ink, .isolde-guide-subtitle, .play-card-title) {
+#site-content .reading.is-refined-stage :is(h2, h3, h4, .heading-ink, .play-card-title):not(:where(#guide-body :is(.isolde-guide-subtitle, .source-group > h4))) {
   --korean: var(--is-heading-font);
   font-family: var(--is-heading-font);
   line-height: 1.3;
@@ -120,8 +120,8 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 }
 .reading.is-refined-stage .is-intro-panel[data-scroll-end="pending"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
 .reading.is-refined-stage .is-intro-panel {
-  max-inline-size: 38ic;
   min-inline-size: 0;
+  scrollbar-gutter: stable both-edges;
   align-self: stretch;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -129,11 +129,20 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 .reading.is-refined-stage[data-screen="intro"] .intro-layout > article {
   display: flex;
   flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: min(100%, 34ic);
+  margin-inline: auto;
   min-block-size: 0;
   align-self: center;
   justify-content: center;
   max-block-size: min(50dvh, 27rem);
 }
+#site-content .reading.is-refined-stage[data-screen="intro"] article > :is(#intro-hook, .is-role-divider, .is-intro-tabs, #intro-copy, #intro-clues) {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+#site-content .reading.is-refined-stage[data-screen="intro"] article > .is-intro-panel p { max-inline-size: 100%; margin-inline: auto; }
 .reading.is-refined-stage .is-role-divider { color: var(--is-accent); }
 .reading.is-refined-stage .is-intro-source-unit + .is-intro-source-unit { margin-block-start: .75rem; }
 
@@ -163,7 +172,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   font: 400 14.5px/1.28 var(--is-reading-font);
   text-align: start;
   word-break: keep-all;
-  transition: opacity 180ms ease, transform 180ms cubic-bezier(.22,1,.36,1);
+  transition: opacity 90ms ease, transform 90ms cubic-bezier(.22,1,.36,1);
 }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab)::before {
   content: '';
@@ -192,6 +201,13 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   color: inherit;
   text-align: center;
   pointer-events: none;
+}
+#site-content .reading.is-refined-stage #guide-platform-tabs .isolde-guide-platform-tab::after {
+  background: none;
+  block-size: auto;
+  inset-block-end: auto;
+  box-shadow: none;
+  border: 0;
 }
 #site-content .reading.is-refined-stage #guide-platform-tabs .isolde-guide-platform-tab:first-child::after { content: "I" / ""; }
 #site-content .reading.is-refined-stage #guide-platform-tabs .isolde-guide-platform-tab:nth-child(2)::after { content: "II" / ""; }
@@ -565,12 +581,6 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 .reading.is-refined-stage #opening-extra dd { color: var(--ink); }
 .reading.is-refined-stage #opening-read-button { border: 0; }
 
-/* The model names are explicitly requested rectangular seal tags. One
-   restrained outline per informational tag, no row rules or capsule radius. */
-.reading.is-refined-stage #guide-body .isolde-guide-models,
-.reading.is-refined-stage #guide-body .isolde-guide-models > div { border: 0; }
-.reading.is-refined-stage #guide-body .isolde-guide-models { display: grid; gap: .75rem; }
-.reading.is-refined-stage #guide-body .isolde-guide-models > div { padding: .75rem; background: rgb(255 255 255 / .02); }
 .reading.is-refined-stage #guide-body .is-sigil-tag {
   display: inline-flex;
   align-items: center;
@@ -592,28 +602,23 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 .reading.is-refined-stage #guide-body .isolde-model-flow > .isolde-model-chip { font: inherit; }
 #site-content .reading.is-refined-stage #guide-body .is-model-seal-groups { display: grid; gap: .75rem; }
 #site-content .reading.is-refined-stage #guide-body .is-model-seal-group { display: block; inline-size: 100%; padding: .5rem; }
-#site-content .reading.is-refined-stage #guide-body .is-model-seal-group .isolde-guide-rows { display: grid; gap: .5rem; margin: 0; }
-#site-content .reading.is-refined-stage #guide-body .is-model-seal-group .isolde-guide-rows > div { background: rgb(255 255 255 / .02); padding: .5rem; border: 0; }
+#site-content .reading.is-refined-stage #guide-body .is-model-seal-group .isolde-guide-rows { margin: 0; }
 #site-content .reading.is-refined-stage #guide-body .is-model-seal-entry { border: 0; background: transparent; padding: 0; }
 #site-content .reading.is-refined-stage #guide-body .is-model-seal-entry > .isolde-model-chip { color: var(--is-accent); }
 .reading.is-refined-stage #guide-platform-tabs button { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
 .reading.is-refined-stage #guide-platform-tabs button[aria-selected="true"] { color: var(--is-accent); }
 .reading.is-refined-stage #guide-body .isolde-model-arrow { color: var(--is-accent); }
-#site-content .reading.is-refined-stage #guide-body .guide-reference { min-block-size: 44px; display: inline-flex; align-items: center; vertical-align: middle; }
-#site-content .reading.is-refined-stage #guide-body :is(.isolde-guide-subtitle,.isolde-settings-route-title) { line-height: 1.3; }
+#site-content .reading.is-refined-stage #guide-body .isolde-settings-route-title { line-height: 1.3; }
 @media (max-width: 48rem) {
   #site-content .reading.is-refined-stage :is(#person-role,#guide-tabs .topic-group > p,.music-position) { font-size: max(14px, var(--note-size)); }
 
 }
-#site-content .reading.is-refined-stage #guide-body .isolde-guide-command-platform { border: 0; padding: 0; color: var(--is-accent); }
-#site-content .reading.is-refined-stage #guide-body .isolde-guide-copy-button { border: 0; color: var(--is-accent); background: transparent; }
-#site-content .reading.is-refined-stage #guide-body .isolde-guide-copy-button:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 #site-content .reading.is-refined-stage #world-story-topics .world-story-topic-back p { font-family: var(--is-reading-font); font-size: var(--is-copy-size); line-height: 1.72; }
 #site-content .reading.is-refined-stage :is(#profile-body,#world-copy,#world-term-copy) p { max-inline-size: min(100%, 34ic); }
 #site-content .reading.is-refined-stage #world-term-copy:has(> .source-group + .source-group) { grid-template-columns: minmax(0,1fr); }
-#site-content .reading.is-refined-stage #guide-body :is(.isolde-guide-section p,.prose p) { max-inline-size: min(100%, 35ic); }
-#site-content .reading.is-refined-stage #guide-body .isolde-guide-section > p:has(+p) { max-inline-size: min(100%, 33ic); }
+#site-content .reading.is-refined-stage #guide-body :is(.isolde-guide-section p,.prose p):not(.isolde-guide-location) { max-inline-size: min(100%, 35ic); }
+#site-content .reading.is-refined-stage #guide-body .isolde-guide-section > p:not(.isolde-guide-location):has(+p) { max-inline-size: min(100%, 33ic); }
 
 #site-content .reading.is-refined-stage #guide-body .is-guide-source-unit + .is-guide-source-unit { margin-block-start: .75rem; }
 
@@ -662,12 +667,19 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   .reading.is-refined-stage[data-screen="profile"] .profile-record { min-block-size: 0; }
   .reading.is-refined-stage #people-directory {
     display: grid;
-    grid-template-columns: minmax(8rem, .20fr) minmax(0, .80fr);
+    grid-template-columns: clamp(13rem, 16vw, 15rem) minmax(0, 1fr);
     gap: round(nearest, var(--is-gap), 4px);
     align-self: center;
   }
+  #site-content .reading.is-refined-stage :is(#guide-tabs, #world-terms-list, #people-directory #people-list) .is-side-tab {
+    padding-inline: 38px 20px;
+    white-space: nowrap;
+  }
+  #site-content .reading.is-refined-stage #guide-tabs .is-side-tab {
+    inline-size: min(100%, 192px);
+  }
   .reading.is-refined-stage #people-list { display: grid; grid-template-columns: 1fr; gap: .75rem; }
-  .reading.is-refined-stage #people-list .is-side-tab { min-block-size: 52px; white-space: normal; }
+  .reading.is-refined-stage #people-list .is-side-tab { min-block-size: 52px; white-space: nowrap; }
   .reading.is-refined-stage #people-directory .person-entry {
     grid-template-columns: minmax(0, .42fr) minmax(0, .58fr);
     grid-template-rows: minmax(0, 1fr);
@@ -763,6 +775,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 
 @media (prefers-reduced-motion: reduce) {
   #site-content .reading.is-refined-stage :is(.is-intro-tabs,#profile-tabs,#guide-tabs,#world-terms-list,#people-directory #people-list) .is-side-tab,
+  .reading.is-refined-stage #guide-platform-tabs .isolde-guide-platform-tab,
   .reading.is-refined-stage #person-portrait-button.is-tarot-card,
   .reading.is-refined-stage #person-portrait-button.is-tarot-card::after { transition: none; }
   .reading.is-refined-stage .is-astrolabe-ring, #opening-reader[open] { animation: none; }
@@ -860,7 +873,10 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 #site-content .reading.is-refined-stage #intro-hook { line-height: 1.6; font-weight: 400; }
 #site-content .reading.is-refined-stage :is(#intro-copy,#intro-clues,#world-copy,#person-copy,#people-intro,#guide-body) p { word-break: keep-all; }
 @media (min-width: 40rem) {
-  #site-content .reading.is-refined-stage :is(#intro-copy,#intro-clues,#world-copy,#person-copy,#people-intro,#guide-body,#world-term-copy) p, #site-content .reading.is-refined-stage #intro-hook { max-inline-size: min(100%, 31ic); }
+  #site-content .reading.is-refined-stage :is(#person-copy,#people-intro,#guide-body,#world-term-copy) p:not(.isolde-guide-location) { max-inline-size: min(100%, 31ic); }
+  #site-content .reading.is-refined-stage #world-copy { inline-size: min(100%, 31ic); justify-self: start; }
+  #site-content .reading.is-refined-stage #world-copy > p { max-inline-size: 100%; }
+  #site-content .reading.is-refined-stage #world-copy > .is-world-divider { margin-inline: auto; max-inline-size: min(100%, 31ic, 460px); }
   #world-story-topic-reader .dialog-body p { max-inline-size: 31ic; }
 }
 
@@ -873,7 +889,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 #site-content .reading.is-refined-stage .world-story-topic-card { align-self: start; min-block-size: 0; grid-template-rows: minmax(0,1fr); }
 #site-content .reading.is-refined-stage .world-story-topic-front img { object-fit: contain; }
 @media (min-width: 40rem) {
-  #site-content .reading.is-refined-stage #intro-clues p { max-inline-size: min(100%, 35ic); text-wrap: wrap; }
+  #site-content .reading.is-refined-stage #intro-clues p { text-wrap: wrap; }
 }
 @media (max-width: 40rem) {
   #site-content .reading.is-refined-stage .opening-preview p { max-inline-size: 100%; }

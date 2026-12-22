@@ -395,7 +395,7 @@ body:not([data-view="home"]) #character-art {
   margin: 0.5rem 0 0;
   padding-inline-start: 0;
   border-inline-start: 0;
-  font: 400 0.88rem/1.65 "Consolas", "Menlo", var(--body);
+  font: 400 0.88rem/1.65 var(--body);
 }
 .guide-topics h2:not(:first-child) { margin-top: 2.5rem; }
 @media (max-width: 48rem) {
@@ -961,15 +961,6 @@ a.track-label:focus-visible {
 .profile-navigation .topic-options button { padding-inline: round(nearest, clamp(.55rem, 1.1vw, 1.2rem), 4px); }
 .topic-navigation button:focus-visible { outline-offset: -2px; }
 .topic-panel { margin-top: round(nearest, 1.2rem, 4px); }
-.reading #guide-body .isolde-guide-subtitle {
-  font: 600 var(--guide-subtitle-size, 1.08rem)/1.55 var(--korean);
-  margin-bottom: round(nearest, .6rem, 4px);
-}
-.reading #guide-body .isolde-guide-section + .isolde-guide-section {
-  border-top: 0;
-  margin-top: round(nearest, 1.3rem, 4px);
-  padding-top: round(nearest, .55rem, 4px);
-}
 .reading #guide-platform-tabs .isolde-guide-platform-tab[aria-selected="true"] {
   box-shadow: none;
   font-weight: 400;
@@ -1049,7 +1040,7 @@ a.track-label:focus-visible {
   .profile-portrait { grid-row: 2 / 4; }
   .profile-navigation { scrollbar-gutter: auto; }
   #world-terms .chapter-spread {
-    grid-template-columns: var(--reading-index-columns);
+    grid-template-columns: clamp(13rem, 16vw, 15rem) minmax(0, 1fr);
     column-gap: round(nearest, var(--gutter), 4px);
   }
   #world-terms .chapter-index {
@@ -1224,6 +1215,7 @@ a.track-label:focus-visible {
 }
 
 /* The guide occupies the available page height in every topic state. */
+body[data-view="guide"] > #site-content { overflow: visible; }
 .reading[data-screen="guide"]:not([hidden]) {
   padding-block: round(nearest, clamp(1.5rem, 4vh, 2.75rem), 4px);
 }
@@ -1231,6 +1223,7 @@ a.track-label:focus-visible {
 /* The guide's title and controls stay above its single reading scroller. */
 #guide-panel {
   display: grid;
+  min-block-size: 0;
   grid-template-rows: auto minmax(0, 1fr);
   margin: round(nearest, clamp(.55rem, 1.5vh, 1rem), 4px) 0 0;
   overflow: visible;
@@ -1259,9 +1252,7 @@ a.track-label:focus-visible {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   scrollbar-color: var(--rule) var(--night);
-  padding-block: round(nearest, clamp(.7rem, 1.6vh, 1rem), 4px) 1rem;
 }
-#guide-body:has(.isolde-guide-platform-panel[hidden]) { padding-block: 0; }
 #guide-body:focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: -1px;
@@ -1269,7 +1260,7 @@ a.track-label:focus-visible {
 
 @media (min-width: 60rem) {
   .reading[data-screen="guide"] > .reading-content {
-    grid-template-columns: var(--reading-index-columns);
+    grid-template-columns: clamp(13.5rem, 16vw, 15.5rem) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
   }
   .guide-navigation {
@@ -1321,8 +1312,6 @@ a.track-label:focus-visible {
   .reading[data-screen="guide"] h1 { margin-block-end: .25rem; }
   #guide-panel { margin-block-start: .25rem; }
   #guide-title { padding-block-end: round(nearest, .08em, 4px); }
-  #guide-body { padding-block-end: .5rem; }
-  #guide-body .isolde-guide-platform-panel { padding-block-start: round(nearest, .45rem, 4px); }
 }
 
 @media (max-width: 40rem) and (max-height: 30rem) {
@@ -1359,7 +1348,7 @@ a.track-label:focus-visible {
 @media (min-width: 60rem) {
   #guide-tabs .topic-group + .topic-group { margin-top: round(nearest, clamp(.8rem, 2vh, 1.5rem), 4px); }
   #guide-tabs .topic-group > p { margin-block-end: round(nearest, .4em, 4px); }
-  #guide-tabs .topic-options button { width: 100%; }
+  #guide-tabs .topic-options button { width: max-content; }
   .profile-record #profile-title { margin-block: 0 round(nearest, .6em, 4px); }
   #profile-body .entry-facts > div { grid-template-columns: minmax(4em, 23%) minmax(0, 1fr); }
   #track-list .music-track { padding-block: round(nearest, .45em, 4px); }
