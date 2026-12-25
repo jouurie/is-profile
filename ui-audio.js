@@ -3,9 +3,10 @@
 
   const resource = document.currentScript.src;
   const clips = {};
-  for (const [kind, name, volume] of [
-    ['click', 'click_001.ogg', 0.23],
-    ['page', 'bookFlip2.ogg', 0.28]
+  // The page sound opens with 36 ms of silence, so it starts past it.
+  for (const [kind, name, volume, start] of [
+    ['click', 'click_001.ogg', 0.23, 0],
+    ['page', 'bookFlip2.ogg', 0.28, 0.034]
   ]) {
     const audio = new Audio();
     audio.preload = 'auto';
@@ -14,22 +15,18 @@
     audio.hidden = true;
     audio.setAttribute('aria-hidden', 'true');
     document.body.append(audio);
-    clips[kind] = audio;
+    if (start) audio.addEventListener('loadedmetadata', () => { audio.currentTime = start; }, { once: true });
+    clips[kind] = { audio, start };
   }
 
   const views = new Set([...document.querySelectorAll('main [data-screen]')].map(screen => screen.dataset.screen));
   let active;
-  let pendingPage;
-  let recentScene;
-  function expectPage(view) {
-    const pending = {view};
-    pendingPage = pending;
-    setTimeout(() => { if (pendingPage === pending) pendingPage = undefined; }, 0);
-  }
+  const viewOf = hash => hash.slice(1).split('/')[0] || 'home';
+  let heardView = viewOf(location.hash);
   function stop() {
     if (!active) return;
-    active.pause();
-    active.currentTime = 0;
+    active.audio.pause();
+    active.audio.currentTime = active.start;
     active = undefined;
   }
 
@@ -37,7 +34,7 @@
     if (document.hidden) return;
     stop();
     active = clips[kind];
-    active.play().catch(() => {});
+    active.audio.play().catch(() => {});
   }
 
   function control(target, selector) {
@@ -46,32 +43,26 @@
     return element;
   }
 
+  // Sounds on the press itself: the scene change arrives later, after the turn has begun.
+  function turnPage(view) {
+    heardView = view;
+    play('page');
+  }
+
   document.addEventListener('click', event => {
     if (!event.isTrusted || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const element = control(event.target, 'button, a[href], summary, [role="button"]');
     if (!element) return;
     const destination = element.matches('a[href^="#"]') ? element.hash.slice(1).split('/')[0] : '';
-    if (views.has(destination) && destination !== document.body.dataset.view) { expectPage(destination); return; }
+    if (views.has(destination) && destination !== document.body.dataset.view) { turnPage(destination); return; }
     play('click');
   }, { capture: true });
 
-  document.getElementById('site-content').addEventListener('scenechange', event => {
-    if (event.detail?.transition !== true) return;
-    const scene = {view: event.detail.view, played: false};
-    recentScene = scene;
-    setTimeout(() => { if (recentScene === scene) recentScene = undefined; }, 0);
-    if (pendingPage?.view === scene.view) {
-      pendingPage = undefined;
-      scene.played = true;
-      play('page');
-    }
-  });
+  document.getElementById('site-content').addEventListener('scenechange', event => { heardView = event.detail.view; });
 
   window.addEventListener('popstate', event => {
-    const view = location.hash.slice(1).split('/')[0] || 'home';
-    if (!event.isTrusted || recentScene?.view !== view || recentScene.played) return;
-    recentScene.played = true;
-    play('page');
+    const view = viewOf(location.hash);
+    if (event.isTrusted && views.has(view) && view !== heardView) turnPage(view);
   });
 
   document.addEventListener('change', event => {

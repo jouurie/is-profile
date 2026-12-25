@@ -113,7 +113,7 @@
 
   function guideParagraph(line) {
     const resourceLabel = /^https:\/\/rentry\.co\/rp-handoff-note(?:-nody)?$/.test(line) ? 'RP 인계 방법'
-      : line === 'https://rentry.co/rp-status-recovery-isolde' ? '상태창 복원 방법' : '';
+      : /^https:\/\/rentry\.co\/rp-status-recovery-isolde(?:-nody)?$/.test(line) ? '상태창 복원 방법' : '';
     if (resourceLabel) {
       const link = element('a');
       link.className = 'isolde-guide-external-row';

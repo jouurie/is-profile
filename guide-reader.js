@@ -459,7 +459,10 @@ Fill this template in Korean; output only these three lines:
           line === 'https://rentry.co/rp-handoff-note' ? 'https://rentry.co/rp-handoff-note-nody' : line) }, guideParagraphs);
       }
     } else if (title === '상태창 복원 안내') {
-      target.append(element('p', 'isolde-guide-empty', '준비 중'));
+      for (const group of groups) {
+        usage(target, { ...group, lines: group.lines.map(line =>
+          line === 'https://rentry.co/rp-status-recovery-isolde' ? 'https://rentry.co/rp-status-recovery-isolde-nody' : line) }, guideParagraphs);
+      }
     }
   }
 
