@@ -302,6 +302,8 @@
   font: 400 var(--guide-note-size)/1.3 "KookminUniversitySunggokSerif", var(--body);
   white-space: nowrap;
 }
+/* Every control in the guide is set at one size: actions and inline references. */
+#guide-body { --guide-control-size: .9rem; }
 /* Actions share one pointed cartouche. */
 #guide-body :is(.isolde-guide-copy-button, a.isolde-guide-external-row) {
   position: relative;
@@ -317,7 +319,7 @@
   background: transparent;
   box-shadow: none;
   color: var(--ink);
-  font: 400 .9rem/1 var(--body);
+  font: 400 var(--guide-control-size)/1 var(--body);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -389,10 +391,10 @@
 /* The second choice belongs to the advice above it. */
 #guide-body .is-aside { padding: 16px 20px; background: linear-gradient(to right, rgb(170 184 255 / .085), transparent 78%); }
 #guide-body .is-aside dd { padding-inline-start: 0; }
-/* A command is a small engraved key. */
+/* A command is plain lettering: its name, then what it does. Never a raised key. */
 #guide-body .is-commands { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 24px 32px; }
-#guide-body .is-commands dt { inline-size: fit-content; padding: 3px 14px 4px; background: linear-gradient(rgb(170 184 255 / .13), rgb(170 184 255 / .05)); border: 1px solid rgb(170 184 255 / .34); border-radius: 9px 2px; }
-#guide-body .is-commands dd { margin-block-start: 8px; padding-inline-start: 2px; }
+#guide-body .is-commands :is(dt, dd) { font-size: min(1em, 1rem); }
+#guide-body .is-commands dd { margin-block-start: 4px; }
 
 /* Strip: a few base figures between two rules, parted by a line. */
 #guide-body .isolde-guide-strip { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border: solid transparent; border-width: 1px 0; border-image: linear-gradient(to right, rgb(170 184 255 / .5), rgb(170 184 255 / .22) 70%, transparent) 1; background: linear-gradient(to right, rgb(170 184 255 / .075), transparent); }
@@ -419,7 +421,7 @@
 
 /* Tags: one setting and its choice in one outline, the choice on the lit end. */
 #guide-body .isolde-guide-tags { display: flex; flex-wrap: wrap; gap: 12px; }
-#guide-body .isolde-guide-tags > div { display: flex; border: 1px solid rgb(170 184 255 / .32); border-radius: 9px 2px; overflow: hidden; }
+#guide-body .isolde-guide-tags > div { display: flex; border: 1px solid rgb(170 184 255 / .32); overflow: hidden; }
 #guide-body .isolde-guide-tags :is(dt, dd) { padding: 8px 14px; line-height: 1.5; }
 #guide-body .isolde-guide-tags dt { color: rgb(196 205 255); }
 #guide-body .isolde-guide-tags dd { background: rgb(170 184 255 / .14); border-inline-start: 1px solid rgb(170 184 255 / .32); color: var(--ink); }
@@ -512,7 +514,7 @@
   min-inline-size: 40px; min-block-size: 40px;
 }
 #guide-body :is(button.guide-reference,a:not(.isolde-guide-external-row)):is(p *,li *,dd *,blockquote *) {
-  font-size: .85em;
+  font-size: var(--guide-control-size);
   line-height: 1.25;
   vertical-align: .20em;
 }
