@@ -448,10 +448,10 @@ body:not([data-view="home"]) .scene::after {
   .hero { padding-top: 4.5rem; }
 }
 
-/* Quill cursors use the nib pixel (1, 14) as their hotspot. */
+/* The real pointer is a drawn quill: edges sit on whole pixels or run at 45 degrees, so it stays sharp at every display scale. The nib (2, 29) is the hotspot. */
 @media (hover: hover) and (pointer: fine) {
   body {
-    cursor: url("https://cdn.imgchest.com/files/510d3cca0e87.webp") 1 14, auto;
+    cursor: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 30L4 25L10 19L13 22L7 28Z' stroke='%230f0d12' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 24V16L20 4H29V11L25 15H22V17L19 20H16V22L14 24Z' fill='%23f0eff5' stroke='%230f0d12' stroke-width='2'/%3E%3Cpath d='M28 5V11L25 14H21V17L19 19H15V22L14 23H10Z' fill='%23b9b4cc'/%3E%3Cpath d='M2 30L4 25L9 20L12 23L7 28Z' fill='%23f0eff5'/%3E%3Cpath d='M10 22L25 7' stroke='%230f0d12' stroke-width='1.4'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cpath d='M2 30L4 25L10 19L13 22L7 28Z' stroke='%230f0d12' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 24V16L20 4H29V11L25 15H22V17L19 20H16V22L14 24Z' fill='%23f0eff5' stroke='%230f0d12' stroke-width='2'/%3E%3Cpath d='M28 5V11L25 14H21V17L19 19H15V22L14 23H10Z' fill='%23b9b4cc'/%3E%3Cpath d='M2 30L4 25L9 20L12 23L7 28Z' fill='%23f0eff5'/%3E%3Cpath d='M10 22L25 7' stroke='%230f0d12' stroke-width='1.4'/%3E%3C/svg%3E") 2x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 32 32'%3E%3Cpath d='M2 30L4 25L10 19L13 22L7 28Z' stroke='%230f0d12' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 24V16L20 4H29V11L25 15H22V17L19 20H16V22L14 24Z' fill='%23f0eff5' stroke='%230f0d12' stroke-width='2'/%3E%3Cpath d='M28 5V11L25 14H21V17L19 19H15V22L14 23H10Z' fill='%23b9b4cc'/%3E%3Cpath d='M2 30L4 25L9 20L12 23L7 28Z' fill='%23f0eff5'/%3E%3Cpath d='M10 22L25 7' stroke='%230f0d12' stroke-width='1.4'/%3E%3C/svg%3E") 4x) 2 29, auto;
   }
 
   :where(input, textarea, select, [contenteditable], :disabled, [aria-disabled="true"]),
@@ -460,7 +460,7 @@ body:not([data-view="home"]) .scene::after {
   }
 
   :is(a[href], button, summary, [role="button"]):not(:disabled, [aria-disabled="true"]):hover {
-    cursor: url("https://cdn.imgchest.com/files/63a9cbd8926b.webp") 1 14, pointer;
+    cursor: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 30L4 25L10 19L13 22L7 28Z' stroke='%230f0d12' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 24V16L20 4H29V11L25 15H22V17L19 20H16V22L14 24Z' fill='%23ffffff' stroke='%230f0d12' stroke-width='2'/%3E%3Cpath d='M28 5V11L25 14H21V17L19 19H15V22L14 23H10Z' fill='%23aab8ff'/%3E%3Cpath d='M2 30L4 25L9 20L12 23L7 28Z' fill='%23ffffff'/%3E%3Cpath d='M10 22L25 7' stroke='%230f0d12' stroke-width='1.4'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'%3E%3Cpath d='M2 30L4 25L10 19L13 22L7 28Z' stroke='%230f0d12' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 24V16L20 4H29V11L25 15H22V17L19 20H16V22L14 24Z' fill='%23ffffff' stroke='%230f0d12' stroke-width='2'/%3E%3Cpath d='M28 5V11L25 14H21V17L19 19H15V22L14 23H10Z' fill='%23aab8ff'/%3E%3Cpath d='M2 30L4 25L9 20L12 23L7 28Z' fill='%23ffffff'/%3E%3Cpath d='M10 22L25 7' stroke='%230f0d12' stroke-width='1.4'/%3E%3C/svg%3E") 2x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 32 32'%3E%3Cpath d='M2 30L4 25L10 19L13 22L7 28Z' stroke='%230f0d12' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 24V16L20 4H29V11L25 15H22V17L19 20H16V22L14 24Z' fill='%23ffffff' stroke='%230f0d12' stroke-width='2'/%3E%3Cpath d='M28 5V11L25 14H21V17L19 19H15V22L14 23H10Z' fill='%23aab8ff'/%3E%3Cpath d='M2 30L4 25L9 20L12 23L7 28Z' fill='%23ffffff'/%3E%3Cpath d='M10 22L25 7' stroke='%230f0d12' stroke-width='1.4'/%3E%3C/svg%3E") 4x) 2 29, pointer;
   }
 }
 

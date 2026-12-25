@@ -13,10 +13,13 @@
 
   // A turning leaf arrives whole, so its pieces make no entrance of their own. Only its picture lies a little deeper.
   const turning = () => 'turn' in document.documentElement.dataset;
-  function play(node, from, { duration = 260, delay = 0, easing = settle, within = false } = {}) {
+  function play(node, from, { duration = 200, delay = 0, easing = settle, within = false } = {}) {
     if (still() || !node || turning() && !within) return;
     for (const animation of node.getAnimations()) if (animation.id === 'stage') animation.cancel();
-    node.animate([{ ...from, offset: 0 }], { id: 'stage', duration, delay, easing, fill: 'backwards' });
+    // The piece can be read almost at once; only its way to its place takes the full time.
+    const { opacity, ...way } = from;
+    if (opacity !== undefined) node.animate([{ opacity, offset: 0 }], { id: 'stage', duration: duration * .25, delay, easing: 'ease-out', fill: 'backwards' });
+    node.animate([{ ...way, offset: 0 }], { id: 'stage', duration, delay, easing, fill: 'backwards' });
   }
 
   const starts = {
@@ -85,7 +88,7 @@
       const kind = waiting.get(entry.target);
       arrivals.unobserve(entry.target);
       waiting.delete(entry.target);
-      if (kind) play(entry.target, starts[kind](1), { delay: 30 * Math.min(order++, 4) });
+      if (kind) play(entry.target, starts[kind](1), { delay: 8 * Math.min(order++, 4) });
     }
   });
 
@@ -107,7 +110,7 @@
     return rect.top < bottom && rect.bottom > 0;
   }
 
-  function cascade(nodes, kind, { direction = 1, delay = 0, step = 22 } = {}) {
+  function cascade(nodes, kind, { direction = 1, delay = 0, step = 5 } = {}) {
     if (still()) return;
     let order = 0;
     for (const node of nodes) {
@@ -163,7 +166,7 @@
       strand.animate([{ strokeDashoffset: .75 }, { strokeDashoffset: -1.05 }], { duration: 220, delay: 8 * index, easing: 'cubic-bezier(.451,0,.752,.601)', fill: 'both' });
     }
     scar.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)', offset: .4 }, { opacity: 0, transform: 'scale(1.25)' }],
-      { duration: 240, delay: 60, easing: 'ease-out', fill: 'both' }).onfinish = () => { mark.style.display = 'none'; };
+      { duration: 240, delay: 0, easing: 'ease-out', fill: 'both' }).onfinish = () => { mark.style.display = 'none'; };
   }
 
   function runInk(from, to, length, duration = 560) {
@@ -200,39 +203,39 @@
   const scores = {
     intro(direction, delay) {
       cascade(all('intro', '.intro-plate'), 'plate', { direction: -direction, delay });
-      cascade(all('intro', ':is(#intro-hook, .is-intro-tabs > button, .is-intro-panel:not([hidden]) > *)'), 'side', { direction, delay: delay + 20 });
+      cascade(all('intro', ':is(#intro-hook, .is-intro-tabs > button, .is-intro-panel:not([hidden]) > *)'), 'side', { direction, delay: delay + 4 });
     },
     profile(direction, delay) {
       cascade(all('profile', '#profile-tabs button'), 'tab', { delay });
-      cascade(all('profile', '.profile-portrait > img'), 'lift', { delay: delay + 10 });
-      cascade(all('profile', ':is(#profile-title, #profile-body > *)'), 'side', { direction, delay: delay + 30 });
+      cascade(all('profile', '.profile-portrait > img'), 'lift', { delay: delay + 2 });
+      cascade(all('profile', ':is(#profile-title, #profile-body > *)'), 'side', { direction, delay: delay + 6 });
     },
     world(direction, delay) {
       cascade(all('world', '.world-plate'), 'plate', { direction: -direction, delay });
-      cascade(all('world', '#world-copy > *'), 'side', { direction, delay: delay + 20 });
-      cascade(all('world', '#world-terms-list button'), 'tab', { delay: delay + 30 });
-      cascade(all('world', ':is(#world-terms-heading, #world-term-title, #world-term-copy > *, #world-story-topics-heading, .world-story-topic-card)'), 'rise', { delay: delay + 40 });
+      cascade(all('world', '#world-copy > *'), 'side', { direction, delay: delay + 4 });
+      cascade(all('world', '#world-terms-list button'), 'tab', { delay: delay + 6 });
+      cascade(all('world', ':is(#world-terms-heading, #world-term-title, #world-term-copy > *, #world-story-topics-heading, .world-story-topic-card)'), 'rise', { delay: delay + 8 });
     },
     openings(direction, delay) {
       for (const link of all('openings', '#opening-list > li:not([inert]) > a')) {
         const offset = Number(link.parentElement.dataset.offset);
         play(link, offset ? { opacity: 0, translate: offset * 180 + 'px 0' } : { opacity: 0, scale: 1.16 }, { duration: 300, delay });
       }
-      cascade(all('openings', ':is(.folio-controls, #opening-extra-title, #opening-copy, #opening-dialogue, #opening-notes > div)'), 'rise', { delay: delay + 40 });
+      cascade(all('openings', ':is(.folio-controls, #opening-extra-title, #opening-copy, #opening-dialogue, #opening-notes > div)'), 'rise', { delay: delay + 8 });
     },
     people(direction, delay) {
       cascade(all('people', '#people-list button'), 'tab', { delay });
-      flipCard(direction, delay + 10);
-      cascade(all('people', ':is(#person-role, #person-title, #person-copy > *)'), 'side', { direction, delay: delay + 40 });
+      flipCard(direction, delay);
+      cascade(all('people', ':is(#person-role, #person-title, #person-copy > *)'), 'side', { direction, delay: delay + 8 });
     },
     guide(direction, delay) {
-      cascade(all('guide', '#guide-tabs button'), 'tab', { delay, step: 14 });
-      cascade(all('guide', ':is(#guide-title, #guide-platform-tabs > button)'), 'side', { direction, delay: delay + 20 });
-      cascade(guideBlocks(), 'rise', { delay: delay + 30 });
+      cascade(all('guide', '#guide-tabs button'), 'tab', { delay, step: 4 });
+      cascade(all('guide', ':is(#guide-title, #guide-platform-tabs > button)'), 'side', { direction, delay: delay + 4 });
+      cascade(guideBlocks(), 'rise', { delay: delay + 6 });
     },
     music(direction, delay) {
       cascade(all('music', '.optical-music-disc'), 'disc', { delay });
-      cascade(all('music', '#track-list > li'), 'side', { direction, delay: delay + 20, step: 16 });
+      cascade(all('music', '#track-list > li'), 'side', { direction, delay: delay + 4, step: 4 });
     },
     home(direction, delay, first) {
       const duration = first ? 640 : 320;
@@ -241,9 +244,9 @@
       spin += first ? 220 : 130;
       wake();
       for (const [index, node] of ['.hero-epithet', '.hero-latin', '.hero-name', '#hero-quote'].entries()) {
-        play(main.querySelector(node), starts.title(1), { duration: first ? 460 : 260, delay: delay + (first ? 40 : 14) * index });
+        play(main.querySelector(node), starts.title(1), { duration: first ? 460 : 260, delay: delay + (first ? 40 : 4) * index });
       }
-      cascade(all('home', ':is(#work-tags > li, .tw-trigger, .hero-actions > *)'), 'rise', { delay: delay + (first ? 120 : 30) });
+      cascade(all('home', ':is(#work-tags > li, .tw-trigger, .hero-actions > *)'), 'rise', { delay: delay + (first ? 120 : 6) });
     }
   };
 
@@ -267,7 +270,7 @@
   function flipCard(direction, delay = 0) {
     play(document.getElementById('person-portrait-button'), {
       opacity: .2, transform: 'perspective(900px) rotateY(' + 105 * direction + 'deg) scale(.88)'
-    }, { duration: 320, delay, within: turning() && performance.now() - enteredAt > 60 });
+    }, { duration: 240, delay, within: turning() && performance.now() - enteredAt > 60 });
   }
 
   function watchRecord(id, choices, change) {
@@ -295,23 +298,23 @@
 
   watchRecord('profile-body', '#profile-tabs button', direction => {
     play(document.getElementById('profile-title'), starts.title(direction));
-    cascade(document.getElementById('profile-body').children, 'side', { direction, delay: 15 });
+    cascade(document.getElementById('profile-body').children, 'side', { direction, delay: 3 });
     play(document.querySelector('.profile-portrait > img'), { translate: 38 * direction + 'px 0', scale: 1.07 }, { duration: 260, within: true });
   });
   watchRecord('guide-body', '#guide-tabs button', direction => {
     play(document.getElementById('guide-title'), starts.title(direction));
-    cascade(guideBlocks(), 'side', { direction, delay: 15 });
+    cascade(guideBlocks(), 'side', { direction, delay: 3 });
   });
   watchRecord('world-term-copy', '#world-terms-list button', direction => {
     play(document.getElementById('world-term-title'), starts.title(direction));
-    cascade(document.getElementById('world-term-copy').children, 'side', { direction, delay: 15 });
+    cascade(document.getElementById('world-term-copy').children, 'side', { direction, delay: 3 });
     for (const art of document.querySelectorAll('#world-term .is-stage-term-motif, #world-term-frame')) {
       play(art, { opacity: 0, scale: .6, rotate: 24 * direction + 'deg' }, { duration: 260, within: true });
     }
   });
   watchRecord('person-copy', '#people-list button', direction => {
     flipCard(direction);
-    cascade([document.getElementById('person-role'), document.getElementById('person-title'), ...document.getElementById('person-copy').children], 'side', { direction, delay: 30 });
+    cascade([document.getElementById('person-role'), document.getElementById('person-title'), ...document.getElementById('person-copy').children], 'side', { direction, delay: 6 });
   });
 
   const introPanels = [...document.querySelectorAll('.is-intro-panel')];
@@ -331,16 +334,16 @@
     openingIndex = index;
     if (body.dataset.view !== 'openings' || performance.now() - enteredAt < 60) return;
     const link = document.querySelector('#opening-list > li[data-offset="0"] > a');
-    play(link.querySelector('.opening-plate'), { transform: 'perspective(1100px) rotateY(' + -48 * direction + 'deg) scale(.9)' }, { duration: 320 });
-    play(link.querySelector('.opening-plate img'), { scale: 1.22 }, { duration: 340 });
-    play(link.lastElementChild, starts.title(direction), { delay: 40 });
-    cascade(all('openings', ':is(#opening-extra-title, #opening-copy, #opening-dialogue, #opening-notes > div)'), 'side', { direction, delay: 30 });
+    play(link.querySelector('.opening-plate'), { transform: 'perspective(1100px) rotateY(' + -48 * direction + 'deg) scale(.9)' }, { duration: 240 });
+    play(link.querySelector('.opening-plate img'), { scale: 1.22 }, { duration: 260 });
+    play(link.lastElementChild, starts.title(direction), { delay: 8 });
+    cascade(all('openings', ':is(#opening-extra-title, #opening-copy, #opening-dialogue, #opening-notes > div)'), 'side', { direction, delay: 6 });
   }).observe(opening, { attributes: true, attributeFilter: ['data-index'] });
 
   menu.addEventListener('menuvisibility', event => {
     if (!event.detail) return;
     for (const [index, link] of menu.querySelectorAll('.atlas-rail a').entries()) {
-      play(link, { opacity: 0, translate: '-40px 0' }, { duration: 160, delay: 6 * index });
+      play(link, { opacity: 0, translate: '-40px 0' }, { duration: 140, delay: 2 * index });
     }
   });
 

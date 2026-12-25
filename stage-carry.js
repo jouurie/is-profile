@@ -6,16 +6,17 @@
   const main = document.getElementById('site-content');
   const menu = document.getElementById('site-menu');
   const still = () => document.hidden;
-  const time = 320;
+  const time = 240;
   const layer = document.createElement('div');
   layer.className = 'carry-layer';
   layer.setAttribute('aria-hidden', 'true');
   document.body.append(layer);
 
-  const ease = value => value < .5 ? 8 * value ** 4 : 1 - (-2 * value + 2) ** 4 / 2;
+  // Fast from the first frame, so a press is answered at once.
+  const ease = value => 1 - (1 - value) ** 4;
   const mix = (from, to, share) => from + (to - from) * share;
   const steps = Array.from({ length: 21 }, (_, index) => index / 20);
-  const path = 'cubic-bezier(.603,0,.151,1)';
+  const path = 'cubic-bezier(.05,.8,.2,1)';
   const seen = box => box && box.width > 8 && box.height > 8 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
 
   function clear() {
@@ -224,7 +225,7 @@
         dialog.animate([
           { transformOrigin: '0 0', transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')', clipPath: 'inset(' + crop + ')' },
           { transformOrigin: '0 0', transform: 'none', clipPath: 'inset(0px)' }
-        ], { id: 'carry', duration: 280, easing: path });
+        ], { id: 'carry', duration: 220, easing: path });
       };
       if (image) show();
     }).observe(dialog, { attributes: true, attributeFilter: ['open'] });
@@ -265,8 +266,9 @@
       if (still() || !seen(from)) return;
       const face = art(card);
       dialog.append(face);
-      dialog.animate(steps.map(share => ({ transform: way(from, page, share) })), { id: 'carry', duration: 320, easing: 'linear' }).finished.catch(() => {}).then(() => face.remove());
-      face.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0, offset: .5 }, { opacity: 0 }], { id: 'carry', duration: 320, easing: 'linear', fill: 'both' });
+      dialog.animate(steps.map(share => ({ transform: way(from, page, share) })), { id: 'carry', duration: 260, easing: 'linear' }).finished.catch(() => {}).then(() => face.remove());
+      // The card stands on its edge when 16% of the time has passed.
+      face.animate([{ opacity: 1 }, { opacity: 1, offset: .16 }, { opacity: 0, offset: .16 }, { opacity: 0 }], { id: 'carry', duration: 260, easing: 'linear', fill: 'both' });
     }).observe(dialog, { attributes: true, attributeFilter: ['open'] });
     dialog.addEventListener('close', () => {
       const to = card?.getBoundingClientRect();

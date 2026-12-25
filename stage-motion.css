@@ -25,8 +25,8 @@ dialog > .carry-face { z-index: 1; transform: scaleX(-1); }
 /* The page turn. A soft edge runs across the screen in one stroke: the old leaf before it, the new leaf behind it.
    Words of two pages are never laid over each other, and both leaves share one curve. */
 :root[data-turn] {
-  --turn-time: 240ms;
-  --turn-curve: cubic-bezier(.2, .55, .4, 1);
+  --turn-time: 210ms;
+  --turn-curve: cubic-bezier(.05, .8, .2, 1);
   --turn-far: 1;
   --turn-way: 1;
   --turn-side: 90deg;
@@ -35,7 +35,7 @@ dialog > .carry-face { z-index: 1; transform: scaleX(-1); }
 }
 :root[data-turn="back"] { --turn-way: -1; --turn-side: -90deg; --turn-from: 86% 0; --turn-to: 0% 0; }
 .turning-leaf { view-transition-name: page; }
-:root[data-turn-kind="record"] { --turn-time: 180ms; --turn-far: .5; }
+:root[data-turn-kind="record"] { --turn-time: 160ms; --turn-far: .5; }
 :root:is([data-turn-kind="page"], [data-turn-kind="menu"]) .scene { view-transition-name: scene; }
 :root:is([data-turn-kind="page"], [data-turn-kind="menu"]) .frame { view-transition-name: frame; }
 :root:is([data-turn-kind="page"], [data-turn-kind="menu"]) .site-header { view-transition-name: head; }
