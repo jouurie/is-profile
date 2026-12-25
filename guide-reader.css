@@ -264,6 +264,8 @@
 }
 
 /* The first letter of an instruction is written large, like the opening of a deposition. */
+/* The initial is two lines tall even when the text is one. */
+#guide-body .isolde-guide-code.has-initial { box-sizing: border-box; min-block-size: calc(2lh + 48px); }
 #guide-body .isolde-guide-code.has-initial::first-letter {
   -webkit-initial-letter: 2;
   initial-letter: 2;
