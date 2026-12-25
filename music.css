@@ -75,7 +75,7 @@ button.music-track {
 .music-bar input[type="range"]:disabled {
   --range-fill: var(--rule);
   --range-thumb: var(--muted);
-  opacity: .65;
+  opacity: .651;
 }
 
 .music-bar input[type="range"]::-webkit-slider-runnable-track {

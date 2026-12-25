@@ -1502,3 +1502,5 @@ html #site-content.isolde-nody #is-music h1 {
 #guide-body a:not(.isolde-guide-external-row,.isolde-guide-preview a):is(nav *,[role="navigation"] *, :not(p *,li *,dd *,blockquote *)) {
   min-inline-size: 40px; min-block-size: 40px;
 }
+
+#guide-body mark{background:rgb(170 184 255/.22);color:#f5f5fa;padding:1px 5px;border-radius:0;}

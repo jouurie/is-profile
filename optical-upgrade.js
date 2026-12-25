@@ -4,7 +4,6 @@
   const main = document.querySelector('#site-content');
   const menu = document.querySelector('#site-menu');
   const root = document.documentElement;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const body = document.body;
   const screens = [...main.querySelectorAll('section[data-screen]')];
 
@@ -26,10 +25,6 @@
 
   const scene = document.querySelector('.scene');
   decoration('optical-moon-aura', scene);
-  const frontier = decoration('optical-frontier', scene);
-  const rim = decoration('optical-frontier-rim', frontier);
-  const slit = decoration('optical-slit', scene);
-  const canvas = decoration('optical-seal', body, 'canvas');
   const sheenAnimations = new WeakMap();
   for (const plate of main.querySelectorAll('.intro-plate, #world-term-frame, #person-portrait-button, #opening-list .opening-plate')) {
     decoration('optical-reticles', plate, 'span');
@@ -122,266 +117,32 @@
   attachReadingMotif(document.querySelector('#guide-panel'), document.querySelector('#guide-body'), document.querySelector('#guide-title'));
 
   function sweepPlate(plate) {
-    if (reducedMotion.matches || document.hidden || !menu.hidden) return;
+    if (document.hidden || !menu.hidden) return;
     const band = plate?.querySelector('.optical-sheen-band');
     if (!band?.getClientRects().length) return;
     sheenAnimations.get(band)?.cancel();
     sheenAnimations.set(band, band.animate([
       { transform: 'translateX(-140%) skewX(-22deg)', opacity: 0 },
-      { opacity: .68, offset: .43 },
+      { opacity: .95, offset: .43 },
       { transform: 'translateX(180%) skewX(-22deg)', opacity: 0 }
-    ], { duration: 360, easing: 'ease-out' }));
+    ], { duration: 516, easing: 'ease-out' }));
   }
-  const context = canvas.getContext('2d');
-  const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
-  let sceneAnimations = [];
-  let captionAnimation;
-  let frameRequest = 0;
-  let burst = null;
-  let sceneBounds = scene.getBoundingClientRect();
-  const layerAnimations = new WeakMap();
-
-  function updateSceneBounds() {
-    sceneBounds = scene.getBoundingClientRect();
-  }
-
-  new ResizeObserver(updateSceneBounds).observe(scene);
-  window.addEventListener('resize', updateSceneBounds, { passive: true });
-
   function syncSuspension() {
     const suspended = document.hidden || !menu.hidden;
     root.toggleAttribute('data-optical-suspended', suspended);
-    if (suspended && burst) suspendCanvas();
   }
 
   menu.addEventListener('menuvisibility', syncSuspension);
   document.addEventListener('visibilitychange', syncSuspension);
 
-  function resolve(node) {
-    return node.animate([
-      { opacity: .2, transform: node.id === 'intro-hook' ? 'none' : 'translateX(-4px)' },
-      { opacity: 1, transform: 'translateX(0)' }
-    ], { duration: reducedMotion.matches ? 0 : 180, easing: ease });
-  }
-
-  function animateLayer(layer, keyframes, timing) {
-    layer.setAttribute('data-running', '');
-    const animation = layer.animate(keyframes, reducedMotion.matches ? { ...timing, duration: 0 } : timing);
-    layerAnimations.set(layer, animation);
-    function hideLayer() {
-      if (layerAnimations.get(layer) !== animation) return;
-      layerAnimations.delete(layer);
-      layer.removeAttribute('data-running');
-    }
-    animation.finished.then(hideLayer, hideLayer);
-    return animation;
-  }
-
-  function diamond(x, y, radius) {
-    return [[x, y - radius], [x + radius, y], [x, y + radius], [x - radius, y]]
-      .map(([left, top]) => left + 'px ' + top + 'px');
-  }
-
-  function diamondRim(x, y, radius, thickness) {
-    const outer = diamond(x, y, radius);
-    const inner = diamond(x, y, radius - thickness * Math.SQRT2).reverse();
-    return 'polygon(evenodd,' + [...outer, outer[0], inner[0], ...inner.slice(1), inner[0], outer[0]].join(',') + ')';
-  }
-
-  function showFrontier() {
-    const sigil = document.querySelector('.brand-sigil').getBoundingClientRect();
-    const viewport = sceneBounds;
-    const x = (sigil.width ? sigil.left + sigil.width / 2 : innerWidth / 2) - viewport.left;
-    const y = (sigil.height ? sigil.top + sigil.height / 2 : 0) - viewport.top;
-    const cover = viewport.width + viewport.height + Math.abs(x) + Math.abs(y);
-    if (reducedMotion.matches) return;
-    const initialScale = 14 / cover;
-    frontier.style.clipPath = "polygon(" + diamond(x, y, cover).join(",") + ")";
-    frontier.style.transformOrigin = x + "px " + y + "px";
-    rim.style.clipPath = diamondRim(x, y, cover, 2.5);
-    sceneAnimations.push(animateLayer(frontier, [
-      { transform: "scale(" + initialScale + ")", opacity: .72 },
-      { transform: "scale(1)", opacity: 0 }
-    ], { duration: 220, easing: ease }));
-  }
-
-  function openingCaption() {
-    // The live #opening-title stays visually hidden. Resolve its visible card label.
-    return document.querySelector('#opening-list > li[data-offset="0"] a > span:last-child');
-  }
-
-  function enter(view, transition) {
-    sceneAnimations.forEach((animation) => animation.cancel());
-    sceneAnimations = [];
-    captionAnimation?.cancel();
+  function enter(view) {
     const screen = screens.find((item) => item.dataset.screen === view);
     if (!screen) return;
     ticks.forEach((tick, index) => tick.toggleAttribute('data-active', screens[index] === screen));
     syncSuspension();
     if (document.hidden) return;
 
-    const heading = screen.querySelector('h1');
-    const quote = screen.querySelector('#hero-quote');
-    const lead = screen.querySelector('.profile-lead:not([hidden]), #intro-copy > p, #world-copy > p, #people-intro > p, #opening-copy');
-    for (const node of [heading, quote, lead]) {
-      if (node?.getClientRects().length) sceneAnimations.push(resolve(node));
-    }
-    const caption = view === 'openings' ? openingCaption() : null;
-    if (caption) captionAnimation = resolve(caption);
-    if (heading) {
-      const rect = heading.getBoundingClientRect();
-      const bounds = sceneBounds;
-      slit.style.setProperty('--slit-top', (rect.top - bounds.top) + 'px');
-      slit.style.setProperty('--slit-left', (rect.left - bounds.left) + 'px');
-      slit.style.setProperty('--slit-distance', Math.min(rect.width, bounds.width) + 'px');
-      sceneAnimations.push(animateLayer(slit, [
-        { opacity: 0, transform: 'translateX(0)' },
-        { opacity: .85, offset: .24 },
-        { opacity: 0, transform: 'translateX(var(--slit-distance))' }
-      ], { duration: 180, easing: ease }));
-    }
     sweepPlate(screen.querySelector('.intro-plate, #world-term-frame:not([hidden]), #person-portrait-button:not([hidden]), #opening-list > li[data-offset="0"] .opening-plate'));
-    if (transition) showFrontier();
-  }
-
-  const sprite = typeof OffscreenCanvas === 'function'
-    ? new OffscreenCanvas(32, 32)
-    : Object.assign(document.createElement('canvas'), { width: 32, height: 32 });
-  const palette = getComputedStyle(root);
-  const accent = palette.getPropertyValue('--accent').trim();
-  const ink = palette.getPropertyValue('--ink').trim();
-  const spriteContext = sprite.getContext('2d');
-  if (spriteContext) {
-    const glow = spriteContext.createRadialGradient(16, 16, 0, 16, 16, 16);
-    glow.addColorStop(0, ink);
-    glow.addColorStop(.22, 'rgba(176, 182, 247, .65)');
-    glow.addColorStop(1, 'rgba(176, 182, 247, 0)');
-    spriteContext.fillStyle = glow;
-    spriteContext.fillRect(0, 0, 32, 32);
-
-  }
-
-  function paintDot(x, y, size, alpha) {
-    context.globalAlpha = alpha;
-    context.drawImage(sprite, x - size / 2, y - size / 2, size, size);
-  }
-
-  function suspendCanvas() {
-    cancelAnimationFrame(frameRequest);
-    frameRequest = 0;
-    burst = null;
-    context?.clearRect(0, 0, canvas.width, canvas.height);
-    canvas.hidden = true;
-  }
-
-  function queueBurst() {
-    if (!burst || !context || document.hidden || !menu.hidden) {
-      suspendCanvas();
-      return;
-    }
-    if (frameRequest) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    canvas.width = Math.ceil(innerWidth * dpr);
-    canvas.height = Math.ceil(innerHeight * dpr);
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    canvas.hidden = false;
-    frameRequest = requestAnimationFrame(paintCanvas);
-  }
-
-  function paintCanvas(now) {
-    frameRequest = 0;
-    if (!burst || document.hidden || !menu.hidden) return suspendCanvas();
-    const progress = (now - burst.start) / burst.duration;
-    if (progress >= 1) return suspendCanvas();
-    context.clearRect(0, 0, innerWidth, innerHeight);
-
-    const step = Math.min((now - burst.last) / 16.67, 2);
-    burst.last = now;
-    const { x, y, particles, seal, radius } = burst;
-    if (seal) {
-      const expansion = radius * (.16 + .96 * Math.sin(progress * Math.PI * .75));
-      context.globalAlpha = .78 * (1 - progress);
-      for (const [extent, color, width] of [[expansion, accent, 1.5], [expansion * .81, ink, .8]]) {
-        context.strokeStyle = color;
-        context.lineWidth = width;
-        context.beginPath();
-        context.moveTo(x, y - extent);
-        context.lineTo(x + extent, y);
-        context.lineTo(x, y + extent);
-        context.lineTo(x - extent, y);
-        context.closePath();
-        context.stroke();
-      }
-    }
-
-    for (const particle of particles) {
-      const curl = Math.sin(progress * 5 + particle.phase) * .16;
-      const drag = Math.pow(.974, step);
-      particle.vx = (particle.vx + (particle.ax - particle.vy * curl) * step) * drag;
-      particle.vy = (particle.vy + (particle.ay + particle.vx * curl) * step) * drag;
-      particle.x += particle.vx * step;
-      particle.y += particle.vy * step;
-      context.globalAlpha = particle.alpha * (1 - progress) ** 1.6;
-      context.fillStyle = particle.glyph ? ink : accent;
-      if (particle.glyph) {
-        context.font = particle.size + 'px serif';
-        context.fillText(particle.glyph, particle.x, particle.y);
-      } else {
-        paintDot(particle.x, particle.y, particle.size * 4, context.globalAlpha);
-      }
-    }
-    context.globalAlpha = 1;
-    frameRequest = requestAnimationFrame(paintCanvas);
-  }
-
-  function startBurst(rect, seal) {
-    if (reducedMotion.matches) return;
-    if (!context || !rect?.width || !rect.height || document.hidden || !menu.hidden) return;
-    if (!seal && burst?.seal) return;
-    const x = seal ? rect.left + rect.width / 2 : rect.right - 10;
-    const y = seal ? rect.top + rect.height / 2 : rect.top + 10;
-    const glyphs = ['✦', '◇', 'I', 'V', 'X'];
-    const particles = Array.from({ length: seal ? 56 : 9 }, (_, index) => {
-      const angle = Math.random() * Math.PI * 2;
-      const dx = Math.cos(angle);
-      const dy = Math.sin(angle);
-      const edge = Math.min(rect.width / (2 * Math.abs(dx)), rect.height / (2 * Math.abs(dy)));
-      const distance = seal && index % 4 ? edge * (.94 + Math.random() * .06) : Math.random() * (seal ? edge * .18 : 7);
-      const speed = (seal ? 1.7 : .75) + Math.random() * (seal ? 5 : 2);
-      const glyph = index % 3 === 0 ? glyphs[index % glyphs.length] : '';
-      return {
-        x: x + dx * distance, y: y + dy * distance,
-        vx: dx * speed, vy: dy * speed, ax: dx * .09, ay: dy * .09,
-        phase: angle, alpha: .42 + Math.random() * .46, glyph,
-        size: glyph ? 9 + Math.random() * 6 : 1 + Math.random() * 2
-      };
-    });
-    const now = performance.now();
-    burst = {
-      start: now, last: now, duration: seal ? 680 : 260, seal, x, y, particles,
-      radius: Math.hypot(rect.width, rect.height) * .57
-    };
-    queueBurst();
-  }
-
-  // opening-reader.js is deferred ahead of this script and appends its dialog synchronously.
-  const reader = document.querySelector('#opening-reader');
-  if (reader) {
-    let lastRect;
-    function cacheReaderRect() {
-      if (!reader.open) return;
-      const rect = reader.getBoundingClientRect();
-      if (rect.width && rect.height) lastRect = rect;
-    }
-
-    new ResizeObserver(cacheReaderRect).observe(reader);
-    new MutationObserver(cacheReaderRect).observe(reader, { attributes: true, attributeFilter: ['open'] });
-    reader.addEventListener('click', cacheReaderRect, true);
-    reader.addEventListener('cancel', cacheReaderRect);
-    reader.addEventListener('close', () => {
-      startBurst(lastRect, true);
-      lastRect = null;
-    });
   }
 
   const opening = document.querySelector('#opening-entry');
@@ -391,12 +152,8 @@
     const previous = openingIndex;
     openingIndex = index;
     if (previous === undefined || index === previous || body.dataset.view !== 'openings' || document.hidden) return;
-    const caption = openingCaption();
-    captionAnimation?.cancel();
-    if (caption) captionAnimation = resolve(caption);
     const plate = document.querySelector('#opening-list > li[data-offset="0"] .opening-plate');
     sweepPlate(plate);
-    startBurst(plate?.getBoundingClientRect(), true);
   }).observe(opening, { attributes: true, attributeFilter: ['data-index'] });
 
   const portrait = document.querySelector('#person-plate');
@@ -410,13 +167,8 @@
   }).observe(glossaryArt, { attributes: true, attributeFilter: ['src'] });
 
   main.addEventListener('scenechange', (event) => {
-    if (burst && !burst.seal) suspendCanvas();
-    enter(event.detail.view, event.detail.transition);
+    enter(event.detail.view);
   });
-  window.addEventListener('resize', () => {
-    if (burst) suspendCanvas();
-  }, { passive: true });
-
   function startRouteWarmup() {
     const routes = ['home', 'intro', 'profile', 'world', 'openings', 'people', 'guide', 'music'];
     const character = window.characterSite;
@@ -543,7 +295,6 @@
   }
 
   startRouteWarmup();
-  enter(body.dataset.view, false);
+  enter(body.dataset.view);
   root.setAttribute('data-optical-ready', '');
-  canvas.hidden = true;
 })();

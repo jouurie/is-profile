@@ -80,7 +80,7 @@ h1:focus { outline: none; }
 }
 
 .scene { inset: 0; }
-.scene img {
+.scene :is(img, canvas) {
   display: block;
   width: 100%;
   height: 100%;
@@ -91,7 +91,7 @@ h1:focus { outline: none; }
 .scene::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 59%, rgb(16 16 22 / 0.18) 76%, rgb(16 16 22 / 0.55));
+  background: linear-gradient(90deg, transparent 59%, rgb(16 16 22 / .181) 76%, rgb(16 16 22 / .553));
   content: "";
 }
 
@@ -323,11 +323,11 @@ h1:focus { outline: none; }
 .line-action:hover { border-color: currentColor; }
 #site-menu a:hover, .opening-menu a:hover { color: var(--ink); }
 
-body:not([data-view="home"]) .scene img { object-position: 36% center; }
+body:not([data-view="home"]) .scene :is(img, canvas) { object-position: 36% center; }
 body:not([data-view="home"]) .scene::after {
   background:
-    linear-gradient(180deg, rgb(16 16 22 / 0.55), transparent 20%, rgb(16 16 22 / 0.24)),
-    linear-gradient(90deg, rgb(16 16 22 / 0.28), rgb(16 16 22 / 0.56) 27%, var(--night) 43%);
+    linear-gradient(180deg, rgb(16 16 22 / .553), transparent 20%, rgb(16 16 22 / .243)),
+    linear-gradient(90deg, rgb(16 16 22 / .283), rgb(16 16 22 / .561) 27%, var(--night) 43%);
 }
 
 .reading {
@@ -363,7 +363,6 @@ body:not([data-view="home"]) .scene::after {
 .reading .prose p + p { margin-block-start: round(nearest, .55em, 4px); }
 #opening-copy, #opening-premise { white-space: pre-line; }
 
-.reading :is(.prose p, #opening-copy, .entry-facts dd) { text-wrap: pretty; }
 
 .opening-layout {
   display: grid;
@@ -397,7 +396,7 @@ body:not([data-view="home"]) .scene::after {
 
 @media (min-width: 48.01rem) and (max-width: 68rem) {
   body[data-view="home"] .scene::after {
-    background: linear-gradient(90deg, transparent 34%, rgb(16 16 22 / 0.28) 51%, rgb(16 16 22 / 0.85) 65%, rgb(16 16 22 / 0.64));
+    background: linear-gradient(90deg, transparent 34%, rgb(16 16 22 / .283) 51%, rgb(16 16 22 / .851) 65%, rgb(16 16 22 / .641));
   }
 }
 
@@ -421,9 +420,9 @@ body:not([data-view="home"]) .scene::after {
     --work-tag-size: .8125rem;
     --person-role-size: .8125rem;
   }
-  .scene img { object-position: 35% center; }
+  .scene :is(img, canvas) { object-position: 35% center; }
   .scene::after {
-    background: linear-gradient(180deg, rgb(16 16 22 / 0.42), transparent 20%, transparent 44%, rgb(16 16 22 / 0.83) 76%, var(--night));
+    background: linear-gradient(180deg, rgb(16 16 22 / .422), transparent 20%, transparent 44%, rgb(16 16 22 / .832) 76%, var(--night));
   }
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -435,7 +434,7 @@ body:not([data-view="home"]) .scene::after {
   .hero-name { font-size: clamp(1.25rem, 4.3vw, 1.8rem); }
 
   body:not([data-view="home"]) .scene::after {
-    background: linear-gradient(180deg, rgb(16 16 22 / 0.76), var(--night) 42%);
+    background: linear-gradient(180deg, rgb(16 16 22 / .761), var(--night) 42%);
   }
   .reading { margin-left: 0; padding: round(nearest, 1.65rem, 4px) round(nearest, var(--inset), 4px) round(nearest, calc(var(--edge) + 2rem), 4px); }
   .reading-content { padding-inline: 0; }
@@ -495,8 +494,4 @@ body dialog .prose {
 
 @media (max-height: 32rem) {
   .site-header { --header-clearance: .45rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

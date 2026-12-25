@@ -73,7 +73,7 @@
 
   function element(tag, label) {
     const node = document.createElement(tag);
-    if (label !== undefined) node.textContent = label;
+    if (label !== undefined) node.append(...(tag === 'p' ? window.sentenceLines(label) : [label]));
     return node;
   }
 
@@ -105,25 +105,35 @@
     select.append(option);
   }
 
+  function openOutside(link, href) {
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+  }
+
   function guideParagraph(line) {
     const resourceLabel = /^https:\/\/rentry\.co\/rp-handoff-note(?:-nody)?$/.test(line) ? 'RP 인계 방법'
       : line === 'https://rentry.co/rp-status-recovery-isolde' ? '상태창 복원 방법' : '';
     if (resourceLabel) {
       const link = element('a');
       link.className = 'isolde-guide-external-row';
-      link.href = line;
-      link.textContent = resourceLabel;
+      openOutside(link, line);
+      link.append(element('span', resourceLabel));
+      link.firstElementChild.className = 'guide-reference-label';
       return link;
     }
     const paragraph = element('p');
-    const reference = /‘(플레이 팁|모델 추천|출력 가이던스)’/.exec(line);
+    const reference = /‘(플레이 팁|추천 설정값|모델 추천|출력 가이던스)’/.exec(line);
     if (reference) {
       const topic = reference[1];
-      const button = element('button', topic);
+      const button = element('button');
       button.type = 'button';
       button.className = 'guide-reference';
+      const label = element('span', topic);
+      label.className = 'guide-reference-label';
+      button.append(label);
       button.dataset.guideRef = topic;
-      paragraph.append(line.slice(0, reference.index), button, line.slice(reference.index + reference[0].length));
+      paragraph.append(...window.sentenceLines(line.slice(0, reference.index)), button, line.slice(reference.index + reference[0].length));
       return paragraph;
     }
     const links = line.matchAll(/https:\/\/(?:www\.)?rentry\.(?:co|org)\/[\w/-]+(?:#[\w-]+)?/gi);
@@ -133,21 +143,21 @@
       const label = slug.startsWith('/rp-status-recovery') ? '상태창 복원 안내'
         : ['/rp-handoff-note', '/rp-handoff-note-nody'].includes(slug) ? '채팅방 이전 안내' : '자세한 안내';
       const link = element('a', label);
-      link.href = match[0];
-      paragraph.append(line.slice(end, match.index), link);
+      openOutside(link, match[0]);
+      paragraph.append(...window.sentenceLines(line.slice(end, match.index)), link);
       end = match.index + match[0].length;
     }
-    paragraph.append(line.slice(end));
+    paragraph.append(...window.sentenceLines(line.slice(end)));
     return paragraph;
   }
 
   const guideParagraphs = entries => {
     const nodes = paragraphNodes(entries, guideParagraph);
-    if (nodes.length < 4 || !nodes.every(node => node.localName === 'p' && !node.children.length)) return nodes;
+    if (nodes.length < 4 || !nodes.every(node => node.localName === 'p' && !node.querySelector(':scope > :not(br)'))) return nodes;
     const combined = [];
     for (let index = 0; index < nodes.length; index += 2) {
       const paragraph = nodes[index];
-      if (nodes[index + 1]) paragraph.append(' ', ...nodes[index + 1].childNodes);
+      if (nodes[index + 1]) paragraph.append(' ', element('br'), ...nodes[index + 1].childNodes);
       combined.push(paragraph);
     }
     return combined;
@@ -161,7 +171,7 @@
       if (!/^(?:\.{1,2}\/)*[\w-]+(?:\/[\w.-]+)*\.html(?:#[\w-]+)?$/i.test(preview.url)) continue;
       const item = element('li');
       const link = element('a', preview.label);
-      link.href = preview.url;
+      openOutside(link, preview.url);
       item.append(link);
       previews.append(item);
     }
@@ -183,10 +193,10 @@
       }
       // Keep the source group's ordered prose together instead of producing a run of isolated sentences.
       const prose = [...block.children].filter(child => child.localName === 'p');
-      if (prose.length >= 4 && (target.id === 'profile-body' || prose.every(child => !child.children.length))) {
+      if (prose.length >= 4 && (target.id === 'profile-body' || prose.every(child => !child.querySelector(':scope > :not(br)')))) {
         for (let index = 0; index + 1 < prose.length; index += 2) {
           if (prose[index].nextElementSibling !== prose[index + 1]) continue;
-          prose[index].append(' ', ...prose[index + 1].childNodes);
+          prose[index].append(' ', element('br'), ...prose[index + 1].childNodes);
           prose[index + 1].remove();
         }
       }
@@ -208,6 +218,9 @@
     heading.replaceChildren(stack);
   }
 
+  // stage-carry.js is loaded after this file; the first record is written before it and needs no turn.
+  const turnRecord = (change, back, ...leaves) => window.stageCarry ? window.stageCarry.turnRecord(change, back, ...leaves) : change();
+
   function renderEntryIndex({ entries, list, select, title, copy, role, illustration, portrait, labelFor = entry => entry.title ?? entry.name }) {
     let selectedIndex = -1;
     const navigableStrip = portrait || list.id === 'world-terms-list';
@@ -226,7 +239,7 @@
         sigil.setAttribute('aria-hidden', 'true');
         button.prepend(sigil);
       }
-      button.addEventListener('click', () => choose(index));
+      button.addEventListener('click', () => turnTo(index));
       const item = element('li');
       item.append(button);
       list.append(item);
@@ -234,9 +247,11 @@
       return button;
     });
 
+    function turnTo(index) {
+      if (index !== selectedIndex) turnRecord(() => choose(index), index < selectedIndex, title.closest('.is-person-notes') ?? title.closest('article'));
+    }
     function choose(index) {
       if (index === selectedIndex) return;
-      const previousIndex = selectedIndex;
       selectedIndex = index;
       const entry = entries[index];
       title.closest('article').scrollTop = 0;
@@ -278,26 +293,18 @@
         const item = button.getBoundingClientRect();
         if (item.left < bounds.left || item.right > bounds.right) list.scrollLeft += item.left - bounds.left;
       }
-      if (portrait && previousIndex >= 0) {
-        const distance = index > previousIndex ? 14 : -14;
-        for (const node of [byId('person-plate'), title, role, copy]) {
-          node.getAnimations().forEach(animation => animation.cancel());
-          node.animate([{opacity: .24, transform: 'translateX(' + distance + 'px)'}, {opacity: 1, transform: 'none'}],
-            {duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320, easing: 'cubic-bezier(.2,.7,.25,1)'});
-        }
-      }
       select.selectedIndex = index;
       buttons.forEach((button, order) => button.setAttribute('aria-pressed', String(order === index)));
     }
 
     if (entries.length) {
-      select.addEventListener('change', () => choose(select.selectedIndex));
+      select.addEventListener('change', () => turnTo(select.selectedIndex));
       if (navigableStrip) list.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
         event.preventDefault();
         const step = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
         const next = (selectedIndex + step + buttons.length) % buttons.length;
-        choose(next);
+        turnTo(next);
         buttons[next].focus({preventScroll: true});
       });
       choose(0);
@@ -386,6 +393,11 @@
     const panel = byId(prefix + '-panel');
     const buttons = [];
     const compactMenus = [];
+    function turnTo(button) {
+      const current = buttons.findIndex(item => item.getAttribute('aria-selected') === 'true');
+      const next = buttons.indexOf(button);
+      if (next !== current) turnRecord(() => choose(button), next < current, prefix === 'guide' ? panel : byId('profile-title').parentElement);
+    }
     function choose(button) {
       if (button.getAttribute('aria-selected') === 'true') return;
       for (const item of buttons) {
@@ -421,7 +433,7 @@
         label.disabled = true;
         compact.append(label);
         compact.addEventListener('change', () => {
-          if (compact.value) choose(byId(compact.value));
+          if (compact.value) turnTo(byId(compact.value));
         });
         compactMenus.push(compact);
       }
@@ -434,7 +446,7 @@
         button.id = prefix + '-tab-' + (buttons.length + 1);
         button.setAttribute('role', 'tab');
         button.setAttribute('aria-controls', panel.id);
-        button.addEventListener('click', () => choose(button));
+        button.addEventListener('click', () => turnTo(button));
         buttons.push(button);
         options.append(button);
         if (compact) addOption(compact, button.id, title);
@@ -466,7 +478,7 @@
       event.preventDefault();
       buttons[next].focus({ preventScroll: true });
       if (vertical) buttons[next].scrollIntoView({block: 'nearest'});
-      choose(buttons[next]);
+      turnTo(buttons[next]);
     });
     if (buttons.length) choose(buttons[0]);
     return buttons;
@@ -519,13 +531,17 @@
       }
     }
   };
+  const turnIntroTab = (index, focus) => {
+    if (introTabs[index].getAttribute('aria-selected') === 'true') return;
+    turnRecord(() => selectIntroTab(index, focus), index === 0, ...introTabs.map(tab => byId(tab.getAttribute('aria-controls'))));
+  };
   introTabs.forEach((button, index) => {
-    button.addEventListener('click', () => selectIntroTab(index));
+    button.addEventListener('click', () => turnIntroTab(index));
     button.addEventListener('keydown', event => {
       const target = {ArrowLeft:1-index, ArrowRight:1-index, Home:0, End:1}[event.key];
       if (target === undefined) return;
       event.preventDefault();
-      selectIntroTab(target, true);
+      turnIntroTab(target, true);
     });
   });
   if (full?.hook) {
@@ -612,7 +628,7 @@
     const frame = byId('world-term-frame');
     if (frame) {
       image.addEventListener('load', () => {
-        image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180, easing: 'ease-out' });
+        image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 176, easing: 'ease-out' });
       });
     }
     renderEntryIndex({
@@ -718,7 +734,7 @@
       for (const variable of ['--rx','--ry','--gx','--gy','--glow-alpha']) trigger.style.removeProperty(variable);
     };
     trigger.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || dialog.open) return;
+      if (event.pointerType !== 'mouse' || !matchMedia('(pointer: fine)').matches || dialog.open) return;
       const box = trigger.getBoundingClientRect();
       if (!box.width || !box.height) return;
       const clamp = value => Math.max(0, Math.min(1, value));
@@ -778,6 +794,8 @@
       }
       viewerTitle.textContent = person.name;
       expanded.alt = person.name + ' \uCEEC\uB7EC \uCD08\uC0C1';
+      // The small print already on the card stands in until the large one has loaded.
+      expanded.style.backgroundImage = 'url("' + portraitImages[person.portraitId].preview + '")';
       expanded.src = portraitImages[person.portraitId].full;
       trigger.focus({preventScroll: true});
       resetTilt();
@@ -844,8 +862,8 @@
   const guideGroups = [
     { label: '플레이 방법', items: ['진행 안내', '플레이 팁', '추천 플레이'] },
     { label: '시작 전 설정', items: ['로어북 예산', '추천 설정값', '모델 추천', '출력 가이던스', '기억 지침'] },
-    { label: '명령어·상태창', items: ['명령어', '상태창'] },
-    { label: '복원·이전', items: ['채팅방 이전 안내', '상태창 복원 안내'] }
+    { label: '명령어와 상태창', items: ['명령어', '상태창'] },
+    { label: '복원과 이전', items: ['채팅방 이전 안내', '상태창 복원 안내'] }
   ].map(group => ({ ...group, items: group.items.filter(title => guideByTitle.has(title)) }))
     .filter(group => group.items.length);
   const listed = new Set(guideGroups.flatMap(group => group.items));
@@ -868,9 +886,11 @@
     const button = guideButtons.find(item => item.textContent === link.dataset.guideRef);
     if (button) {
       const sourcePlatform = link.closest('.isolde-guide-platform-panel')?.getAttribute('aria-labelledby');
-      button.click();
-      if (sourcePlatform) byId(sourcePlatform)?.click();
-      byId('guide-body').focus({ preventScroll: true });
+      turnRecord(() => {
+        button.click();
+        if (sourcePlatform) byId(sourcePlatform)?.click();
+        byId('guide-body').focus({ preventScroll: true });
+      }, false, byId('guide-panel'));
     }
   });
 
@@ -897,7 +917,6 @@
     return link;
   });
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function closeCharacterList() {
     characterList.open = false;
     menu.inert = false;
@@ -918,7 +937,7 @@
   }
   function dismissMenu() {
     if (closingMenu || menu.hidden) return;
-    closingMenu = menu.animate([{opacity: 1}, {opacity: 0}], {duration: reducedMotion.matches ? 0 : 95, easing: 'ease-out'});
+    closingMenu = menu.animate([{opacity: 1}, {opacity: 0}], {duration: 95, easing: 'ease-out'});
     closingMenu.onfinish = () => setMenu(false);
     menuButton.focus({preventScroll: true});
   }
@@ -927,7 +946,7 @@
     const opening = openings[index];
     byId('opening-entry').dataset.index = String(index);
     byId('opening-title').textContent = opening?.title ?? '';
-    byId('opening-copy').textContent = proseSentences(opening?.excerpt ?? '').join(' ');
+    byId('opening-copy').replaceChildren(...window.sentenceLines(opening?.excerpt ?? ''));
     const dialogue = byId('opening-dialogue');
     dialogue.textContent = opening?.dialogue ?? '';
     dialogue.hidden = !dialogue.textContent;
@@ -1118,14 +1137,32 @@
     footer.hidden = false;
   }
 
+  function readyWorldArt() {
+    const image = byId('world-art');
+    if (!full?.worldArt || !image.hidden) return;
+    Object.assign(image, full.worldArt);
+    image.hidden = false;
+  }
+  // Pages not opened yet are put in order beforehand, so nothing shuffles into place while a picture arrives.
+  content.addEventListener('carryready', () => {
+    readyWorldArt();
+    if (!byId('opening-entry').dataset.index) showOpening(0);
+  });
+
   let activeRoute;
   history.scrollRestoration = 'manual';
   function showRoute({ focus = true, destination = false } = {}) {
     const next = readRoute();
     const viewChanged = next.view !== activeRoute?.view;
     if (!destination && !viewChanged && next.opening === activeRoute.opening && next.entry === activeRoute.entry) return;
+    const from = activeRoute?.view;
     activeRoute = next;
+    const change = () => openRoute(next, { viewChanged, focus, destination });
+    if (viewChanged && focus) window.stageCarry.turn(change, from, next.view);
+    else change();
+  }
 
+  function openRoute(next, { viewChanged, focus, destination }) {
     if (viewChanged || destination) {
       chatPicker.open = false;
       document.body.dataset.view = next.view;
@@ -1144,12 +1181,8 @@
     }
 
     if (next.view === 'openings') showOpening(next.opening);
+    if (next.view === 'world') readyWorldArt();
     if (viewChanged) content.dispatchEvent(new CustomEvent('scenechange', {detail: {view: next.view, transition: focus}}));
-    if (next.view === 'world' && full?.worldArt && byId('world-art').hidden) {
-      const image = byId('world-art');
-      Object.assign(image, full.worldArt);
-      image.hidden = false;
-    }
     if (next.entry === 'story-topics') {
       byId('world-story-topics').scrollIntoView({block:'start'});
     }

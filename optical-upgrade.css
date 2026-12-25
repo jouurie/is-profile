@@ -1,16 +1,12 @@
 /* The optical layers sit with the artwork. The existing reading surfaces keep
    their scrollports, text colors, and focus targets. */
-:root[data-optical-ready] .route-print {
-  visibility: hidden;
-}
-
-#site-menu .atlas-art img {
+#site-menu .atlas-art :is(img, canvas) {
   filter: blur(clamp(5px, .55vw, 8px));
-  transition: opacity 100ms ease-out, transform 130ms cubic-bezier(.16, 1, .3, 1);
+  transition: opacity 139ms ease-out, transform 318ms cubic-bezier(.164, 1, .302, 1);
   will-change: opacity, transform;
 }
 
-#site-menu .atlas-art img.shown { opacity: .64; }
+#site-menu .atlas-art .shown { opacity: .641; }
 
 #site-menu .atlas-rail a {
   transition: none;
@@ -70,9 +66,6 @@
 
 .optical-roman-rail,
 .optical-reticles,
-.optical-frontier,
-.optical-seal,
-.optical-slit,
 .optical-sheen,
 .optical-rose-halo,
 .optical-moon-aura,
@@ -88,7 +81,7 @@
 }
 
 .optical-reticles {
-  --reticle-ink: rgb(176 182 247 / .45);
+  --reticle-ink: rgb(176 182 247 / .451);
   --reticle-arm: clamp(10px, 1.15vw, 14px);
   position: absolute;
   inset: 4px;
@@ -103,8 +96,8 @@
     linear-gradient(var(--reticle-ink), var(--reticle-ink)) bottom right / var(--reticle-arm) 1px,
     linear-gradient(var(--reticle-ink), var(--reticle-ink)) bottom right / 1px var(--reticle-arm);
   background-repeat: no-repeat;
-  opacity: .76;
-  transition: transform 180ms ease, opacity 180ms ease;
+  opacity: .761;
+  transition: transform 176ms ease, opacity 176ms ease;
 }
 
 .optical-reticles::after {
@@ -116,7 +109,7 @@
   text-shadow: 0 0 .6rem var(--accent);
   opacity: 0;
   transform: scale(.75);
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition: opacity 176ms ease, transform 176ms ease;
 }
 
 .optical-sheen {
@@ -131,20 +124,20 @@
   inset: -20% auto -20% 0;
   inline-size: 46%;
   opacity: 0;
-  background: linear-gradient(90deg, transparent, rgb(176 182 247 / .16) 42%,
-    rgb(240 239 246 / .48) 51%, rgb(176 182 247 / .13) 64%, transparent);
+  background: linear-gradient(90deg, transparent, rgb(176 182 247 / .162) 42%,
+    rgb(240 239 246 / .481) 51%, rgb(176 182 247 / .133) 64%, transparent);
 }
 
 :is(.intro-plate, #world-term-frame, #person-portrait-button):is(:hover, :focus-visible) > .optical-reticles,
 #opening-list > li[data-offset="0"] .optical-reticles {
   opacity: 1;
   transform: scale(.985);
-  box-shadow: 0 0 26px -12px rgb(176 182 247 / .42);
+  box-shadow: 0 0 26px -12px rgb(176 182 247 / .422);
 }
 
 :is(.intro-plate, #world-term-frame, #person-portrait-button) > .optical-reticles::after,
 #opening-list > li[data-offset="0"] .optical-reticles::after {
-  opacity: .85;
+  opacity: .851;
   transform: none;
 }
 
@@ -182,7 +175,7 @@
 .optical-roman-tick::after {
   content: attr(data-roman) / "";
   color: var(--muted);
-  opacity: .54;
+  opacity: .544;
   font: .61rem/1 var(--serif);
   font-variant-numeric: tabular-nums;
 }
@@ -221,7 +214,7 @@
   inset: 11% auto auto 8%;
   inline-size: clamp(10rem, 32vw, 29rem);
   color: var(--accent);
-  opacity: .14;
+  opacity: .141;
   animation: none;
 }
 
@@ -231,7 +224,7 @@
   z-index: 1;
   inset: 0 auto 0 0;
   inline-size: min(56%, 54rem);
-  background: radial-gradient(ellipse at 40% 34%, rgb(240 239 246 / .14), rgb(176 182 247 / .09) 26%, transparent 64%);
+  background: radial-gradient(ellipse at 40% 34%, rgb(240 239 246 / .141), rgb(176 182 247 / .094) 26%, transparent 64%);
 }
 
 body[data-view="home"] :is(.optical-rose-halo, .optical-moon-aura) {
@@ -242,67 +235,14 @@ body[data-view="home"] :is(.optical-rose-halo, .optical-moon-aura) {
   to { transform: rotate(1turn); }
 }
 
-.optical-frontier,
-.optical-slit {
-  display: none;
-}
 
-.optical-frontier[data-running],
-.optical-slit[data-running] {
-  display: block;
-}
 
-/* Frontier and slit use temporary animations with no forwards fill. */
-.optical-frontier {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  opacity: 0;
-  background: linear-gradient(127deg, rgb(16 16 22 / .76), rgb(16 16 22 / .32));
-}
 
-.optical-frontier-rim {
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-}
 
-.optical-slit {
-  position: absolute;
-  z-index: 5;
-  inset: var(--slit-top, 0px) auto auto var(--slit-left, 0px);
-  inline-size: 2px;
-  block-size: clamp(1.8rem, 6vw, 5rem);
-  opacity: 0;
-}
 
-.optical-slit::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent, var(--accent), transparent);
-  box-shadow: 0 0 10px rgb(176 182 247 / .45);
-}
-
-.optical-slit::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 auto;
-  inline-size: clamp(2rem, 7vw, 7rem);
-  block-size: 1px;
-  background: linear-gradient(to right, transparent, var(--accent));
-}
-
-.optical-seal {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-}
 
 #opening-list > li[data-offset]:not([inert]) > a > .opening-plate {
-  transition: filter 160ms ease;
+  transition: filter 159ms ease;
 }
 
 #opening-list > li:is([data-offset="-1"], [data-offset="1"]):not([inert], :hover, :focus-within) > a > .opening-plate {
@@ -317,7 +257,7 @@ body[data-view="home"] :is(.optical-rose-halo, .optical-moon-aura) {
 
 #people-directory #people-list button[aria-pressed] {
   position: relative;
-  transition: opacity 180ms ease;
+  transition: opacity 176ms ease;
 }
 
 #people-directory #people-list button[aria-pressed="true"]::after {
@@ -359,7 +299,7 @@ body[data-view="home"] :is(.optical-rose-halo, .optical-moon-aura) {
   translate: -50% -50%;
   inline-size: min(46%, 13rem);
   color: var(--accent);
-  opacity: .2;
+  opacity: .201;
   animation: optical-astrolabe-spin 24s linear infinite paused;
 }
 
@@ -379,7 +319,7 @@ body[data-view="music"] #music-player[data-playing] .optical-music-disc {
   inset-inline-start: -2rem;
   inline-size: 2px;
   background: var(--accent);
-  box-shadow: 0 0 7px rgb(176 182 247 / .45);
+  box-shadow: 0 0 7px rgb(176 182 247 / .451);
   pointer-events: none;
 }
 
@@ -388,7 +328,7 @@ body[data-view="music"] #music-player[data-playing] .optical-music-disc {
 }
 
 @keyframes optical-harmonic-pulse {
-  from { transform: scaleY(.65); opacity: .65; }
+  from { transform: scaleY(.65); opacity: .651; }
   to { transform: scaleY(1); opacity: 1; }
 }
 
@@ -396,7 +336,7 @@ html[data-optical-suspended] #track-list > li:has(> .music-track[aria-current]):
   animation-play-state: paused;
 }
 
-html[data-optical-suspended] :is(.optical-frontier, .optical-slit, .optical-roman-rail, .optical-rose-halo, .optical-moon-aura, .optical-music-disc),
+html[data-optical-suspended] :is(.optical-roman-rail, .optical-rose-halo, .optical-moon-aura, .optical-music-disc),
 html[data-optical-suspended] #site-content > section[data-screen]::before {
   display: none;
 }
@@ -420,7 +360,7 @@ html[data-optical-suspended] #site-content > section[data-screen]::before {
   position: absolute;
   inset: 50% auto auto .4rem;
   color: var(--accent);
-  opacity: .68;
+  opacity: .681;
   font: .68rem/1 var(--body);
   font-variant-numeric: tabular-nums;
   inline-size: auto;
@@ -432,16 +372,8 @@ html[data-optical-suspended] #site-content > section[data-screen]::before {
 }
 
 #world-terms-list button[aria-pressed="true"]::before {
-  opacity: .68;
+  opacity: .681;
   text-shadow: none;
-}
-
-#world-terms-list button[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto .5rem 0 2.25rem;
-  border-block-end: 1px solid rgb(176 182 247 / .44);
-  pointer-events: none;
 }
 
 #world-story-topics-copy .world-story-topic-card {
@@ -463,7 +395,7 @@ html[data-optical-suspended] #site-content > section[data-screen]::before {
 #world-story-topics-copy .world-story-topic-toggle[aria-expanded="true"]::after {
   content: "";
   background: var(--accent);
-  box-shadow: 0 0 8px rgb(176 182 247 / .65);
+  box-shadow: 0 0 8px rgb(176 182 247 / .651);
 }
 
 #guide-platform-tabs .isolde-guide-platform-tab {
@@ -476,21 +408,12 @@ html[data-optical-suspended] #site-content > section[data-screen]::before {
   }
 }
 
-#guide-body :is(.isolde-guide-commands, .isolde-guide-code) {
+#guide-body :is(.isolde-guide-ledger, .isolde-guide-table, .isolde-guide-code) {
   font-variant-numeric: tabular-nums;
 }
 
-#guide-body .isolde-guide-commands {
-  border: 0;
-  padding: round(nearest, .45rem, 4px) round(nearest, .7rem, 4px);
-}
-
-#guide-body .isolde-guide-commands dt {
-  color: var(--ink);
-}
-
 #guide-body .isolde-guide-command-platform {
-  border-color: rgb(176 182 247 / .42);
+  border-color: rgb(176 182 247 / .422);
   font-variant-numeric: tabular-nums;
 }
 
@@ -545,4 +468,4 @@ html[data-optical-suspended] #site-content > section[data-screen]::before {
 #people-directory #people-list button[aria-pressed="true"]::after,
 #world-terms-list button[aria-pressed="true"]::after { content: none; }
 
-body:not([data-view="home"]) .scene #character-art { filter: blur(clamp(6px,.65vw,10px)); opacity: .60; }
+body:not([data-view="home"]) .scene :is(#character-art, .character-art-soft) { filter: blur(clamp(6px,.65vw,10px)); opacity: .603; }

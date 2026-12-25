@@ -31,7 +31,7 @@
     '<button type="button" data-component="transport-secondary" data-prev aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m13-14-10 7 10 7z"/></svg></button>',
     '<button type="button" data-component="transport-primary" data-play aria-label="재생" title="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>',
     '<button type="button" data-component="transport-secondary" data-next aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>',
-    '<a data-original target="_blank" rel="noopener noreferrer" title="YouTube에서 원곡 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg></a>',
+    '<a data-original target="_blank" rel="noopener noreferrer" title="YouTube에서 원곡 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 14 10M7.5 16.5a4 4 0 0 1 0-5.66l2.12-2.12a4 4 0 0 1 5.66 0M16.5 7.5a4 4 0 0 1 0 5.66l-2.12 2.12a4 4 0 0 1-5.66 0"/></svg></a>',
     '</div>',
     '<div class="music-timeline"><span data-elapsed>0:00</span>',
     '<input type="range" data-seek min="0" max="100" step="0.1" value="0" aria-label="재생 위치" disabled>',
@@ -103,7 +103,7 @@
     rowOriginal.className = 'music-original';
     rowOriginal.target = '_blank';
     rowOriginal.rel = 'noopener noreferrer';
-    rowOriginal.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round"/></svg>';
+    rowOriginal.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.5 9.5 9.5 6.5M5.2 10.8a2.6 2.6 0 0 1 0-3.7l1.4-1.4a2.6 2.6 0 0 1 3.7 0M10.8 5.2a2.6 2.6 0 0 1 0 3.7l-1.4 1.4a2.6 2.6 0 0 1-3.7 0" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>';
     rowOriginal.title = original.title;
     setOriginalLink(rowOriginal, track);
     row.append(title, rowOriginal, live);

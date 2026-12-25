@@ -1,0 +1,67 @@
+/* Pieces on their way between a card and its dialog. The moving values come from stage-carry.js. */
+.carry-layer { position: fixed; inset: 0; z-index: 3; overflow: clip; contain: strict; pointer-events: none; }
+.carry-frame { position: absolute; overflow: hidden; transform-origin: 0 0; will-change: transform, opacity; }
+.carry-pane { position: absolute; inset: 0; will-change: opacity; }
+.carry-pane > img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; will-change: transform, opacity; }
+.carry-card { position: absolute; background: #080a0f; transform-style: preserve-3d; will-change: transform; }
+.carry-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carry-card > .carry-face { backface-visibility: hidden; }
+dialog > .carry-face { z-index: 1; transform: scaleX(-1); }
+/* Ornament stays well below the frame line and the type: no stroke here is stronger than .24. */
+.ink-mark, .ink-trail { position: fixed; z-index: 4; overflow: visible; fill: none; stroke: #dfe3ff; stroke-linecap: round; pointer-events: none; }
+.ink-mark { width: 120px; height: 120px; margin: -60px 0 0 -60px; }
+.ink-trail { inset: 0; width: 100%; height: 100%; }
+.ink-strand { stroke-width: 1.2; stroke-dasharray: .7 3; stroke-opacity: .16; }
+.ink-scar { stroke-width: 1.2; stroke-opacity: .24; }
+.ink-line { stroke-width: 1.2; stroke-dasharray: .5 3; stroke-opacity: .2; }
+.ink-line-soft { stroke-width: 7; stroke-opacity: .05; }
+/* Softened copies stand in for the pictures they were drawn from. */
+.scene img[data-softened] { visibility: hidden; }
+.character-art-soft { position: absolute; inset: 0 auto auto 0; }
+#home-portrait, .home-background-soft, .character-art-soft, .home-stars, .optical-rose-halo { will-change: translate; }
+/* Pieces that arrive from the side stay inside the page while they travel. */
+#site-content > .reading[data-screen="guide"] { overflow-x: clip; }
+#site-content #guide-body { overflow-x: hidden; }
+/* The page turn. A soft edge runs across the screen in one stroke: the old leaf before it, the new leaf behind it.
+   Words of two pages are never laid over each other, and both leaves share one curve. */
+:root[data-turn] {
+  --turn-time: 240ms;
+  --turn-curve: cubic-bezier(.2, .55, .4, 1);
+  --turn-far: 1;
+  --turn-way: 1;
+  --turn-side: 90deg;
+  --turn-from: 14% 0;
+  --turn-to: 100% 0;
+}
+:root[data-turn="back"] { --turn-way: -1; --turn-side: -90deg; --turn-from: 86% 0; --turn-to: 0% 0; }
+.turning-leaf { view-transition-name: page; }
+:root[data-turn-kind="record"] { --turn-time: 180ms; --turn-far: .5; }
+:root:is([data-turn-kind="page"], [data-turn-kind="menu"]) .scene { view-transition-name: scene; }
+:root:is([data-turn-kind="page"], [data-turn-kind="menu"]) .frame { view-transition-name: frame; }
+:root:is([data-turn-kind="page"], [data-turn-kind="menu"]) .site-header { view-transition-name: head; }
+:root:is([data-turn-kind="page"], [data-turn-kind="menu"]) .site-footer { view-transition-name: foot; }
+:root[data-turn-kind="menu"] #site-menu { view-transition-name: menu; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--turn-time); animation-timing-function: var(--turn-curve); }
+/* The two leaves may differ in size, so each keeps its own. */
+::view-transition-old(page), ::view-transition-new(page) { inline-size: auto; block-size: auto; }
+:root[data-turn-kind="record"]::view-transition-group(page) { animation: none; clip-path: var(--turn-clip, none); }
+::view-transition-old(page), ::view-transition-old(menu) {
+  mask: linear-gradient(var(--turn-side), #000 44%, transparent 55%) var(--turn-from) / 240% 100% no-repeat;
+  animation: leaf-edge var(--turn-time) var(--turn-curve) both, leaf-out var(--turn-time) var(--turn-curve) both;
+}
+::view-transition-new(page) {
+  mask: linear-gradient(var(--turn-side), transparent 44%, #000 55%) var(--turn-from) / 240% 100% no-repeat;
+  animation: leaf-edge var(--turn-time) var(--turn-curve) both, leaf-in var(--turn-time) var(--turn-curve) both;
+}
+:root[data-turn-kind="menu"]::view-transition-old(page) { animation: none; opacity: 0; }
+::view-transition-old(scene) { animation: scene-out var(--turn-time) var(--turn-curve) both; }
+::view-transition-new(scene) { animation: scene-in var(--turn-time) var(--turn-curve) both; }
+/* The open menu already hid the old scene, so it must not show again while the menu gives way. */
+:root[data-turn-kind="menu"]::view-transition-old(scene) { animation: none; opacity: 0; }
+:root[data-turn-kind="menu"]::view-transition-new(scene) { animation: none; }
+@keyframes leaf-edge { from { mask-position: var(--turn-from); } to { mask-position: var(--turn-to); } }
+@keyframes leaf-out { to { transform: translateX(calc(var(--turn-way) * var(--turn-far) * -4vw)); } }
+@keyframes leaf-in { from { transform: translateX(calc(var(--turn-way) * var(--turn-far) * 4vw)); } }
+@keyframes scene-out { to { opacity: 0; transform: translateX(calc(var(--turn-way) * -2vw)); } }
+@keyframes scene-in { from { opacity: 0; transform: translateX(calc(var(--turn-way) * 2vw)); } }

@@ -5,7 +5,9 @@
   --reading-inset: var(--inset);
   --section-choice: 400 var(--menu-label-size)/1.35 "KookminUniversitySunggokSerif", var(--body);
   --section-group: 400 var(--section-group-size, calc(var(--menu-label-size) - .1875rem))/1.4 "KookminUniversitySunggokSerif", var(--body);
-  --reading-index-columns: minmax(13rem, .58fr) minmax(0, 2fr);
+  --reading-index-columns: clamp(13.5rem, 16vw, 15.5rem) minmax(0, 1fr);
+  --reading-title-gap: round(nearest, clamp(1rem, 2.5vh, 1.85rem), 4px);
+  --reading-top-space: round(nearest, clamp(1.1rem, 3.4vh, 2.5rem), 4px);
   --record-title-size: var(--reading-record-title-size, clamp(1.5rem, 2.1vw, 2rem));
   --reading-index-inset: clamp(.8rem, 2vw, 1.5rem);
 }
@@ -39,7 +41,7 @@
 #work-tags li > span {
   display: inline-block;
   position: relative;
-  transition: color 160ms ease;
+  transition: color 159ms ease;
 }
 #work-tags li > span::before { content: "#"; color: var(--accent); }
 @media (hover: hover) and (pointer: fine) {
@@ -56,7 +58,7 @@
   background: var(--night); border: 1px solid var(--rule); color: var(--ink);
 }
 #tw-dialog[open], .reading-dialog[open] { display: flex; flex-direction: column; }
-#tw-dialog::backdrop, .reading-dialog::backdrop { background: rgb(0 0 0 / .72); overflow: hidden; overscroll-behavior: contain; }
+#tw-dialog::backdrop, .reading-dialog::backdrop { background: rgb(0 0 0 / .722); overflow: hidden; overscroll-behavior: contain; }
 .dialog-header, .tw-header {
   display: flex; flex: none; justify-content: space-between; align-items: center; gap: .75rem;
   padding: round(nearest, .55rem, 4px) round(nearest, clamp(1rem, 3vw, 1.8rem), 4px); border-bottom: 1px solid var(--rule);
@@ -131,12 +133,12 @@
 }
 
 body:not([data-view="home"]) .scene::after { background: none; }
-body:not([data-view="home"]) #character-art {
+body:not([data-view="home"]) :is(#character-art, .character-art-soft) {
   width: min(48%, 60rem);
   height: 100%;
   object-position: 58% center;
-  opacity: .23;
-  mask-image: linear-gradient(to right, #000 4%, rgb(0 0 0 / .8) 34%, transparent 100%);
+  opacity: .231;
+  mask-image: linear-gradient(to right, #000 4%, rgb(0 0 0 / .801) 34%, transparent 100%);
 }
 
 .reading {
@@ -190,7 +192,7 @@ body:not([data-view="home"]) #character-art {
 .world-intro {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
-  align-items: center;
+  align-items: start;
   gap: round(nearest, clamp(1.3rem, 3vw, 3rem), 4px);
 }
 .world-intro:has(img[hidden]) { grid-template-columns: 1fr; }
@@ -305,7 +307,7 @@ body:not([data-view="home"]) #character-art {
   pointer-events: none;
   background: black;
   opacity: calc(1 - var(--story-art-light, calc(var(--card-art-rest) * .67)));
-  transition: opacity 180ms ease-out;
+  transition: opacity 176ms ease-out;
 }
 .world-story-topic-front::after {
   content: "";
@@ -317,7 +319,7 @@ body:not([data-view="home"]) #character-art {
 }
 @keyframes story-card-glint {
   0% { transform: translateX(-70%); opacity: 0; }
-  35% { opacity: .14; }
+  35% { opacity: .141; }
   100% { transform: translateX(70%); opacity: 0; }
 }
 .world-story-topic-front .story-card-caption {
@@ -338,11 +340,9 @@ body:not([data-view="home"]) #character-art {
   position: relative;
   align-content: center;
   transform: translateY(-100%);
-  transition: transform 680ms cubic-bezier(.45, 0, .3, 1);
 }
-.world-story-topic-toggle[aria-expanded="true"] ~ .world-story-topic-back {
-  transform: translateY(0);
-}
+/* While it is being read the card itself has turned over into the reading page. */
+.world-story-topic-toggle[aria-expanded="true"] ~ .world-story-topic-front { opacity: 0; }
 .world-story-topic-toggle:is(:focus-visible, [aria-expanded="true"]) ~ :is(.world-story-topic-front, .world-story-topic-back) {
   border-color: var(--accent);
 }
@@ -353,7 +353,7 @@ body:not([data-view="home"]) #character-art {
 .world-story-topic-toggle:is(:focus-visible, :active) ~ .world-story-topic-front { --story-art-light: var(--card-art-active); --story-caption-ink: var(--night); }
 @media (hover: hover) {
   .world-story-topic-toggle[aria-expanded="false"]:hover ~ .world-story-topic-front::after {
-    animation: story-card-glint 520ms ease-out both;
+    animation: story-card-glint 516ms ease-out both;
   }
 }
 @media (max-width: 32rem) {
@@ -591,7 +591,7 @@ body:not([data-view="home"]) #character-art {
   border-block-end: 1px solid currentColor;
   color: var(--accent);
   content: "";
-  transform: rotate(45deg);
+  transform: rotate(45.02deg);
 }
 
 .guide-topics details[open] summary {
@@ -599,7 +599,7 @@ body:not([data-view="home"]) #character-art {
 }
 
 .guide-topics details[open] summary::after {
-  transform: rotate(225deg);
+  transform: rotate(225.06deg);
 }
 
 .guide-topics summary:hover {
@@ -680,11 +680,11 @@ a.track-label:focus-visible {
 }
 
 @media (max-width: 48rem) {
-  body:not([data-view="home"]) #character-art {
+  body:not([data-view="home"]) :is(#character-art, .character-art-soft) {
     width: 100%;
     height: min(42svh, 21rem);
     object-position: center 45%;
-    mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / .7) 39%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / .702) 39%, transparent 100%);
   }
 
   .profile-layout, .chapter-spread {
@@ -722,7 +722,7 @@ a.track-label:focus-visible {
   scrollbar-gutter: stable;
   scrollbar-color: var(--rule) var(--night);
 }
-@media (max-width: 40rem), (max-width: 59.99rem) and (max-height: 40rem) {
+@media (max-width: 59.99rem) {
   .guide-navigation {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 round(nearest, .7rem, 4px);
     max-height: none; overflow: visible; padding: 0;
@@ -785,13 +785,13 @@ a.track-label:focus-visible {
   aspect-ratio: 1;
   background: var(--night);
   border: 1px solid var(--rule);
-  transition: transform 240ms ease-out, border-color 240ms ease-out;
+  transition: transform 238ms ease-out, border-color 238ms ease-out;
 }
 .opening-plate img {
   display: block;
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform 280ms ease-out;
+  transition: transform 276ms ease-out;
 }
 #opening-list li:nth-child(1) img { object-position: 35% center; }
 #opening-list li:nth-child(2) img { object-position: 69% center; }
@@ -800,11 +800,11 @@ a.track-label:focus-visible {
 #opening-list li:nth-child(5) img { object-position: 82% center; }
 .opening-plate::after {
   content: ""; position: absolute; inset: 0;
-  background: var(--night); opacity: .54; transition: opacity 250ms ease-out;
+  background: var(--night); opacity: .544; transition: opacity 246ms ease-out;
 }
 #opening-list a[aria-current] { color: var(--ink); }
 #opening-list a[aria-current] .opening-plate { border-color: var(--accent); }
-#opening-list a[aria-current] .opening-plate::after { opacity: .15; }
+#opening-list a[aria-current] .opening-plate::after { opacity: .151; }
 #opening-entry { margin-top: round(nearest, clamp(1.75rem, 6vh, 5rem), 4px); border-top: 1px solid var(--rule); }
 .opening-preview {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto;
@@ -840,7 +840,7 @@ a.track-label:focus-visible {
   display: flex;
   align-items: center;
   gap: round(nearest, .6em, 4px);
-  margin: 0 0 round(nearest, clamp(1rem, 2.5vh, 1.85rem), 4px);
+  margin: 0 0 var(--reading-title-gap);
   padding: 0;
   border: 0;
   font-size: var(--reading-page-title-size, clamp(1.5625rem, max(calc(.25rem + 2.734375vw), calc(-.1661538rem + 3.384615vw)), 3rem));
@@ -859,7 +859,7 @@ a.track-label:focus-visible {
   font-weight: 600;
 }
 #person-entry .person-role { color: var(--muted); }
-#world-term #world-term-title { color: var(--muted); }
+#world-term #world-term-title { color: var(--ink); }
 .reading :is(.chapter-entry, .topic-panel) > :is(h2, h3), .opening-preview h2 {
   font-size: var(--record-title-size);
   line-height: 1.32;
@@ -887,7 +887,7 @@ a.track-label:focus-visible {
   width: .32rem;
   height: .32rem;
   background: var(--accent);
-  transform: rotate(45deg);
+  transform: rotate(45.02deg);
 }
 .chapter-list small { color: var(--muted); }
 .chapter-entry { border-color: var(--hairline); }
@@ -940,7 +940,7 @@ a.track-label:focus-visible {
 .entry-facts > div { padding-block: round(nearest, .7rem, 4px); align-items: baseline; }
 .entry-facts > div:nth-child(odd) { background: linear-gradient(90deg, var(--wash), transparent 80%); }
 .entry-facts dd { padding-inline-end: .5rem; }
-#opening-notes dd > p { margin: 0; text-wrap: pretty; }
+#opening-notes dd > p { margin: 0; }
 #opening-notes dd > p + p { margin-block-start: round(nearest, .45em, 4px); }
 
 /* The guide has a persistent contents column. The portrait and record share a spread. */
@@ -982,7 +982,6 @@ a.track-label:focus-visible {
   inline-size: min(100%, 45ic);
   justify-self: center;
 }
-#site-content #guide-body :is(.isolde-guide-section p, .prose p) { max-inline-size: 45ic; }
 #world-copy > .is-role-divider + p { margin-block-start: 0; }
 #people-intro > p + p { margin-block-start: round(nearest, .65em, 4px); }
 
@@ -1010,7 +1009,6 @@ a.track-label:focus-visible {
 }
 #profile-body .source-group > h4::before,
 #profile-body .entry-facts dt::before { content: none; }
-.reading #guide-body .isolde-guide-section > .isolde-guide-subtitle { color: var(--accent); }
 .hero-actions #character-link { color: var(--ink); border-color: var(--accent); }
 .hero-actions #character-link svg { color: var(--accent); }
 .hero-actions #character-link:hover { color: var(--accent); }
@@ -1034,14 +1032,14 @@ a.track-label:focus-visible {
     padding-inline: round(nearest, var(--reading-inset), 4px);
   }
   .reading:is([data-screen="profile"], [data-screen="guide"]) > .reading-content {
-    column-gap: round(nearest, var(--gutter), 4px);
+    column-gap: var(--is-gap);
   }
   [data-screen="profile"] h1, [data-screen="guide"] h1 { grid-column: 1 / -1; }
   .profile-portrait { grid-row: 2 / 4; }
   .profile-navigation { scrollbar-gutter: auto; }
   #world-terms .chapter-spread {
-    grid-template-columns: clamp(13rem, 16vw, 15rem) minmax(0, 1fr);
-    column-gap: round(nearest, var(--gutter), 4px);
+    grid-template-columns: var(--reading-index-columns);
+    column-gap: var(--is-gap);
   }
   #world-terms .chapter-index {
     border-inline-end: 1px solid var(--rule);
@@ -1055,7 +1053,7 @@ a.track-label:focus-visible {
     padding: round(nearest, clamp(1rem, 2.4vw, 2.2rem), 4px);
     padding-inline-end: round(nearest, 39%, 4px);
     border-block: 0;
-    background: linear-gradient(90deg, var(--night) 32%, rgb(16 16 22 / .92) 55%, transparent 85%),
+    background: linear-gradient(90deg, var(--night) 32%, rgb(16 16 22 / .924) 55%, transparent 85%),
       url("https://cdn.imgchest.com/files/614001e7d095.webp") right 58% / cover;
   }
   .opening-preview { align-items: baseline; }
@@ -1144,20 +1142,21 @@ a.track-label:focus-visible {
 @media (min-width: 60rem) {
   [data-screen="profile"] > .reading-content:has(.profile-record) {
     grid-template-columns: var(--reading-index-columns);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) 36px;
     align-items: stretch;
   }
   [data-screen="profile"] .reading-content:has(.profile-record) h1 {
     grid-area: 1 / 1 / 2 / -1;
     width: auto;
     min-height: 0;
-    margin-bottom: round(nearest, clamp(1rem, 2.5vh, 1.85rem), 4px);
+    margin-bottom: var(--reading-title-gap);
   }
   #profile-tabs {
     grid-area: 2 / 1;
     max-height: none;
     min-height: 0;
     overflow-y: auto;
+    align-content: start;
     border: 0;
     border-inline-end: 1px solid var(--rule);
     padding-inline-end: round(nearest, var(--reading-index-inset), 4px);
@@ -1217,7 +1216,7 @@ a.track-label:focus-visible {
 /* The guide occupies the available page height in every topic state. */
 body[data-view="guide"] > #site-content { overflow: visible; }
 .reading[data-screen="guide"]:not([hidden]) {
-  padding-block: round(nearest, clamp(1.5rem, 4vh, 2.75rem), 4px);
+  padding-block: var(--reading-top-space);
 }
 
 /* The guide's title and controls stay above its single reading scroller. */
@@ -1259,8 +1258,9 @@ body[data-view="guide"] > #site-content { overflow: visible; }
 }
 
 @media (min-width: 60rem) {
+  :root { --reading-title-gap: round(nearest, clamp(1rem, 7.1vh, 4rem), 4px); }
   .reading[data-screen="guide"] > .reading-content {
-    grid-template-columns: clamp(13.5rem, 16vw, 15.5rem) minmax(0, 1fr);
+    grid-template-columns: var(--reading-index-columns);
     grid-template-rows: auto minmax(0, 1fr);
   }
   .guide-navigation {
@@ -1291,7 +1291,7 @@ body[data-view="guide"] > #site-content { overflow: visible; }
   #guide-panel { margin: 0; }
 }
 
-@media (min-width: 40.01rem) and (max-width: 59.99rem) and (max-height: 40rem) {
+@media (min-width: 40.01rem) and (max-width: 59.99rem) {
   .guide-navigation { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -1358,7 +1358,7 @@ body[data-view="guide"] > #site-content { overflow: visible; }
   #profile-tabs .topic-options { gap: round(nearest, .15rem, 4px) round(nearest, .45rem, 4px); }
   #profile-tabs .topic-options button { min-height: 44px; padding-inline: round(nearest, .35em, 4px); }
 }
-@media (max-width: 40rem), (max-width: 59.99rem) and (max-height: 40rem) {
+@media (max-width: 59.99rem) {
   #guide-tabs .topic-group > p { font: var(--section-choice); }
 }
 

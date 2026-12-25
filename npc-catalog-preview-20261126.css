@@ -103,7 +103,7 @@
 #person-preview {
   opacity: 0;
   background: var(--night);
-  transition: opacity 340ms ease-in-out;
+  transition: opacity 337ms ease-in-out;
 }
 #person-preview:not([src]) { transition: none; }
 #person-portrait-button.show-color #person-preview { opacity: 1; }
@@ -118,6 +118,7 @@
   min-height: 0;
   max-height: calc(84dvh - 4rem);
   object-fit: contain;
+  background: center / cover no-repeat;
 }
 
 @media (max-width: 48rem) {
@@ -142,19 +143,19 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
     align-content: start;
-    row-gap: round(nearest, clamp(1.2rem, 2.5vh, 2.2rem), 4px);
+    row-gap: var(--reading-title-gap);
   }
   [data-screen="people"] h1 { grid-row: 1; margin: 0; }
   [data-screen="people"] #people-intro {
     grid-area: 4 / 2;
     display: block;
     width: 100%;
-    max-width: 45ic;
+    max-width: none;
     margin: 0;
     padding: round(nearest, clamp(.7rem, 1.4vh, 1.1rem), 4px) 0 0;
     border-block-start: 0;
   }
-  #people-intro p { margin: 0; max-width: 45ic; }
+  #people-intro p { margin: 0; }
   #people-directory {
     grid-row: 2;
     align-self: start;
@@ -211,7 +212,6 @@
   #people-directory .person-entry > #person-copy {
     grid-row: 3;
     padding-top: round(nearest, clamp(.8rem, 1.6vh, 1.2rem), 4px);
-    max-inline-size: 45ic;
     border-top: 0;
   }
 }
@@ -241,7 +241,6 @@
 
 @media (min-width: 60rem) and (max-height: 60rem) {
   #site-content > .reading[data-screen="people"] { padding-block: 1rem; }
-  [data-screen="people"] .reading-content { row-gap: 1rem; }
   #people-directory .person-entry { padding-block: 0; }
   #people-directory .person-entry { --portrait-width: clamp(10rem, 24dvh, 16rem); }
 }
@@ -258,6 +257,5 @@
 }
 @media (min-width: 60rem) and (max-height: 46rem) {
   #site-content > .reading[data-screen="people"] { padding-block: round(nearest, .65rem, 4px); }
-  [data-screen="people"] .reading-content { row-gap: round(nearest, .65rem, 4px); }
   #people-directory .person-entry { padding-block: 0; }
 }

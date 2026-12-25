@@ -17,16 +17,9 @@
   const atlasArt = menu.querySelector('.atlas-art');
   const layers = [...atlasArt.querySelectorAll('img')];
   const main = document.getElementById('site-content');
-  const portrait = document.querySelector('.scene');
-  const hero = document.querySelector('.hero');
   const header = document.querySelector('.site-header');
   const starfield = document.getElementById('home-stars');
   const starFloor = document.getElementById('home-stars-floor');
-  const sheet = document.createElement('div');
-  sheet.className = 'route-print';
-  sheet.hidden = true;
-  sheet.setAttribute('aria-hidden', 'true');
-  document.body.append(sheet);
   function addScrollCue(parent) {
     const cue = document.createElement('div');
     cue.className = 'scroll-cue';
@@ -42,8 +35,6 @@
     '.profile-record, #guide-tabs, #world-terms .chapter-index, #world-terms .chapter-entry'
   )];
   const horizontalStrips = main.querySelectorAll('#people-list, #world-terms-list');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const motionDuration = value => reducedMotion.matches ? 0 : value;
   let scrollFrame = 0;
 
   function setScrollHint(node, direction, visible) {
@@ -246,10 +237,8 @@
   });
   queueScrollHints();
 
-  const ease = 'cubic-bezier(.18,.72,.2,1)';
+  const ease = 'cubic-bezier(.182,.722,.202,1)';
   let current = -1;
-  let turn;
-  let lastView = document.body.dataset.view;
   let titleAnimation;
   const menuArt = new Map();
 
@@ -335,21 +324,22 @@
   document.addEventListener('visibilitychange', syncMarketRain);
   new MutationObserver(syncMarketRain).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
 
-  // A newly selected engraving appears in the direction of its carved strokes.
-  const plate = document.getElementById('person-plate');
-  let lastPlate = plate.getAttribute('src');
-  let impression;
-  new MutationObserver(() => {
-    const nextPlate = plate.getAttribute('src');
-    if (nextPlate === lastPlate) return;
-    lastPlate = nextPlate;
-    if (document.body.dataset.view !== 'people' || !nextPlate) return;
-    impression?.cancel();
-    impression = plate.animate([
-      { opacity: 0, transform: 'translateY(4px)' },
-      { opacity: 1, transform: 'none' }
-    ], { duration: motionDuration(320), easing: ease });
-  }).observe(plate, { attributes: true, attributeFilter: ['src'] });
+  /* A blur recomputed on every frame is the heaviest thing on the page.
+     Draw it once, small, and let the browser enlarge the finished picture. */
+  window.softenImage = (image, width, height, canvas = document.createElement('canvas')) => {
+    canvas ??= document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context || !('filter' in context) || !image.naturalWidth) return null;
+    const ratio = 720 / Math.max(width, height * image.naturalWidth / image.naturalHeight);
+    canvas.width = 720;
+    canvas.height = Math.round(720 * image.naturalHeight / image.naturalWidth);
+    context.filter = getComputedStyle(image).filter.replace(/blur\(([\d.]+)px\)/, (_, size) => 'blur(' + size * ratio + 'px)');
+    context.drawImage(image, -16, -9, canvas.width + 32, canvas.height + 18);
+    canvas.style.filter = 'none';
+    canvas.setAttribute('aria-hidden', 'true');
+    return canvas;
+  };
+
   const menuWarmEntries = links.map((link, index) => {
     const image = layers[index] ?? document.createElement('img');
     image.alt = '';
@@ -368,7 +358,15 @@
     if (priority || !entry.decoded) entry.image.fetchPriority = priority ? 'high' : 'low';
     if (!entry.decoded) {
       entry.image.src = entry.path;
-      entry.decoded = entry.image.decode().then(() => true, () => {
+      entry.decoded = entry.image.decode().then(() => {
+        const copy = window.softenImage(entry.image, innerWidth + 48, innerHeight + 48);
+        if (copy) {
+          copy.className = entry.image.className;
+          entry.image.replaceWith(copy);
+          entry.image = copy;
+        }
+        return true;
+      }, () => {
         entry.decoded = null;
         return false;
       });
@@ -401,6 +399,12 @@
     const entry = menuArt.get(event.detail.path);
     if (entry) event.detail.accept(decodeMenuArt(entry, entry === menuWarmEntries[activeMenuIndex()]));
   });
+
+  // The page backdrop is the same picture as its menu entry, so it borrows the finished copy.
+  window.softMenuArt = async path => {
+    const entry = menuArt.get(path);
+    return await decodeMenuArt(entry, true) && entry.image instanceof HTMLCanvasElement ? entry.image : null;
+  };
 
   let shownArt;
   async function showMenuArt(index) {
@@ -444,7 +448,7 @@
       { opacity: 0 },
       { opacity: .92, offset: .22 },
       { opacity: 0 }
-    ], { duration: motionDuration(95), easing: 'linear' });
+    ], { duration: 176, easing: 'linear' });
   }
   function queueWire() {
     if (!wireFrame) wireFrame = requestAnimationFrame(drawWire);
@@ -454,7 +458,11 @@
     if (menu.hidden) return;
     geometry = {
       origin: wire.getBoundingClientRect(),
-      linkRects: links.map(link => link.getBoundingClientRect()),
+      // Measure where each name comes to rest, even while it is still sliding in.
+      linkRects: links.map(link => {
+        const rect = link.getBoundingClientRect();
+        return new DOMRect(rect.x - (parseFloat(getComputedStyle(link).translate) || 0), rect.y, rect.width, rect.height);
+      }),
       title: destination.getBoundingClientRect(),
       vertical: links[1].offsetTop !== links[0].offsetTop
     };
@@ -485,9 +493,9 @@
     destination.setAttribute('aria-label', item.textContent + ' 열기');
     titleAnimation?.cancel();
     titleAnimation = destination.firstElementChild.animate([
-      { opacity: .3, transform: 'translateY(.17em)' }, { opacity: 1, transform: 'none' }
-    ], { duration: motionDuration(95), easing: ease });
-    menu.style.setProperty('--art-pan', (16 - 32 * index / (links.length - 1)) + 'px');
+      { opacity: 0, transform: 'translateX(.6em)' }, { opacity: 1, transform: 'none' }
+    ], { duration: 196, easing: ease });
+    menu.style.setProperty('--art-pan', (48 - 96 * index / (links.length - 1)) + 'px');
   }
   links.forEach((link, i) => {
     link.addEventListener('pointerenter', event => {
@@ -516,54 +524,8 @@
     }
   });
 
-  hero.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
-    const offset = (event.clientX / Math.max(1, main.clientWidth) - .5) * -16;
-    portrait.style.setProperty('--portrait-x', offset.toFixed(1) + 'px');
-  });
-  hero.addEventListener('pointerleave', () => portrait.style.removeProperty('--portrait-x'));
-
-  function enter(view, firstPaint = false) {
-    const screen = main.querySelector('[data-screen="' + view + '"]');
-    const parts = view === 'home'
-      ? screen.querySelectorAll('.hero-epithet, .hero-latin, .hero-name, blockquote, #home-meta, .hero-actions')
-      : [screen.querySelector('h1')];
-    parts.forEach((part, i) => {
-      part.getAnimations().forEach(animation => animation.cancel());
-      if (firstPaint) {
-        part.animate([
-          { opacity: 0, transform: 'translateY(18px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: motionDuration(300), delay: 0, easing: ease, fill: 'backwards' });
-      } else {
-        part.animate([
-          { opacity: .78, transform: 'translateY(5px)' },
-          { opacity: 1, transform: 'none' }
-        ], { duration: motionDuration(170), delay: 0, easing: ease, fill: 'backwards' });
-      }
-    });
-  }
-  main.addEventListener('scenechange', event => {
-    const { view, transition } = event.detail;
-    const from = links.findIndex(link => link.hash === '#' + lastView);
-    const to = links.findIndex(link => link.hash === '#' + view);
-    lastView = view;
+  main.addEventListener('scenechange', () => {
     onIdle(primeActiveMenuArt);
     syncStars();
-    if (transition) {
-      turn?.cancel();
-      sheet.hidden = false;
-      const direction = to < from ? -1 : 1;
-      const animation = sheet.animate([
-        { transform: 'translateX(' + (-65 * direction) + '%)' },
-        { transform: 'translateX(' + (100 * direction) + '%)' }
-      ], {duration: motionDuration(140), easing: 'ease-out'});
-      turn = animation;
-      animation.onfinish = () => {
-        if (turn === animation) { sheet.hidden = true; turn = null; }
-      };
-    }
-    enter(view);
   });
-  if (lastView === 'home') enter('home', true);
 })();
