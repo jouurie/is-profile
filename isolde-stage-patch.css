@@ -1036,3 +1036,9 @@ html[data-lettering="on"] #intro-hook [data-study-term] { color: inherit; font-w
 #site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) { margin-block-start: 24px; }
 #site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) > div { display: block; margin: 0; padding: 0; border: 0; background: none; }
 #site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) > div + div { border-block-start: 1px solid var(--guide-line); }
+/* The facts of the world and of a term follow one by one, each with its own mark. */
+#site-content .reading.is-refined-stage #world-copy > svg ~ p, #site-content .reading.is-refined-stage :is(#world-term-copy, .is-role-world-term-copy) p { position: relative; margin: 0; padding: 10px 0 10px 32px; }
+#site-content .reading.is-refined-stage #world-copy > svg ~ p ~ p { border-block-start: 1px solid var(--guide-line); }
+/* The picture floats beside a term, so its rules fade before they reach it. */
+#site-content .reading.is-refined-stage :is(#world-term-copy, .is-role-world-term-copy) p + p { background: linear-gradient(to right, var(--guide-bar), transparent 72%) top / 100% 1px no-repeat; }
+#site-content .reading.is-refined-stage #world-copy > svg ~ p::before, #site-content .reading.is-refined-stage :is(#world-term-copy, .is-role-world-term-copy) p::before { content: ""; position: absolute; inset-block-start: calc(10px + .5lh - 8px); inset-inline-start: 2px; inline-size: 16px; block-size: 16px; background: var(--accent); mask: var(--guide-bud); }

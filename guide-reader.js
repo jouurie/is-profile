@@ -180,12 +180,13 @@ Fill this template in Korean; output only these three lines:
   /* Scenes climb one shared scale from 1,024 to 4,096, so a higher budget stands further along. */
   function reasoningSteps(target, entries) {
     const steps = element('ol', 'guide-steps');
-    const place = number => `${((Number(number.replace(',', '')) - 1024) / 30.72).toFixed(1)}%`;
+    const place = number => (Number(number.replace(',', '')) - 1024) / 3072;
     for (const [scene, value] of entries) {
       const [, from, to, level] = /^([\d,]+) - ([\d,]+) \/ (.+)$/.exec(value);
       const step = element('li');
-      step.style.setProperty('--from', place(from));
-      step.style.setProperty('--to', place(to));
+      step.style.setProperty('--from', `${(place(from) * 100).toFixed(1)}%`);
+      step.style.setProperty('--from-n', place(from).toFixed(3));
+      step.style.setProperty('--to-n', place(to).toFixed(3));
       const head = element('div', 'guide-step-head');
       const grade = element('span', 'guide-step-level');
       grade.append(element('small', '', '추론 단계'), ' ', level);
