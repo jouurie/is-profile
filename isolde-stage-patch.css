@@ -423,25 +423,15 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   border: 0;
   background: transparent;
 }
-#site-content .reading.is-refined-stage #profile-body .source-group > h4 {
-  margin: 0;
-  color: var(--is-accent);
-  font-size: .9rem;
-  line-height: 1.3;
-}
 #site-content .reading.is-refined-stage #profile-body .source-group p { margin: 0; }
-#site-content .reading.is-refined-stage #profile-body:not(.profile-basic-facts) .source-group { gap: 12px; }
-#site-content .reading.is-refined-stage #profile-body:not(.profile-basic-facts) .source-group > h4 { font-size: 16px; }
-#site-content .reading.is-refined-stage #profile-body:not(.profile-basic-facts) .source-group p { font-size: clamp(15px, 1.2vw, 16px); line-height: 1.68; }
-#site-content .reading.is-refined-stage #profile-title:is([data-profile-index="II"],[data-profile-index="IV"],[data-profile-index="V"]) + #profile-body .source-group:first-child > p:first-of-type { font-size: 17px; }
 #site-content .reading.is-refined-stage #profile-panel:has(.profile-basic-facts) { container: profile-facts / inline-size; }
 @media (min-width: 60rem) {
   #site-content .reading.is-refined-stage #profile-panel:has(.profile-basic-facts) { align-self: stretch; }
   #site-content .reading.is-refined-stage #profile-body.profile-basic-facts { flex: 1 0 auto; align-content: space-between; }
 }
-#site-content .reading.is-refined-stage #profile-body.profile-basic-facts { grid-template-columns: minmax(0,1fr); column-gap: 16px; }
+#site-content .reading.is-refined-stage #profile-body.profile-basic-facts { grid-template-columns: minmax(0,1fr); gap: 16px; }
 @container profile-facts (min-width: 420px) {
-  #site-content .reading.is-refined-stage #profile-body.profile-basic-facts { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
+  #site-content .reading.is-refined-stage #profile-body.profile-basic-facts { grid-template-columns: minmax(0,2fr) minmax(0,3fr); }
 }
 #site-content .reading.is-refined-stage #profile-body .profile-fact { gap: 4px; }
 #site-content .reading.is-refined-stage #profile-body :is(.profile-fact--identity,.profile-fact--relation) { grid-column: 1 / -1; }
@@ -738,8 +728,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   #site-content .reading.is-refined-stage #profile-tabs .is-side-tab { inline-size: min(100%,208px); padding: 4px 30px 4px 36px; font-size: 13px; }
   #site-content .reading.is-refined-stage #profile-title:not([data-profile-index="I"]) { font-size: 20px; }
   #site-content .reading.is-refined-stage #profile-title:not([data-profile-index="I"]) .heading-script { font-size: 12.5px; }
-  #site-content .reading.is-refined-stage #profile-title:is([data-profile-index="II"],[data-profile-index="IV"],[data-profile-index="V"]) + #profile-body .source-group:first-child > p:first-of-type { font-size: 16px; }
-  .reading.is-refined-stage[data-screen="profile"] .profile-record { display: contents; overflow: visible; }
+    .reading.is-refined-stage[data-screen="profile"] .profile-record { display: contents; overflow: visible; }
   .reading.is-refined-stage .profile-record .profile-portrait { grid-area: portrait; --profile-arch-height: var(--profile-mobile-arch-height, 284px); }
   .reading.is-refined-stage #profile-panel { grid-area: record; inline-size: 100%; padding-block-start: 4px; }
   .reading.is-refined-stage #people-directory .is-person-notes { display: contents; }
@@ -995,3 +984,55 @@ html[data-lettering="on"] #intro-hook [data-study-term] { color: inherit; font-w
     inline-size: 100%;
   }
 }
+
+/* Profile and opening facts wear the same sheet as the guide: an edge around a group, its name on a lit band
+   behind the ornament, and every line under it one step in with its own mark and rule. */
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group:not(.profile-fact--identity),
+#site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--guide-bar);
+  border-radius: var(--guide-corner);
+  corner-shape: var(--guide-corner-shape);
+}
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group + .source-group:not(.profile-fact) { margin-block-start: 20px; }
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group:not(.profile-fact--identity) > h4,
+#site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) dt {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 16px 10px 44px;
+  background: linear-gradient(to right, var(--guide-band), var(--guide-glass));
+  border-block-end: 1px solid var(--guide-line);
+  color: var(--accent);
+  font-size: 17px;
+  line-height: 1.4;
+}
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group:not(.profile-fact) > p,
+#site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) dd {
+  position: relative;
+  margin: 0;
+  padding: 14px 18px 14px 44px;
+  font-size: clamp(15px, 1.2vw, 16px);
+  line-height: 1.7;
+}
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group > p + p { border-block-start: 1px solid var(--guide-line); }
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group:not(.profile-fact--identity) > h4::before,
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group:not(.profile-fact) > p::before,
+#site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) dt::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - 9px);
+  inset-inline-start: 16px;
+  inline-size: 18px;
+  block-size: 18px;
+  background: var(--accent);
+  mask: var(--guide-bud);
+}
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .source-group:not(.profile-fact) > p::before { inset-block-start: calc(14px + .5lh - 7px); inset-inline-start: 18px; inline-size: 14px; block-size: 14px; }
+#site-content .reading.is-refined-stage :is(#profile-body, .is-role-profile-body) .profile-fact:not(.profile-fact--identity) > p { margin: 0; padding: 12px 16px; }
+#site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) { margin-block-start: 24px; }
+#site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) > div { display: block; margin: 0; padding: 0; border: 0; background: none; }
+#site-content .reading.is-refined-stage :is(#opening-extra .entry-facts, .opening-notes) > div + div { border-block-start: 1px solid var(--guide-line); }

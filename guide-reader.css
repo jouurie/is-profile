@@ -43,7 +43,7 @@
 }
 
 /* Gothic pieces of the reading pages. The type stays plain and the ornament stays fainter than it. */
-#guide-panel {
+#guide-panel, [data-screen="profile"], [data-screen="openings"] {
   --guide-section-size: 22px;
   --guide-name-size: 18px;
   --guide-value-size: 20px;
@@ -51,6 +51,8 @@
   --guide-corner: 14px;
   --guide-corner-shape: scoop;
   --guide-bar: color-mix(in srgb, var(--accent) 34%, var(--night));
+  --guide-band: color-mix(in srgb, var(--accent) 19%, var(--night));
+  --guide-line: color-mix(in srgb, var(--accent) 20%, var(--night));
   --guide-glass: color-mix(in srgb, var(--accent) 6%, var(--night));
   --guide-glass-lit: color-mix(in srgb, var(--accent) 13%, var(--night));
   --guide-cartouche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='44'%3E%3Cpath fill='%23000' fill-opacity='.1' d='M32 5H19Q13 5 13 11 13 18 1 22 13 26 13 33 13 39 19 39H32Z'/%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath stroke-opacity='.8' d='M32 5H19Q13 5 13 11 13 18 1 22 13 26 13 33 13 39 19 39H32'/%3E%3Cpath stroke-width='.7' stroke-opacity='.4' d='M32 8.5H20.500Q16.500 8.5 16.500 12.500 16.500 19 9 22 16.500 25 16.500 31.500 16.500 35.500 20.500 35.500H32'/%3E%3C/g%3E%3Cpath fill='%23000' fill-opacity='.8' d='M13 1.500 14.200 4.300 17 5.500 14.200 6.700 13 9.500 11.800 6.700 9 5.500 11.800 4.300ZM13 34.500 14.200 37.300 17 38.500 14.200 39.700 13 42.500 11.800 39.700 9 38.500 11.800 37.300Z'/%3E%3C/svg%3E") left / 32px 44px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='44'%3E%3Cg transform='matrix(-1 0 0 1 32 0)'%3E%3Cpath fill='%23000' fill-opacity='.1' d='M32 5H19Q13 5 13 11 13 18 1 22 13 26 13 33 13 39 19 39H32Z'/%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath stroke-opacity='.8' d='M32 5H19Q13 5 13 11 13 18 1 22 13 26 13 33 13 39 19 39H32'/%3E%3Cpath stroke-width='.7' stroke-opacity='.4' d='M32 8.5H20.500Q16.500 8.5 16.500 12.500 16.500 19 9 22 16.500 25 16.500 31.500 16.500 35.500 20.500 35.500H32'/%3E%3C/g%3E%3Cpath fill='%23000' fill-opacity='.8' d='M13 1.500 14.200 4.300 17 5.500 14.200 6.700 13 9.500 11.800 6.700 9 5.500 11.800 4.300ZM13 34.500 14.200 37.300 17 38.500 14.200 39.700 13 42.500 11.800 39.700 9 38.500 11.800 37.300Z'/%3E%3C/g%3E%3C/svg%3E") right / 32px 44px no-repeat, linear-gradient(#0000 4.5px, rgb(0 0 0 / .8) 4.5px 5.5px, rgb(0 0 0 / .1) 5.5px 8.1px, rgb(0 0 0 / .45) 8.1px 8.9px, rgb(0 0 0 / .1) 8.9px 35.1px, rgb(0 0 0 / .45) 35.1px 35.9px, rgb(0 0 0 / .1) 35.9px 38.5px, rgb(0 0 0 / .8) 38.5px 39.5px, #0000 39.5px) center / calc(100% - 64px) 44px no-repeat;
@@ -152,8 +154,7 @@
   overflow-wrap: anywhere;
 }
 
-#guide-body :is(.isolde-guide-section, .source-group) p + p,
-#guide-body .isolde-guide-list:not(.play-suggestions) li + li {
+#guide-body :is(.isolde-guide-section, .source-group) p + p {
   margin-block-start: round(nearest, .75em, 2px);
 }
 
@@ -164,7 +165,7 @@
 
 #guide-body .play-suggestions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
   gap: .75rem;
   padding: 0;
   list-style: none;
@@ -203,7 +204,7 @@
 #guide-body .play-card-toggle:focus-visible { outline-offset: -4px; }
 #guide-body .play-suggestions > li > p {
   padding: 0 0 16px;
-  color: var(--play-card-copy-color, var(--muted));
+  color: var(--play-card-copy-color, color-mix(in srgb, var(--ink) 78%, var(--muted)));
   font-size: var(--guide-note-size);
   line-height: 1.7;
 }
@@ -378,7 +379,7 @@
   background: linear-gradient(to right, var(--accent), transparent) left bottom / 0 1px no-repeat;
   transition: background-size .3s ease-out, color .3s ease-out;
 }
-#guide-body li > strong + div { margin-block-start: 6px; color: var(--ink); font-size: var(--guide-text-size); line-height: 1.7; text-wrap: pretty; }
+#guide-body li > strong + div { margin-block-start: 8px; color: var(--ink); font-size: var(--guide-text-size); line-height: 1.75; text-wrap: pretty; }
 #guide-body strong .isolde-guide-whole { white-space: nowrap; }
 #guide-body :is(p, .guide-lead, .isolde-guide-code, .memory-text, .isolde-guide-copy-button) + :is(.guide-window, .guide-columns, .guide-leaf) { margin-block-start: 28px; }
 #guide-body :is(.guide-window, .guide-columns, .guide-values) + :is(p, a) { margin-block-start: 24px; }
@@ -397,6 +398,36 @@
 }
 #guide-body :is(.guide-window, .isolde-guide-pairs)::before { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); border-radius: var(--guide-corner); corner-shape: var(--guide-corner-shape); pointer-events: none; }
 
+/* Every list that sorts things by name is one outlined sheet: an edge around it, a rule between its entries.
+   The filled frame above stays for the one group that decides most. */
+#guide-body :is(.guide-columns, .isolde-guide-entries, .isolde-guide-list:not(.play-suggestions), .guide-glossary, :not(.guide-leaf) > .guide-values, .play-suggestions > li) {
+  overflow: clip;
+  border: 1px solid var(--guide-bar);
+  border-radius: var(--guide-corner);
+  corner-shape: var(--guide-corner-shape);
+}
+#guide-body :is(.guide-columns, .isolde-guide-entries, .isolde-guide-list:not(.play-suggestions), .guide-glossary, :not(.guide-leaf) > .guide-values) > * {
+  box-shadow: 1px 0 var(--guide-line), 0 1px var(--guide-line);
+}
+/* An entry opens with its name on a lit band behind the ornament; its sentence stands one step in. */
+#guide-body .guide-columns > :not(:has(> strong)) { padding: 24px; }
+#guide-body :is(.guide-columns, .isolde-guide-entries) > li > strong,
+#guide-body .guide-glossary dt {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 11px 20px 11px 48px;
+  background: linear-gradient(to right, var(--guide-band), var(--guide-glass));
+  border-block-end: 1px solid var(--guide-line);
+}
+#guide-body :is(.guide-columns, .isolde-guide-entries, .isolde-guide-pairs) > li > strong::before,
+#guide-body .isolde-guide-list:not(.play-suggestions) > li::before,
+#guide-body .guide-glossary dt::before { content: ""; position: absolute; inset-block-start: calc(50% - 9px); inset-inline-start: 18px; inline-size: 18px; block-size: 18px; background: var(--accent); mask: var(--guide-bud); }
+#guide-body .isolde-guide-list:not(.play-suggestions) > li { position: relative; margin: 0; padding: 14px 20px 14px 48px; }
+#guide-body .isolde-guide-list:not(.play-suggestions) > li::before { inset-block-start: calc(14px + .5lh - 9px); }
+#guide-body :is(.guide-columns, .isolde-guide-entries) > li > strong + div,
+#guide-body .guide-glossary dd { margin: 0; padding: 16px 20px 22px 48px; }
+
 /* A setting reads like a line of the book: a coloured name, then its value. */
 #guide-body :is(.is-values, .guide-values, .guide-contents) dt { color: var(--accent); font: 400 var(--guide-text-size)/1.5 "KookminUniversitySunggokSerif", var(--body); }
 #guide-body :is(.is-values, .guide-values, .guide-contents) dd { color: var(--ink); font: 400 var(--guide-text-size)/1.5 var(--body); }
@@ -411,21 +442,25 @@
 #guide-body .is-values:has(> :not(.is-main))::after { content: ""; grid-column: 1 / -1; grid-row: 2; block-size: 1px; background: linear-gradient(to right, transparent, var(--guide-bar) 12% 88%, transparent); }
 
 #guide-body .guide-values { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+#guide-body :not(.guide-leaf) > .guide-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; }
+#guide-body :not(.guide-leaf) > .guide-values > div { gap: 0; padding: 0; align-items: stretch; }
+#guide-body :not(.guide-leaf) > .guide-values > div > dt { padding: 12px 20px; background: var(--guide-band); border-inline-end: 1px solid var(--guide-line); box-shadow: 0 -1px var(--guide-line); }
+#guide-body :not(.guide-leaf) > .guide-values > div > dt::after { content: none; }
+#guide-body :not(.guide-leaf) > .guide-values > div > dd { padding: 12px 20px; }
 #guide-body .guide-values > div { display: flex; align-items: baseline; gap: 10px; }
 #guide-body .guide-values > div > dt { display: flex; flex: none; align-items: center; gap: 10px; }
 #guide-body .guide-values > div > dt::after { content: ""; inline-size: 1.25em; block-size: 1px; background: var(--guide-bar); }
 
 /* A table of contents: name, dotted leader, value. */
 #guide-body .guide-contents { display: grid; gap: 12px; }
-#guide-body .guide-contents > div { display: flex; align-items: baseline; gap: 10px; }
+#guide-body .guide-contents > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 #guide-body .guide-contents > div::before { content: ""; order: 1; flex: 1 1 16px; min-inline-size: 16px; border-block-end: 1px dotted color-mix(in srgb, var(--accent) 50%, transparent); translate: 0 -.25em; }
 #guide-body .guide-contents dt { flex: none; }
-#guide-body .guide-contents dd { order: 2; text-align: end; }
+#guide-body .guide-contents dd { order: 2; margin-inline-start: auto; text-align: end; white-space: nowrap; }
+#guide-body .guide-contents dd > small { display: block; }
 
 /* Two answers to one question, a rule between them. */
 #guide-body .guide-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-#guide-body .guide-columns > li { padding-inline-end: 28px; }
-#guide-body .guide-columns > li + li { padding-inline: 28px 0; border-inline-start: 1px solid var(--guide-bar); }
 #guide-body .guide-columns > li > p { font-size: var(--guide-text-size); line-height: 1.7; }
 #guide-body .isolde-guide-code::after { content: ""; display: block; position: sticky; inset-block-end: calc(-1 * var(--code-pad)); block-size: calc(var(--code-pad) * 1.6); margin-block: calc(var(--code-pad) * -.6) calc(-1 * var(--code-pad)); background: linear-gradient(transparent, var(--night)); pointer-events: none; opacity: 0; animation: guide-code-more linear both; animation-timeline: scroll(nearest); }
 @keyframes guide-code-more { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
@@ -457,7 +492,9 @@
 
 /* Tiers: the name on the left, the models to alternate on its line. */
 #guide-body .isolde-guide-pairs { display: grid; gap: 24px; }
-#guide-body .isolde-guide-pairs > li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 20px; align-items: baseline; }
+#guide-body .isolde-guide-pairs > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 20px; align-items: baseline; }
+#guide-body .isolde-guide-pairs > li > strong { position: relative; padding-inline-start: 28px; }
+#guide-body .isolde-guide-pairs > li > strong::before { inset-inline-start: 0; }
 #guide-body .isolde-guide-pairs > li + li { padding-block-start: 24px; background: linear-gradient(to right, var(--guide-bar), transparent) top / 100% 1px no-repeat; }
 #guide-body .isolde-guide-pairs > li > strong + div { margin: 0; }
 #guide-body .isolde-model-flow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
@@ -467,68 +504,58 @@
 #guide-body .isolde-guide-section :is(.isolde-model-separate, .isolde-model-detail) { margin-block-start: 6px; color: var(--muted); font-size: var(--guide-note-size); }
 
 /* Names with a sentence below, open on the panel. */
-#guide-body .isolde-guide-entries { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
+#guide-body .isolde-guide-entries { display: grid; margin: 0; padding: 0; list-style: none; }
 #guide-body .isolde-guide-entries > li:is(:active, :focus-within) > strong { background-size: 100% 1px; color: var(--ink); }
 @media (hover: hover) {
   #guide-body .isolde-guide-entries > li:hover > strong { background-size: 100% 1px; color: var(--ink); }
 }
-#guide-body .isolde-guide-entries.is-thread { gap: 0; }
-#guide-body .is-thread > li { position: relative; padding: 0 0 26px 30px; }
-#guide-body .is-thread > :last-child { padding-block-end: 0; }
-#guide-body .is-thread > li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 4px; inline-size: 18px; block-size: 18px; background: var(--accent); mask: var(--guide-bud); }
-#guide-body .is-thread > :not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 8.5px; inset-block: 28px 2px; inline-size: 1px; background: linear-gradient(var(--guide-bar), transparent); }
-#guide-body .is-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
-/* The model with several versions sits between two rules, its name beside them. */
-#guide-body .is-versions { margin-block: 32px; padding-block: 28px; background: linear-gradient(to right, transparent, var(--guide-bar) 12% 88%, transparent) top / 100% 1px no-repeat, linear-gradient(to right, transparent, var(--guide-bar) 12% 88%, transparent) bottom / 100% 1px no-repeat; }
-#guide-body .is-versions > li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 24px; }
-#guide-body .is-versions > li > strong + div { display: grid; gap: 14px; margin: 0; }
+#guide-body .is-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The model with several versions takes the full width and keeps them one step in. */
+#guide-body .is-columns > :is(.is-versions, .is-versions + :last-child, :nth-child(odd):has(+ .is-versions), :last-child:nth-child(odd):not(.is-versions ~ *)) { grid-column: 1 / -1; }
+#guide-body .is-versions > strong + div { display: grid; gap: 14px; }
+#guide-body .guide-version { padding-inline-start: 16px; border-inline-start: 2px solid var(--guide-bar); }
 #guide-body .guide-version { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
 #guide-body .guide-version > strong { color: var(--ink); font: 400 var(--guide-text-size)/1.7 "KookminUniversitySunggokSerif", var(--body); }
-#guide-body .is-commands > li > strong { background-size: 68% 1px; padding-block-end: 2px; }
 #guide-body .is-commands code { font: inherit; }
-#guide-body .is-commands.is-path { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
-#guide-body .is-path > li { position: relative; padding: 34px 24px 0 0; }
-#guide-body .is-path > li::before { content: ""; position: absolute; inset: 0 auto auto 0; inline-size: 20px; block-size: 20px; background: var(--accent); mask: var(--guide-bud); }
-#guide-body .is-path > li::after { content: ""; position: absolute; inset: 9.5px 6px auto 26px; block-size: 1px; background: var(--guide-bar); }
-#guide-body .is-path > :last-child::after { background: linear-gradient(to right, var(--guide-bar), transparent); }
-#guide-body .is-commands.is-lines { gap: 16px; }
-#guide-body .is-lines > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 20px; align-items: baseline; }
-#guide-body .is-lines > li + li { padding-block-start: 16px; background: linear-gradient(to right, var(--guide-bar), transparent) top / 100% 1px no-repeat; }
-#guide-body .is-lines > li > strong + div { margin: 0; }
-#guide-body .is-commands.is-leaf { padding: 4px 0 4px 24px; border-inline-start: 3px solid var(--accent); }
+#guide-body .is-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* The open mark follows the title, so every title starts at the same line. */
 #guide-body .memory-text > summary { list-style: none; }
 #guide-body .memory-text > summary::-webkit-details-marker { display: none; }
 #guide-body .memory-text > summary::after { content: ""; display: inline-block; inline-size: 8px; block-size: 10px; margin-inline-start: 12px; vertical-align: .1em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 #guide-body .memory-text[open] > summary::after { rotate: 90deg; }
-/* Fields of the status window, gathered by what they describe; a rule parts the groups. */
-#guide-body .guide-glossary { columns: 2; column-gap: 48px; }
-#guide-body .guide-glossary + .guide-glossary { margin-block-start: 28px; padding-block-start: 28px; background: linear-gradient(to right, transparent, var(--guide-bar) 12% 88%, transparent) top / 100% 1px no-repeat; }
-#guide-body .guide-glossary > div { break-inside: avoid; padding-block-end: 18px; }
-#guide-body .guide-glossary dd { margin-block-start: 2px; font-size: var(--guide-text-size); line-height: 1.6; }
+/* Fields of the status window, gathered by what they describe; each group on its own sheet. */
+#guide-body .guide-glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#guide-body .guide-glossary > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+#guide-body .guide-glossary + .guide-glossary { margin-block-start: 24px; }
+#guide-body .guide-glossary dd { font-size: var(--guide-text-size); line-height: 1.7; }
+
+/* A suggested scene is one card: picture, title, rule, sentence. */
+#guide-body .play-suggestions > li { display: grid; grid-template-rows: auto auto 1fr; }
+#guide-body .play-suggestions .play-card-title { background: linear-gradient(to right, var(--guide-band), var(--guide-glass)); border-block: 1px solid var(--guide-line); }
+#guide-body .play-suggestions .play-card-toggle { padding: 12px 18px; }
+#site-content #guide-body .play-suggestions > li > p { margin: 0; padding: 16px 18px 22px; }
 
 @container (max-width: 580px) {
   #guide-body :is(.guide-window, .isolde-guide-pairs) { padding: 24px 22px; }
-  #guide-body :is(.isolde-guide-pairs > li, .is-versions > li, .is-lines > li) { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
-  #guide-body :is(.is-columns, .guide-columns) { grid-template-columns: minmax(0, 1fr); }
-  #guide-body .guide-columns > li { padding: 0; }
-  #guide-body .guide-columns > li + li { margin-block-start: 20px; padding: 20px 0 0; border: 0; background: linear-gradient(to right, var(--guide-bar), transparent) top / 100% 1px no-repeat; }
+  #guide-body .isolde-guide-pairs > li { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  #guide-body .isolde-guide-pairs > li > strong + div { padding-inline-start: 28px; }
+  #guide-body :is(.is-columns, .is-path, .guide-columns, .guide-glossary) { grid-template-columns: minmax(0, 1fr); }
+  #guide-body .guide-columns > :not(:has(> strong)) { padding: 20px 16px; }
+  #guide-body :is(.guide-columns, .isolde-guide-entries) > li > strong, #guide-body .guide-glossary dt { padding-inline: 44px 16px; }
+  #guide-body :is(.guide-columns, .isolde-guide-entries, .isolde-guide-pairs) > li > strong::before, #guide-body .guide-glossary dt::before { inset-inline-start: 16px; }
+  #guide-body .isolde-guide-pairs > li > strong::before { inset-inline-start: 0; }
+  #guide-body :is(.guide-columns, .isolde-guide-entries) > li > strong + div, #guide-body .guide-glossary dd { padding: 14px 16px 20px 44px; }
+  #guide-body .play-suggestions { gap: 20px; }
+  #guide-body :not(.guide-leaf) > .guide-values { grid-template-columns: minmax(0, 1fr); }
+  #guide-body :not(.guide-leaf) > .guide-values > div > dt { flex: 0 0 46%; box-sizing: border-box; }
   #guide-body .is-values > :not(.is-main), #guide-body .is-values:has(> .is-main:nth-child(3)) > .is-main { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 0; border: 0; }
   #guide-body .guide-window.is-values { row-gap: 14px; }
   #guide-body .is-values > .is-main:nth-child(2):has(+ :not(.is-main)) { padding-inline-start: 14px; }
-  #guide-body .guide-contents > div { gap: 6px; }
-  #guide-body .guide-contents dd > small { display: block; }
+  #guide-body .guide-contents > div { column-gap: 6px; }
   #guide-body .isolde-model-chip { flex: 1 1 100%; }
-  #guide-body .is-versions > li > strong + div { margin-block-start: 6px; }
-  #guide-body .is-commands.is-path { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
-  #guide-body .is-path > li { padding: 0 0 0 32px; }
-  #guide-body .is-path > li::before { inset-block-start: 4px; }
-  #guide-body .is-path > li::after { inset: 28px auto -22px 9.5px; block-size: auto; inline-size: 1px; }
-  #guide-body .is-path > :last-child::after { content: none; }
   #guide-body .guide-steps > li { padding-inline-start: min(var(--from), calc(100% - 15rem)); }
-  #guide-body .guide-glossary { columns: 1; }
-  #guide-body :is(.guide-leaf, .is-commands.is-leaf) { padding-inline-start: 18px; }
+  #guide-body .guide-leaf { padding-inline-start: 18px; }
 }
 @container (max-width: 400px) {
   #guide-body .guide-version { grid-template-columns: minmax(0, 1fr); }
@@ -544,8 +571,6 @@
 
 #guide-body .isolde-guide-external-row:focus-visible { outline: 2px solid #cfd8ff; outline-offset: 2px; }
 #guide-body .isolde-guide-list:not(.play-suggestions) { list-style: none; padding-inline-start: 0; }
-#guide-body .isolde-guide-list:not(.play-suggestions) > li { position: relative; padding: 0 0 0 20px; }
-#guide-body .isolde-guide-list:not(.play-suggestions) > li::before { content: ""; position: absolute; inset-inline-start: 2px; inset-block-start: calc(.5lh - 2.5px); inline-size: 5px; block-size: 5px; border: 1px solid var(--accent); rotate: 45deg; box-sizing: border-box; opacity: .7; }
 
 #guide-body > :nth-child(1 of :not([hidden])),
 #guide-body > .isolde-guide-platform-panel > :nth-child(1 of :not([hidden])),

@@ -141,11 +141,10 @@ Fill this template in Korean; output only these three lines:
     return pane;
   }
 
-  /* Models read as names with a sentence; the one with several versions lists them beside its name. */
+  /* Models share one sheet; the one with several versions takes its full width. */
   function modelList(target, items, middle) {
-    entryList(target, items.slice(0, middle), 'is-columns');
-    entryList(target, [items[middle]], 'is-versions');
-    if (items.length > middle + 1) entryList(target, items.slice(middle + 1), 'is-columns');
+    items[middle]?.classList.add('is-versions');
+    entryList(target, items, 'is-columns');
   }
 
   function modelEntries(target, entries, guideParagraphs, nody = false) {
@@ -208,8 +207,8 @@ Fill this template in Korean; output only these three lines:
     return aside;
   }
 
-  /* Time runs on as a path, short pairs read as lines, the rest stand in two columns, cheats keep apart. */
-  const commandForms = ['is-path', 'is-columns', 'is-lines', 'is-columns', 'is-lines', 'is-leaf'];
+  /* Time runs across in three, short pairs read as lines, the rest stand in two columns. */
+  const commandForms = ['is-path', 'is-columns', 'is-lines', 'is-columns', 'is-lines', 'is-lines'];
   function commandList(target, group, guideParagraphs, order) {
     const items = group.lines.map(line => {
       const [name, copy] = splitRow(line, ' | ');
