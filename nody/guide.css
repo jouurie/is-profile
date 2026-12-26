@@ -50,7 +50,7 @@
 #guide-body .isolde-guide-tags > div { min-width:0; max-width:100%; overflow:visible; }
 #guide-body .isolde-guide-tags dt { flex-shrink:0; }
 #guide-body .isolde-guide-tags dd { overflow-wrap:anywhere; }
-#site-content #guide-body a.guide-reference { padding-block:2px; }
+#site-content #guide-body :is(a,label).guide-reference { padding-block:2px; }
 #guide-body .isolde-guide-code { white-space:pre-wrap; overflow:visible; overflow-wrap:anywhere; max-height:none; user-select:text; }
 #guide-body .is-guide-url { display:block; margin-top:10px; color:var(--muted); font-size:var(--guide-note-size); word-break:break-all; user-select:all; }
 #guide-body p:has(.is-guide-url) { margin-top:20px; }
@@ -76,3 +76,31 @@
   #site-content #is-guide #guide-tabs .is-side-tab { font-size:13px;  }
 }
 
+
+#guide-body label.guide-reference {
+  display:inline-flex;
+  align-items:center;
+  background:linear-gradient(to right,rgb(170 184 255/.12),rgb(170 184 255/.7) 22%,rgb(170 184 255/.7) 60%,transparent) left 0 bottom 0/100% 1px no-repeat;
+  border:0;
+  color:rgb(170 184 255);
+  text-decoration:none;
+  box-shadow:none;
+  vertical-align:middle;
+}
+#guide-body label.guide-reference::before {
+  content:"";
+  flex:none;
+  inline-size:10px;
+  block-size:10px;
+  background:rgb(170 184 255);
+  mask:var(--guide-bud);
+}
+#guide-body label.guide-reference:is(:hover,:focus-visible) { color:rgb(245 245 250); }
+#guide-body label.guide-reference:not(p *,li *,dd *,blockquote *) { min-inline-size:40px; min-block-size:40px; }
+#guide-body label.guide-reference:is(p *,li *,dd *,blockquote *) {
+  font-size:var(--guide-control-size);
+  line-height:1.25;
+  vertical-align:.20em;
+  padding:3px 4px 5px 2px;
+  gap:5px;
+}

@@ -231,3 +231,37 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
   .is-nody-bookmarks > .section-nav-current,.is-nody-bookmarks > .section-nav-link:last-child svg { display:none; }
 }
 
+
+.isolde-nody .is-nody-bookmark-focus {
+  position: absolute;
+  inset: auto;
+  inline-size: 1px;
+  block-size: 1px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+  scroll-margin-block: calc(3.5rem - 50dvh) calc(50dvh - 3.5rem);
+}
+#site-content :is(#world-terms-list, #guide-tabs, #people-list) { anchor-name: --is-bookmark-menu; anchor-scope: --is-bookmark-menu; }
+#site-content meter.is-nody-bookmark-focus { position: fixed; position-anchor: --is-bookmark-menu; inset-block-start: anchor(top); inset-inline-start: anchor(left); }
+#is-home > .is-nody-bookmark-focus { inset-block-start: 0; inset-inline-start: 0; }
+:is(html, .is-nody-scroll):has(.is-nody-bookmark-focus:focus) { overflow-anchor: none; }
+.isolde-nody label:is(.section-nav-link, .entry-related, .guide-reference) { cursor: pointer; }
+#site-content.isolde-nody label:is(.entry-related, .guide-reference)[for^="read-jump-"] { display: none; }
+
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-1) label[for="open-jump-is-guide-topic-1"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-3) label[for="open-jump-is-guide-topic-3"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-4) label[for="open-jump-is-guide-topic-4"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-6) label[for="open-jump-is-guide-topic-6"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-7) label[for="open-jump-is-guide-topic-7"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-person-0) label[for="open-jump-is-person-0"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-term-10) label[for="open-jump-is-term-10"] { display: none; }
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-1) label.guide-reference[for="read-jump-is-guide-topic-1"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-3) label.guide-reference[for="read-jump-is-guide-topic-3"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-4) label.guide-reference[for="read-jump-is-guide-topic-4"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-6) label.guide-reference[for="read-jump-is-guide-topic-6"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-7) label.guide-reference[for="read-jump-is-guide-topic-7"] { display: inline-flex; }
+.isolde-nody:has(details[open] > summary > #open-jump-is-person-0) label.entry-related[for="read-jump-is-person-0"],
+.isolde-nody:has(details[open] > summary > #open-jump-is-term-10) label.entry-related[for="read-jump-is-term-10"] { display: inline-block; }
