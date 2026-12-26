@@ -112,11 +112,6 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
 #site-content #is-profile .is-role-profile-body .source-group h4 { margin:0 0 8px; font-size:var(--is-type-body); color:var(--accent); }
 #site-content #is-profile #profile-body .profile-fact { gap:8px; }
 #site-content #is-profile #profile-body .profile-fact h4 { margin:0; }
-#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation { padding: 0; border: 0; background: transparent; }
-#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation::before,
-#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation::after,
-#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation > h4::before,
-#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation > p::after { content: none; }
 #site-content #is-profile #profile-body .profile-fact--items p { flex-wrap:wrap; row-gap:8px; }
 #site-content #is-profile #profile-body .profile-fact--identity p { flex-wrap:wrap; }
 #site-content #is-profile #profile-body .profile-name-kr { font-size:clamp(24px,3vw,34px); }
@@ -267,7 +262,7 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
   padding: 0;
   clip-path: inset(50%);
   pointer-events: none;
-  scroll-margin-block: 0 max(0px, calc(100svh - 97px));
+  scroll-margin-block: 0 max(0px, calc(100svh - 117px));
 }
 #site-content :is(#world-terms-list, #guide-tabs, #people-list) { anchor-name: --is-bookmark-menu; anchor-scope: --is-bookmark-menu; }
 #site-content meter.is-nody-bookmark-focus { position: fixed; position-anchor: --is-bookmark-menu; inset-block-start: anchor(top); inset-inline-start: anchor(left); }
