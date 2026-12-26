@@ -423,6 +423,7 @@
 #guide-body :is(.guide-columns, .isolde-guide-entries, .isolde-guide-pairs) > li > strong::before,
 #guide-body .isolde-guide-list:not(.play-suggestions) > li::before,
 #guide-body .is-values dt::before,
+#guide-body .guide-contents dt::before,
 #guide-body .guide-step-head > strong::before,
 #guide-body .guide-glossary dt::before { content: ""; position: absolute; inset-block-start: calc(50% - 9px); inset-inline-start: 18px; inline-size: 18px; block-size: 18px; background: var(--accent); mask: var(--guide-bud); }
 #guide-body .isolde-guide-list:not(.play-suggestions) > li { position: relative; margin: 0; padding: 14px 20px 14px 48px; }
@@ -455,8 +456,9 @@
 /* A table of contents: name, dotted leader, value. */
 #guide-body .guide-contents { display: grid; gap: 12px; }
 #guide-body .guide-contents > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
-#guide-body .guide-contents > div::before { content: ""; order: 1; flex: 1 1 16px; min-inline-size: 16px; border-block-end: 1px dotted color-mix(in srgb, var(--accent) 50%, transparent); translate: 0 -.25em; }
-#guide-body .guide-contents dt { flex: none; }
+#guide-body .guide-contents > div::before { content: ""; order: 1; flex: 1 1 8px; min-inline-size: 8px; border-block-end: 1px dotted color-mix(in srgb, var(--accent) 50%, transparent); translate: 0 -.25em; }
+#guide-body .guide-contents dt { position: relative; flex: none; padding-inline-start: 22px; }
+#guide-body .guide-contents dt::before { inset-block-start: calc(50% - 7px); inset-inline-start: 0; inline-size: 14px; block-size: 14px; }
 #guide-body .guide-contents dd { order: 2; margin-inline-start: auto; text-align: end; white-space: nowrap; }
 #guide-body .guide-contents dd > small { display: block; }
 
