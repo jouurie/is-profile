@@ -252,6 +252,54 @@ h1:focus { outline: none; }
   color: var(--accent);
 }
 
+/* One-line section menu: the rail slides, the arrows and the way back to the top stay put. */
+.section-strip { display: none; }
+.strip-rail { scrollbar-width: none; overscroll-behavior-x: contain; }
+.strip-rail::-webkit-scrollbar { display: none; }
+@media (max-width: 48rem) {
+  #site-footer > .section-nav { display: none; }
+  .section-strip {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 32px 44px;
+    align-items: stretch;
+    font: 400 .8125rem/1.35 var(--korean);
+    word-break: keep-all;
+  }
+  .strip-rail { display: flex; overflow-x: auto; }
+  .strip-rail a {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-block-size: 44px;
+    min-inline-size: 40px;
+    padding-inline: 9px;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .strip-rail a[aria-current] { color: var(--accent); box-shadow: inset 0 1px var(--accent); }
+  .section-strip button {
+    display: grid;
+    place-items: center;
+    min-block-size: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+  }
+  .section-strip button:disabled { opacity: .28; }
+  .section-strip svg { inline-size: 1.125rem; block-size: 1.125rem; }
+  .strip-back svg { transform: scaleX(-1); }
+  .strip-top { border-inline-start: 1px solid var(--rule); }
+  .strip-top svg { transform: rotate(-90deg); }
+
+  /* The title row leaves with the page, so only the menu line keeps its place. */
+  .site-header { position: absolute; inset: 0 0 auto; transition: transform .18s ease-out, visibility .18s; }
+  #site-content { grid-row: 1 / 3; padding-block-start: var(--header-room, 76px); }
+  body[data-reading] > .site-header { transform: translateY(-100%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
+
 @media (max-width: 36rem) {
 }
 

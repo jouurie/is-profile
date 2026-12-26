@@ -1122,6 +1122,51 @@
     region.addEventListener('focusin', warmDestination);
   }
 
+  // Phone: every section on one line, with the way back to the top always at the end of it.
+  const strip = footer.querySelector('.section-strip');
+  const rail = strip.querySelector('.strip-rail');
+  const [stripBack, stripOn] = [strip.querySelector('.strip-back'), strip.querySelector('.strip-on')];
+  const glide = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  rail.append(...sectionLinks.map(link => {
+    const item = document.createElement('a');
+    item.href = link.hash;
+    item.textContent = link.textContent.trim();
+    return item;
+  }));
+  function syncStrip() {
+    stripBack.disabled = rail.scrollLeft < 2;
+    stripOn.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 2;
+  }
+  function pageScrollers() {
+    return [content, ...content.querySelectorAll('*')].filter(node => node.scrollTop > 0 && node.clientHeight > content.clientHeight * .4);
+  }
+  function syncReading() {
+    document.body.toggleAttribute('data-reading', content.scrollTop > 24);
+  }
+  rail.addEventListener('scroll', syncStrip, { passive: true });
+  stripBack.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * .8, behavior: glide() }));
+  stripOn.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * .8, behavior: glide() }));
+  strip.querySelector('.strip-top').addEventListener('click', () => {
+    for (const node of pageScrollers()) node.scrollTo({ top: 0, behavior: glide() });
+  });
+  let readingFrame = 0;
+  content.addEventListener('scroll', () => {
+    readingFrame ||= requestAnimationFrame(() => { readingFrame = 0; syncReading(); });
+  }, { passive: true, capture: true });
+  new ResizeObserver(() => {
+    root.style.setProperty('--header-room', `${header.offsetHeight}px`);
+    syncStrip();
+  }).observe(header);
+  function showStrip(view) {
+    for (const item of rail.children) {
+      const here = item.hash === '#' + view;
+      item.toggleAttribute('aria-current', here);
+      if (here) item.setAttribute('aria-current', 'page');
+      if (here) rail.scrollTo({ left: item.offsetLeft - rail.offsetLeft - (rail.clientWidth - item.offsetWidth) / 2 });
+    }
+    syncStrip();
+  }
+
   function showSectionNavigation(view) {
     const index = sectionLinks.findIndex(link => link.hash === '#' + view);
     currentSection.textContent = sectionLinks[index].textContent.trim();
@@ -1130,6 +1175,7 @@
     if (index > 0) prioritizeSection(sectionLinks[index - 1].hash.slice(1));
     if (index + 1 < sectionLinks.length) prioritizeSection(sectionLinks[index + 1].hash.slice(1));
     footer.hidden = false;
+    showStrip(view);
   }
 
   function readyWorldArt() {

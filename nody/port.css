@@ -12,7 +12,7 @@ body #site-content.isolde-nody {
 }
 #site-content.isolde-nody::before {
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(90deg,transparent,var(--night) 80%),url("https://cdn.imgchest.com/files/f0aee37170b8.webp") left top / auto 100vh repeat-y;
+  background:linear-gradient(90deg,transparent,var(--night) 80%),url("https://nody.mayoube.co.kr/uploads/2026/12/9241deae-b3ed-4592-991e-da585d8ae93e.webp") left top / auto 100vh repeat-y;
   opacity:.17; filter:blur(12px);
 }
 #site-content.isolde-nody > .frame { inset:var(--edge); grid-row:auto; z-index:2; }
@@ -231,16 +231,30 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
 #site-content #track-list li { display:grid; grid-template-columns:2em 1fr; gap:8px; align-items:baseline; padding:10px 0; margin:0; border:0; counter-increment:song; color:var(--muted); font:400 var(--is-type-body)/1.5 "Noto Serif JP",serif; }
 #site-content #track-list li::before { content:counter(song,decimal-leading-zero) "."; color:var(--accent); font:600 var(--is-type-label)/1.4 var(--serif); text-align:end; }
 #site-content #track-list .is-track-title { min-width:0; overflow-wrap:anywhere; }
-.is-nody-footer { position:relative; z-index:1; background:var(--night); }
+/* One-line section menu held at the foot of the reading area. Labels move focus; the rail has a hidden stop at each end. */
+.is-nody-footer { position:sticky; inset-block-end:0; z-index:1; background:var(--night); border-block-start:1px solid var(--rule); }
+.is-nody-scroll:has(.is-zoom[open]) + .is-nody-footer { visibility:hidden; }
 .is-nody-footer .is-nody-bookmarks { display:grid; grid-template-columns:repeat(4,1fr) auto repeat(4,1fr); gap:0; width:min(948px,100% - 24px); margin:auto; }
-.is-nody-bookmarks > .section-nav-link { grid-row:auto; grid-column:auto; justify-content:center; padding:8px 0; text-align:center; }
-.is-nody-bookmarks > .section-nav-link:first-child svg { transform:scaleX(-1); }
-.is-nody-bookmarks > .section-nav-current { grid-column:5; padding-inline:8px; }
+.is-nody-rail { display:contents; }
+.is-nody-rail > button,.is-nody-step,.is-nody-top { display:none; }
+.is-nody-rail > .section-nav-link { grid-row:auto; grid-column:auto; justify-content:center; padding:8px 0; text-align:center; }
+.is-nody-rail > .section-nav-link:nth-of-type(1) svg { transform:scaleX(-1); }
+.is-nody-rail > .section-nav-current { grid-column:5; padding-inline:8px; }
 @media(max-width:768px) {
   #site-content #is-music #track-list { grid-template-columns:100%; grid-auto-flow:row; grid-template-rows:none; }
-  .is-nody-footer .is-nody-bookmarks { grid-template-columns:repeat(3,minmax(0,1fr)) minmax(92px,1.2fr); }
-  .is-nody-bookmarks > .section-nav-current,.is-nody-bookmarks > .section-nav-link:last-child svg { display:none; }
+  .is-nody-footer .is-nody-bookmarks { grid-template-columns:32px minmax(0,1fr) 32px 44px; width:100%; margin:0; font:400 .8125rem/1.35 var(--korean); word-break:keep-all; }
+  .is-nody-rail { display:flex; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:smooth; scrollbar-width:none; }
+  .is-nody-rail::-webkit-scrollbar { display:none; }
+  .is-nody-rail > button { display:block; flex:none; width:1px; height:44px; margin:0; border:0; padding:0; background:none; opacity:0; outline:0; pointer-events:none; }
+  .is-nody-rail > .section-nav-link { flex:none; min-height:44px; min-width:40px; padding:0 9px; white-space:nowrap; }
+  .is-nody-rail > .section-nav-current,.is-nody-rail > .section-nav-link svg { display:none; }
+  .is-nody-step,.is-nody-top { display:grid; place-items:center; min-height:44px; color:var(--accent); cursor:pointer; }
+  .is-nody-step svg,.is-nody-top svg { width:1.125rem; height:1.125rem; }
+  .is-nody-step:first-child svg { transform:scaleX(-1); }
+  .is-nody-top { border-inline-start:1px solid var(--rule); }
+  .is-nody-top svg { transform:rotate(-90deg); }
 }
+@media(prefers-reduced-motion:reduce) { .is-nody-rail { scroll-behavior:auto; } }
 
 
 .isolde-nody .is-nody-bookmark-focus {
@@ -253,7 +267,7 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
   padding: 0;
   clip-path: inset(50%);
   pointer-events: none;
-  scroll-margin-block: calc(3.5rem - 50dvh) calc(50dvh - 3.5rem);
+  scroll-margin-block: 0 max(0px, calc(100svh - 97px));
 }
 #site-content :is(#world-terms-list, #guide-tabs, #people-list) { anchor-name: --is-bookmark-menu; anchor-scope: --is-bookmark-menu; }
 #site-content meter.is-nody-bookmark-focus { position: fixed; position-anchor: --is-bookmark-menu; inset-block-start: anchor(top); inset-inline-start: anchor(left); }
@@ -277,10 +291,10 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
 .isolde-nody:has(details[open] > summary > #open-jump-is-person-0) label.entry-related[for="read-jump-is-person-0"],
 .isolde-nody:has(details[open] > summary > #open-jump-is-term-10) label.entry-related[for="read-jump-is-term-10"] { display: inline-block; }
 
-@media (max-width: 550px) {
-  #music-heading > .is-nody-bookmark-focus {
-    block-size: calc(14rem + 1px);
-    margin-block-start: -14rem;
-    scroll-margin: 0;
-  }
-}
+/* Nody shows only its own uploads and inline art, so the witches' marks travel inside the sheet. */
+.isolde-nody .witch-sigil[data-sigil="morwen"] { --sigil-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='currentColor' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 24c4.2-.1 6.9-1.1 9-5.5L19 6.3l3.2 9.9L30.5 5l-2.1 13.8c-.5 3.5 1.1 5.1 3.8 5 2.1-.1 4.3-1.2 5.8-2.8'/%3E%3Cpath d='M9.3 25.9c4.5-.1 7.1-2.5 8.5-6.7l1.4-4.5 2.1 6.1 5.5-8.1'/%3E%3Cpath d='M24.2 23c-.5 1.7-2.5 3.3-2.3 4.6.2 1.1 1.2 1.7 2.3 1.4 1.6-.5 1.4-2.9 0-6Z'/%3E%3C/svg%3E"); }
+.isolde-nody .witch-sigil[data-sigil="mirelle"] { --sigil-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='currentColor' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 16.7c3.1 4.6 8 7.7 14.1 8.4l-1.9 2.2c2.8.8 6.1.8 8.8 0l-1.8-2.2c5.9-1 10.7-4.1 14-8.4-8 3.7-24.4 3.7-33.2 0Z'/%3E%3Cpath d='M5.7 16.2c3.4-1.2 7-1.8 10.8-2m9-.1c4.1.1 7.5.7 10.4 1.6'/%3E%3Cpath d='M20.6 16.1c-3.6-2.2-4.1-5.3-.7-8.2 1.8-1.6 3-3.1 3.1-5.1 3.7 5.5 1.9 7.7-.7 9.9-1.2 1.1-1.9 2.2-1.7 3.4Z'/%3E%3C/svg%3E"); }
+.isolde-nody .witch-sigil[data-sigil="seraphine"] { --sigil-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='currentColor' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 23.3c5.7-3.8 7.1-7.5 9-12 1.3-3.2 4.3-4.6 6.5-8.6 2.4 4 5.3 5.5 6.8 8.7 1.7 4.5 3.4 8.4 8.8 11.9-5.3-.9-10.7-.6-15.6 1.1-4.8-1.7-10-2-15.5-1.1Z'/%3E%3Cpath d='M13.8 19.1c2.5-2.5 2.6-6.9 5.5-9.2'/%3E%3Cpath d='M18.6 25.6c-.2 1.6.7 2.9 2.5 3.7 1.6-.9 2.6-2.2 2.3-3.7'/%3E%3C/svg%3E"); }
+.isolde-nody .witch-sigil[data-sigil="orsel"] { --sigil-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='currentColor' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.6 3.4h6.8l4.9 6.9-4 18.3H9.7l-4-18.3Z'/%3E%3Cpath d='M11.7 6h4.6l3.3 4.8-3.2 15.1h-4.8L8.4 10.8Z'/%3E%3Cpath d='m30.8 4.9 3.4.7 2.3 5.8-7.2 16.7-4.2-.8 3-16.8Z'/%3E%3Cpath d='m34.2 5.6.1 5.6-6.8 16.5'/%3E%3C/svg%3E"); }
+.isolde-nody .witch-sigil[data-sigil="risara"] { --sigil-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='currentColor' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 16.9c-4.4-.5-9.1-3.7-11.8-9.3 4.4.3 7.2 1.7 9.7 4.2-.6-3.7 1.4-7 4.1-10.1 2.7 4.2 2.9 7 1.4 10.4 2.8-2.9 6.1-4.8 10-5.4-2.3 5.5-6.1 9.6-11.4 10.4'/%3E%3Cpath d='M21.9 15.8c.1 5.6-1.5 9.6-4.4 13'/%3E%3Cpath d='M20.5 23.5c-4.6-.1-7.6-2.3-10.4-6.1 4.9.4 8 2.3 10.4 6.1Zm.4-.7c3.4-3.4 6-4.4 9.9-4.6-2.1 3-5.4 5.1-10.3 5.5'/%3E%3C/svg%3E"); }
+.isolde-nody .witch-sigil[data-sigil="inquisitor"] { --sigil-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='currentColor' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 29c-3.8-2.7-10.5-6.4-10.8-12.2-.1-2.4.6-4.5 2-6.2.1 2.8 1.1 4.6 3 5.7-.4-5.1 5.8-9.2 6.8-14.2 3.3 3.8 5.3 8.3 4.4 12.9 2-1.2 3.2-3.6 3.6-6.1 4.5 6.6 3 12.4-2.9 16.3-2.3 1.5-4.2 2.6-6.1 3.8Z'/%3E%3Cpath d='M20.9 12.4v12.4m-4.6-7.5h9.2'/%3E%3C/svg%3E"); }
