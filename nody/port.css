@@ -246,7 +246,7 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
   .is-nody-rail { display:flex; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:smooth; scrollbar-width:none; }
   .is-nody-rail::-webkit-scrollbar { display:none; }
   .is-nody-rail > button { display:block; flex:none; width:1px; height:44px; margin:0; border:0; padding:0; background:none; opacity:0; outline:0; pointer-events:none; }
-  .is-nody-rail > .section-nav-link { flex:none; min-height:44px; min-width:40px; padding:0 9px; white-space:nowrap; }
+  .is-nody-rail > .section-nav-link { flex:none; min-height:44px; min-width:40px; padding:0 8px; white-space:nowrap; }
   .is-nody-rail > .section-nav-current,.is-nody-rail > .section-nav-link svg { display:none; }
   .is-nody-step,.is-nody-top { display:grid; place-items:center; min-height:44px; color:var(--accent); cursor:pointer; }
   .is-nody-step svg,.is-nody-top svg { width:1.125rem; height:1.125rem; }
