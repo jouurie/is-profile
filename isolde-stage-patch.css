@@ -154,6 +154,16 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
 /* 2. Hollow 4C medallions, shared across the reading controls. */
 .reading.is-refined-stage :is(#profile-tabs, #guide-tabs, #world-terms .chapter-index, #people-directory .chapter-index),
 .reading.is-refined-stage :is(.topic-navigation .topic-group, #world-terms-list, #people-list) { border: 0; }
+@media (max-width: 48rem) {
+  body[data-view] #site-content {
+    --is-band-strength: 11%;
+    --is-glass-strength: 8%;
+    --is-selection-alpha: .09;
+    --is-action-alpha: .08;
+    --is-action-hover-alpha: .14;
+    --is-tab-optical-offset: 1px;
+  }
+}
 #site-content .reading.is-refined-stage :is(#profile-tabs,.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab) {
   --profile-metal-edge: linear-gradient(180deg,rgb(245 245 250/.099),rgb(170 184 255/.0585) 7%,transparent 19%,transparent 81%,rgb(8 10 15/.239) 100%) center / calc(100% - 32px) 42px no-repeat;
   --profile-medallion-light: radial-gradient(ellipse 14px 17px at 15.5px 50%,rgb(245 245 250/.126),rgb(170 184 255/.054) 53%,transparent 100%);
@@ -166,7 +176,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   place-items: center start;
   min-block-size: 44px;
   min-inline-size: 0;
-  padding: 3px 28px 3px 36px;
+  padding: calc(3px + var(--is-tab-optical-offset, 0px)) 28px calc(3px - var(--is-tab-optical-offset, 0px)) 36px;
   color: var(--is-ink);
   border: 0;
   --choice-outer: rgb(170 184 255/.266);
@@ -221,7 +231,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   border: 0;
   --choice-outer: rgb(170 184 255/.953);
   --choice-inner: rgb(170 184 255/.451);
-  background: var(--choice-lines), var(--profile-medallion-light), var(--profile-metal-edge), radial-gradient(ellipse at center,rgb(170 184 255/.162),transparent 78%);
+  background: var(--choice-lines), var(--profile-medallion-light), var(--profile-metal-edge), radial-gradient(ellipse at center,rgb(170 184 255 / var(--is-selection-alpha, .162)),transparent 78%);
   box-shadow: none;
 }
 #site-content .reading.is-refined-stage :is(.is-intro-tabs,#guide-tabs,#guide-platform-tabs,#world-terms-list,#people-directory #people-list) :is(.is-side-tab,.isolde-guide-platform-tab):is([aria-selected="true"],[aria-pressed="true"])::before { opacity: 1; }
@@ -311,7 +321,7 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
     linear-gradient(rgb(170 184 255/.451),rgb(170 184 255/.451)) left 31px top 40px / calc(100% - 56px) .65px no-repeat,
     linear-gradient(rgb(170 184 255/.953),rgb(170 184 255/.953)) left 31px top 43px / calc(100% - 56px) 1.1px no-repeat,
     var(--profile-medallion-light), var(--profile-metal-edge),
-    radial-gradient(ellipse at center,rgb(170 184 255/.162),transparent 78%);
+    radial-gradient(ellipse at center,rgb(170 184 255 / var(--is-selection-alpha, .162)),transparent 78%);
 }
 #site-content .reading.is-refined-stage #profile-tabs .is-side-tab[aria-selected="true"]::before { opacity: 1; }
 #site-content .reading.is-refined-stage #profile-tabs .is-side-tab:not([aria-selected="true"]):hover { opacity: .924; }
@@ -725,7 +735,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   #site-content .reading.is-refined-stage[data-screen="profile"] > .reading-content > h1 { grid-area: heading; margin-block-end: 0; }
   #site-content .reading.is-refined-stage #profile-tabs { grid-area: index; min-inline-size: 0; padding: 0; border: 0; }
   #site-content .reading.is-refined-stage #profile-tabs .topic-options { gap: var(--profile-index-gap, 4px); }
-  #site-content .reading.is-refined-stage #profile-tabs .is-side-tab { inline-size: min(100%,208px); padding: 4px 30px 4px 36px; font-size: 13px; }
+  #site-content .reading.is-refined-stage #profile-tabs .is-side-tab { inline-size: min(100%,208px); padding: calc(4px + var(--is-tab-optical-offset, 0px)) 30px calc(4px - var(--is-tab-optical-offset, 0px)) 36px; font-size: 13px; }
   #site-content .reading.is-refined-stage #profile-title:not([data-profile-index="I"]) { font-size: 20px; }
   #site-content .reading.is-refined-stage #profile-title:not([data-profile-index="I"]) .heading-script { font-size: 12.5px; }
     .reading.is-refined-stage[data-screen="profile"] .profile-record { display: contents; overflow: visible; }
@@ -863,13 +873,13 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 #hero-epithet { letter-spacing: .05em; word-break: keep-all; text-wrap: balance; }
 #site-content .reading.is-refined-stage #opening-read-button {
   border: 0;
-  background: rgb(170 184 255 / .123);
+  background: rgb(170 184 255 / var(--is-action-alpha, .123));
   padding: 6px 14px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
-#site-content .reading.is-refined-stage #opening-read-button:hover { background: rgb(170 184 255 / .201); }
+#site-content .reading.is-refined-stage #opening-read-button:hover { background: rgb(170 184 255 / var(--is-action-hover-alpha, .201)); }
 #world-story-topic-reader .dialog-header h2 { word-break: keep-all; text-wrap: balance; }
 #site-content .reading.is-refined-stage :is(#person-role,#guide-tabs .topic-group > p) { word-break: keep-all; text-wrap: balance; }
 #site-content .reading.is-refined-stage #intro-hook { line-height: 1.6; font-weight: 400; }

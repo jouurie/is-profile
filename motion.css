@@ -78,22 +78,44 @@ body[data-view="home"] .scene--layered .home-stars {
 }
 @media (max-width: 48rem) {
   body[data-view="home"] .scene--layered #home-portrait {
-    inset: max(3rem, 7svh) 0 auto;
+    inset: max(5rem, 9svh) auto auto 5%;
     width: 100%;
-    height: min(69svh, 150vw);
+    height: min(86svh, 150vw);
     object-position: center top;
     -webkit-mask-image: linear-gradient(black 72%, transparent 100%);
     mask-image: linear-gradient(black 72%, transparent 100%);
   }
   body[data-view="home"] .scene--layered::after {
-    background: linear-gradient(180deg, rgb(16 16 22 / .901) 0%, rgb(16 16 22 / .722) 10%, rgb(16 16 22 / .283) 18%, transparent 25%, transparent 42%, rgb(16 16 22 / .732) 58%, var(--night) 88%);
+    background: linear-gradient(90deg, rgb(16 16 22 / .69), transparent 64%),
+      linear-gradient(180deg, rgb(16 16 22 / .55), transparent 12%, transparent 46%, rgb(16 16 22 / .72) 67%, var(--night) 88%);
   }
-}
-@media (max-width: 48rem) and (max-height: 43rem) {
-  body[data-view="home"] .scene--layered #home-portrait { height: 46svh; }
-}
-@media (max-width: 48rem) and (min-height: 36.01rem) and (max-height: 43rem) {
-  body[data-view="home"]:has(.scene--layered) .hero { padding-block-start: round(nearest, 27svh, 4px); }
+  body[data-view="home"] .hero { padding-block: min(29svh, 25rem) clamp(24px, 4svh, 44px); }
+  .hero .hero-copy { width:100%; gap:clamp(7px, 1.25svh, 14px); }
+  .hero #hero-epithet { color:var(--accent); }
+  .hero #hero-heading { gap:4px; }
+  .hero .hero-latin { font-size:clamp(42px, 12vw, 68px); }
+  .hero #home-meta, .hero #work-meta:not([hidden]) { display:contents; }
+  .hero #work-tags { line-height:1.6; text-wrap:balance; }
+  .hero #work-tags li:not(:last-child)::after { content:" "; letter-spacing:.23em; }
+  .hero #tw-open { position:absolute; right:0; bottom:0; min-height:48px; }
+  .hero .hero-actions { gap:clamp(12px, 5vw, 24px); align-items:center; }
+  .hero .chat-picker { order:-1; }
+  .hero .hero-actions > .line-action {
+    background:linear-gradient(color-mix(in srgb, currentColor 48%, transparent) 0 0) left bottom 7px / 100% 1px no-repeat;
+  }
+  /* The guide sheet's cut corner, lit band and second line, at button size. */
+  .hero .hero-actions #character-link {
+    position:relative; isolation:isolate; min-height:48px; padding-inline:14px;
+    border-radius:10px; corner-shape:scoop;
+    background:linear-gradient(to right, color-mix(in srgb, var(--accent) 16%, var(--night)), color-mix(in srgb, var(--accent) 8%, var(--night)));
+    box-shadow:inset 0 0 0 1px var(--accent);
+  }
+  .hero .hero-actions #character-link::before {
+    content:""; position:absolute; inset:4px; z-index:-1; pointer-events:none;
+    border:1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius:9px; corner-shape:scoop;
+  }
+  .hero .hero-actions #character-link svg { padding:4px; }
+  .hero .hero-actions #character-link path { stroke-width:1.2; }
 }
 body[data-view="home"] .hero { position: relative; isolation: isolate; }
 #site-menu {
