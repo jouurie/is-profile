@@ -103,10 +103,19 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
 #site-content #is-profile .profile-portrait { grid-area:1/3/7; width:100%; height:auto; margin:0; pointer-events:auto; overflow:visible; }
 
 #site-content #is-profile #profile-tabs .topic-panel { grid-area:1/2/8; display:flex; flex-direction:column; align-items:stretch; gap:16px; padding-top:6px; }
+@media (min-width: 901px) {
+  #site-content #is-profile #profile-tabs .topic-panel:has(.profile-basic-facts) { align-self: stretch; }
+  #site-content #is-profile #profile-tabs .profile-basic-facts { flex: 1 0 auto; align-content: space-between; }
+}
 #site-content #is-profile .is-role-profile-body { display:grid; gap:20px; width:100%; }
 #site-content #is-profile .is-role-profile-body .source-group h4 { margin:0 0 8px; font-size:var(--is-type-body); color:var(--accent); }
 #site-content #is-profile #profile-body .profile-fact { gap:8px; }
 #site-content #is-profile #profile-body .profile-fact h4 { margin:0; }
+#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation { padding: 0; border: 0; background: transparent; }
+#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation::before,
+#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation::after,
+#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation > h4::before,
+#site-content #is-profile #profile-body.profile-basic-facts .profile-fact--relation > p::after { content: none; }
 #site-content #is-profile #profile-body .profile-fact--items p { flex-wrap:wrap; row-gap:8px; }
 #site-content #is-profile #profile-body .profile-fact--identity p { flex-wrap:wrap; }
 #site-content #is-profile #profile-body .profile-name-kr { font-size:clamp(24px,3vw,34px); }
@@ -118,6 +127,7 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
   #site-content #is-profile #profile-tabs summary { grid-column:2; justify-self:start; }
   #site-content #is-profile .profile-portrait { grid-area:1/1/7; max-width:215px; align-self:center; }
   #site-content #is-profile #profile-tabs .topic-panel { grid-area:7/1/8/-1; padding-top:16px; }
+  #site-content #is-profile #profile-tabs .profile-basic-facts { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
 }
 
 /* Dictionary and story plates */

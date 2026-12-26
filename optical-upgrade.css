@@ -408,7 +408,7 @@ html[data-optical-suspended] #site-content > section[data-screen]::before {
   }
 }
 
-#guide-body :is(.isolde-guide-ledger, .isolde-guide-table, .isolde-guide-code) {
+#guide-body :is(.guide-values, .guide-steps, .isolde-guide-code) {
   font-variant-numeric: tabular-nums;
 }
 

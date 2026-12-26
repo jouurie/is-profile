@@ -70,81 +70,182 @@ Fill this template in Korean; output only these three lines:
     return block;
   }
 
-  // Timing lists stay as items; the linked guide follows them.
+  // The three moments to use a guide share one window; the linked guide follows them.
   function usage(target, group, guideParagraphs) {
     const block = section(target, group.title);
-    const list = element('ul', 'isolde-guide-list');
-    for (const line of group.lines.filter(line => !line.startsWith('https://'))) {
-      const item = element('li');
-      item.append(...guideParagraphs(line));
-      list.append(item);
-    }
-    block.append(list, ...guideParagraphs(group.lines.filter(line => line.startsWith('https://'))));
+    const moments = group.lines.filter(line => !line.startsWith('https://'));
+    windowFrame(block, moments.map(line => textPane(guideParagraphs(line))), ['thirds'], 'ul', 'is-moments');
+    block.append(...guideParagraphs(group.lines.filter(line => line.startsWith('https://'))));
   }
 
-  /* Values that are compared get a ruled form (strip, ledger, tags, pairs). Plain advice reads as entries: a name, then its sentence below. */
-  function rows(target, entries, { modelPairs = false, nody = false, secondaryAfterFirst = false, form = 'isolde-guide-entries', renderDescription = value => [label(element('p'), value)] } = {}) {
-    const isAdvice = form.startsWith('isolde-guide-entries');
-    const isSummary = form === 'isolde-guide-strip';
-    const isLedger = form === 'isolde-guide-ledger';
-    const isList = isAdvice || isSummary;
-    const list = element(isLedger ? 'table' : isList ? 'ul' : 'dl', form);
-    const items = isLedger ? element('tbody') : list;
-    if (isLedger) list.append(items);
+  /* A tier is named first, then its main models and the ones to alternate with. Plain advice reads as a name with its sentence below. */
+  function rows(target, entries, { modelPairs = false, nody = false, form = 'isolde-guide-entries', renderDescription = value => [label(element('p'), value)] } = {}) {
+    const list = element('ul', form);
     for (const [name, values] of entries) {
-      const row = element(isLedger ? 'tr' : isList ? 'li' : 'div');
-      const term = label(isList ? element('strong', 'guide-entry-name') : element(isLedger ? 'th' : 'dt'), name);
-      if (/\w\/\w/.test(name)) term.replaceChildren(...name.split(/(?<=\/)/).flatMap(piece => [piece, element('wbr')]));
-      if (isLedger) term.scope = 'row';
-      const description = isList ? element('div', 'guide-entry-copy') : element(isLedger ? 'td' : 'dd');
+      const row = element('li');
+      const description = element('div', 'guide-entry-copy');
       for (const [index, value] of [].concat(values).entries()) {
         const nodes = modelPairs ? [modelValue(value, nody)] : renderDescription(value);
-        if (index > 0 && (modelPairs || secondaryAfterFirst)) {
+        if (index > 0 && modelPairs) {
           for (const node of nodes) {
             node.classList.add('isolde-model-detail');
-            if (node.matches('p')) node.setAttribute('role', 'note');
+            node.setAttribute('role', 'note');
           }
         }
         description.append(...nodes);
       }
-      if (nody) highlightNodyModels(term);
-      row.append(term, description);
-      items.append(row);
+      row.append(label(element('strong', 'guide-entry-name'), name), description);
+      list.append(row);
     }
     target.append(list);
   }
 
-  function commandList(target, group, guideParagraphs) {
-    const block = section(target, group.title);
-    rows(block, group.lines.map(line => splitRow(line, ' | ')), { form: 'isolde-guide-entries is-commands', renderDescription: guideParagraphs });
+  /* One window, panes of different widths. The entry count decides the tracery; a knot sits where bars meet. */
+  const traceries = {
+    1: ['full'], 2: ['wide'], 3: ['tall'], 4: ['wide', 'narrow'], 5: ['tall', 'narrow'], 6: ['tall', 'thirds'],
+    8: ['tall', 'thirds', 'narrow'], 9: ['tall', 'thirds', 'end'], 10: ['tall', 'thirds', 'wide', 'narrow']
+  };
+  const barSpans = { full: ['12'], wide: ['7', '5'], narrow: ['5', '7'], thirds: ['4', '4', '4'], tall: ['tall', '5', '5'], end: ['side', 'side', 'end'] };
+
+  function windowFrame(target, panes, bars = traceries[panes.length], tag = 'ul', className = '') {
+    const frame = element(tag, `guide-window ${className}`.trim());
+    const queue = [...panes];
+    bars.forEach((bar, row) => {
+      const above = row > 0, below = row < bars.length - 1;
+      barSpans[bar].forEach((span, index) => {
+        const pane = queue.shift();
+        pane.classList.add('guide-pane', `pane-${span}`);
+        const inner = bar === 'end' ? span === 'end' : index > 0;
+        if (inner && (above || (bar === 'tall' && index === 2))) pane.classList.add('knot-start');
+        if (inner && (below || (bar === 'tall' && index === 1))) pane.classList.add('knot-end');
+        if (bar === 'end' && index === 1) pane.classList.add('knot-side');
+        frame.append(pane);
+      });
+    });
+    target.append(frame);
+    return frame;
   }
 
-  // "1,700 - 2,048 / 낮음 - 높음" fills two columns; a line without a leading range takes the whole width.
-  function rangeTable(target, entries, columns) {
-    const table = element('table', 'isolde-guide-table');
-    const header = table.createTHead().insertRow();
-    for (const name of columns) {
-      const cell = element('th', '', name);
-      cell.scope = 'col';
-      header.append(cell);
+  function namedPane(name, nodes, nody) {
+    const pane = element('li');
+    const title = label(element('strong', 'guide-entry-name'), name);
+    if (nody) highlightNodyModels(title);
+    const copy = element('div', 'guide-entry-copy');
+    copy.append(...nodes);
+    pane.append(title, copy);
+    return pane;
+  }
+
+  function textPane(nodes) {
+    const pane = element('li');
+    pane.append(...nodes);
+    return pane;
+  }
+
+  /* A model with several versions sets them side by side across the whole window. */
+  function modelWindow(target, entries, guideParagraphs, nody = false) {
+    const versioned = [].concat(...entries.map(([name, values]) => [[name, [].concat(values).flatMap(value => value.split(/\n+/))]]));
+    const panes = versioned.map(([name, lines]) => {
+      if (lines.length === 1) return namedPane(name, guideParagraphs(lines[0]), nody);
+      const versions = lines.map(line => {
+        const [version, copy] = splitRow(line, ': ');
+        const item = element('div', 'guide-version');
+        item.append(element('strong', '', version), ...guideParagraphs(copy));
+        return item;
+      });
+      return namedPane(name, versions, nody);
+    });
+    const middle = versioned.findIndex(([, lines]) => lines.length > 1);
+    const after = panes.length - middle - 1;
+    windowFrame(target, panes, [...traceries[middle], 'full', ...(after ? traceries[after] : [])]);
+  }
+
+  /* A setting is read by its value; the name sits small above it. */
+  function settingValue([name, value], tag = 'div') {
+    const item = element(tag);
+    const term = label(element('dt'), name);
+    const description = element('dd');
+    const [, main, aside] = /^(.*?)( \([^)]*\))?$/su.exec(value);
+    label(description, main);
+    if (aside) description.append(element('small', '', aside));
+    item.append(term, description);
+    return item;
+  }
+
+  function valueWindow(target, entries, bars) {
+    return windowFrame(target, entries.map(entry => settingValue(entry)), bars, 'dl', 'is-values');
+  }
+
+  function valueWall(target, entries) {
+    const wall = element('dl', 'guide-values');
+    wall.append(...entries.map(entry => settingValue(entry)));
+    target.append(wall);
+    return wall;
+  }
+
+  function pairUp(target, sections, form = '') {
+    const pair = element('div', `guide-pair ${form}`.trim());
+    pair.append(...sections);
+    target.append(pair);
+  }
+
+  /* Scenes climb one shared scale from 1,024 to 4,096, so a higher budget stands further along. */
+  function reasoningSteps(target, entries) {
+    const steps = element('ol', 'guide-steps');
+    const place = number => `${((Number(number.replace(',', '')) - 1024) / 30.72).toFixed(1)}%`;
+    for (const [scene, value] of entries) {
+      const [, from, to, level] = /^([\d,]+) - ([\d,]+) \/ (.+)$/.exec(value);
+      const step = element('li');
+      step.style.setProperty('--from', place(from));
+      step.style.setProperty('--to', place(to));
+      const head = element('div', 'guide-step-head');
+      const grade = element('span', 'guide-step-level');
+      grade.append(element('small', '', '추론 단계'), ' ', level);
+      head.append(element('strong', 'guide-entry-name', scene), grade);
+      const range = element('div', 'guide-step-range');
+      range.append(element('small', '', '추론값'), ' ', `${from} - ${to}`);
+      step.append(head, range);
+      steps.append(step);
     }
-    const body = table.createTBody();
-    for (const [name, value] of entries) {
-      const row = body.insertRow();
-      const head = element('th', '', name);
-      head.scope = 'row';
-      row.append(head);
-      const [, range, level] = /^([\d,]+ - [\d,]+) \/ (.+)$/.exec(value) ?? [];
-      if (range) {
-        row.insertCell().append(range);
-        row.insertCell().append(level);
-      } else {
-        const cell = row.insertCell();
-        cell.colSpan = 2;
-        label(cell, value);
-      }
+    target.append(steps);
+  }
+
+  /* Another layer of content (a fallback, a caution, a reference) stands on its own leaf. */
+  function leaf(target, nodes, title) {
+    const aside = element('div', 'guide-leaf');
+    if (title) aside.append(element('strong', 'guide-entry-name', title));
+    aside.append(...nodes);
+    target.append(aside);
+    return aside;
+  }
+
+  /* Time runs on as a path, scenes stand open, turning points and cheats get their own surfaces. */
+  const commandForms = ['is-path', 'is-open', 'is-window', 'is-open', 'is-window', 'is-leaf'];
+  function commandList(target, group, guideParagraphs, order) {
+    const block = section(target, group.title);
+    const items = group.lines.map(line => {
+      const [name, copy] = splitRow(line, ' | ');
+      return namedPane(name, guideParagraphs(copy));
+    });
+    const form = commandForms[order] ?? 'is-open';
+    if (form === 'is-window') windowFrame(block, items, items.length === 3 ? ['thirds'] : undefined);
+    else {
+      const list = element('ul', `isolde-guide-entries is-commands ${form}`);
+      list.append(...items);
+      block.append(list);
     }
-    target.append(table);
+  }
+
+  /* The opening sentence leads; the two effects that answer each other share a window. */
+  function budgetText(target, lines, guideParagraphs) {
+    const block = section(target);
+    const [lead, ...rest] = lines;
+    const effects = rest.slice(0, 2), closing = rest.slice(2);
+    const opening = element('div', 'guide-lead');
+    opening.append(...guideParagraphs(lead));
+    block.append(opening);
+    windowFrame(block, effects.map(line => textPane(guideParagraphs(line))));
+    if (closing.length) block.append(...guideParagraphs(closing));
   }
 
   function highlightNodyModels(node) {
@@ -297,9 +398,9 @@ Fill this template in Korean; output only these three lines:
         const [name, choices] = splitRow(economy, ': ');
         rows(section(target, group.title), [[name, [choices, economyNote]], ...rest.map(line => splitRow(line, ': '))], { modelPairs: true, form: 'isolde-guide-pairs' });
       } else if (group.title === '모델별 특징') {
-        rows(part(section(target, group.title)), group.lines.map(line => splitRow(line, ': ')), { form: 'isolde-guide-entries is-columns', renderDescription: guideParagraphs });
+        modelWindow(part(section(target, group.title)), group.lines.map(line => splitRow(line, ': ')), guideParagraphs);
       } else {
-        part(paragraphs(target, group, guideParagraphs));
+        leaf(section(target, group.title), guideParagraphs(group.lines));
       }
     }
     guideReference(target, '추천 설정값', '공통 기본값과 모델별 추론 조절은 ');
@@ -316,17 +417,38 @@ Fill this template in Korean; output only these three lines:
     const block = section(play, authored.title);
     block.append(...guideParagraphs(authored.lines[0]));
     const [fallback, prompt] = splitRow(authored.lines[1], ': ');
-    rows(block, [[fallback, [prompt, authored.lines[2]]]], { secondaryAfterFirst: true, form: 'isolde-guide-entries is-aside' });
+    leaf(block, guideParagraphs([prompt, authored.lines[2]]), fallback);
 
     const values = settingsRoute(target);
-    for (const [title, form] of [['공통 설정', 'isolde-guide-strip'], ['모델별 추론값', 'isolde-guide-ledger'], ['추론 조절'], ['설정 참고', 'isolde-guide-entries']]) {
-      const group = find(title);
-      const item = section(values, title);
-      const entries = group.lines.filter(valued).map(line => splitRow(line, ': '));
-      if (form) rows(item, entries, { form });
-      else rangeTable(item, entries, ['장면', '추론값', '추론 단계']);
-      notes(item, group.lines.filter(line => !valued(line)));
-    }
+    const group = title => {
+      const { lines } = find(title);
+      return [section(values, title), lines.filter(valued).map(line => splitRow(line, ': ')), lines.filter(line => !valued(line))];
+    };
+    const [common, commonValues, commonNotes] = group('공통 설정');
+    valueWindow(common, commonValues);
+    notes(common, commonNotes);
+
+    // Token budgets and named levels are two different dials, so each has its own pane.
+    const [models, modelValues] = group('모델별 추론값');
+    const dials = [entry => /^\d/.test(entry[1]), entry => !/^\d/.test(entry[1])].map(kind => {
+      const pane = element('li');
+      valueWall(pane, modelValues.filter(kind));
+      return pane;
+    });
+    windowFrame(models, dials, ['narrow']);
+
+    // The defaults arrive as "기본 3,072 / 고가 기본 3,072 / …", with or without their own name.
+    const [scenes, sceneValues, sceneNotes] = group('추론 조절');
+    reasoningSteps(scenes, sceneValues.filter(([, value]) => /^[\d,]+ - /.test(value)));
+    const isDefault = value => / \/ .*[\d,]+$/.test(value);
+    const named = sceneValues.find(([, value]) => isDefault(value));
+    const defaults = (named?.[1] ?? sceneNotes.find(isDefault)).split(' / ').map(value => [value.slice(0, value.lastIndexOf(' ')), value.slice(value.lastIndexOf(' ') + 1)]);
+    const base = leaf(scenes, [], named?.[0]);
+    valueWall(base, defaults);
+    notes(base, sceneNotes.filter(line => !isDefault(line)));
+
+    const [advice, adviceValues] = group('설정 참고');
+    windowFrame(advice, adviceValues.map(([name, copy]) => namedPane(name, guideParagraphs(copy))), ['narrow']);
     guideReference(target, '모델 추천', '모델별 특징은 ');
   }
 
@@ -367,7 +489,23 @@ Fill this template in Korean; output only these three lines:
         if (index === 0 || group.title === '예시') part(block);
       } else {
         const block = part(section(target, group.title));
-        rows(block, group.lines.map(line => splitRow(line, ': ')), { form: 'isolde-guide-entries is-columns', renderDescription: guideParagraphs });
+        // Fields that describe one thing stay in one pane: the people, the scene, the case, and what remains of it.
+        const openers = ['mark', 'mode', 'herbSearch', 'userForm'];
+        const panes = [];
+        for (const [name, copy] of group.lines.map(line => splitRow(line, ': '))) {
+          if (!panes.length || openers.includes(name)) {
+            panes.push(element('li'));
+            panes.at(-1).append(element('dl', 'guide-glossary'));
+          }
+          const entry = element('div');
+          const term = element('dt');
+          term.append(...name.split(/(?<=\/)/).flatMap(piece => [piece, element('wbr')]));
+          const meaning = element('dd');
+          meaning.append(...guideParagraphs(copy));
+          entry.append(term, meaning);
+          panes.at(-1).firstChild.append(entry);
+        }
+        windowFrame(block, panes, ['wide', 'full', 'narrow']);
       }
     });
   }
@@ -396,9 +534,9 @@ Fill this template in Korean; output only these three lines:
     return route;
   }
 
-  function settingsRows(target, title, values, form = 'isolde-guide-tags') {
+  function settingsRows(target, title, values) {
     const block = section(target, title);
-    rows(block, values.map(value => splitRow(value, ': ')), { form });
+    valueWall(block, values.map(value => splitRow(value, ': ')));
     return block;
   }
 
@@ -422,55 +560,58 @@ Fill this template in Korean; output only these three lines:
 
   function nodySettings(target) {
     const conversation = settingsRoute(target, '채팅방 설정 → 대화');
-    const response = settingsRows(conversation, '답변', [
-      '출력량: 길게', '최대 출력량: 6,000토큰', '추론 조절: 최대 권장', '로어북 예산: 50,000자', '출력 속도: 즉시'
-    ], 'isolde-guide-ledger');
+    const response = section(conversation, '답변');
+    valueWindow(response, ['출력량: 길게', '최대 출력량: 6,000토큰', '추론 조절: 최대 권장', '로어북 예산: 50,000자', '출력 속도: 즉시'].map(value => splitRow(value, ': ')));
     response.append(element('p', 'isolde-guide-note', '응답 속도와 캐시 사용량이 부담되면 꼼꼼히로 낮춰 사용하세요.'));
-    settingsRows(conversation, '추천 답변 문체', ['지문 표기: 안 씀', '인칭: 3인칭', '시제: 과거']);
-    settingsRows(conversation, '문체', ['지문 별표 쓰기: 끔']);
+    pairUp(conversation, [
+      settingsRows(conversation, '추천 답변 문체', ['지문 표기: 안 씀', '인칭: 3인칭', '시제: 과거']),
+      settingsRows(conversation, '문체', ['지문 별표 쓰기: 끔'])]);
     const output = section(conversation, '출력 가이던스');
-    rows(output, [['역할극 유지', '적용'], ['관계 진행', '적용'], ['분량과 리듬', '선택 적용']], { form: 'isolde-guide-tags' });
+    valueWindow(output, [['역할극 유지', '적용'], ['관계 진행', '적용'], ['분량과 리듬', '선택 적용']], ['thirds']);
     guideReference(output, '출력 가이던스', '가이던스 내용과 입력 위치는 ');
-    settingsRows(conversation, 'AI 연기 방식', ['이야기 전개: 차분하게 또는 적극적으로', '캐릭터 태도: 중립 또는 거칠게']);
-    settingsRows(conversation, '기타', ['상태창 표시: 켬'])
-      .append(element('p', 'isolde-guide-note', '상태창과 연결된 로어북이 있으므로, 상태창 표시를 켜 주세요.'));
+    const manner = settingsRows(conversation, 'AI 연기 방식', ['이야기 전개: 차분하게 또는 적극적으로', '캐릭터 태도: 중립 또는 거칠게']);
+    const other = settingsRows(conversation, '기타', ['상태창 표시: 켬']);
+    other.append(element('p', 'isolde-guide-note', '상태창과 연결된 로어북이 있으므로, 상태창 표시를 켜 주세요.'));
+    pairUp(conversation, [manner, other]);
     const memorySettings = settingsRoute(target, '채팅방 설정 → 기억');
-    settingsRows(memorySettings, '대화 기억 범위', ['최근 대화: 5턴']);
+    const recent = settingsRows(memorySettings, '대화 기억 범위', ['최근 대화: 5턴']);
     const memory = section(memorySettings, '장기기억 설정');
-    rows(memory, [['요약 주기', '5턴'], ['요약 글자수', '6,000자'], ['자동으로 요약하기', '켬']], { form: 'isolde-guide-tags' });
+    valueWall(memory, [['요약 주기', '5턴'], ['요약 글자수', '6,000자'], ['자동으로 요약하기', '켬']]);
     memory.append(
       element('p', 'isolde-guide-note', '원문 비용을 줄이려면 최근 대화부터 조절하세요.'),
       element('p', 'isolde-guide-note', '대화가 길어져 기억할 내용이 많아지면 요약 글자수를 늘리세요.')
     );
     guideReference(memory, '기억 지침', '요약 방식과 입력 위치는 ');
+    pairUp(memorySettings, [recent, memory], 'is-late');
   }
 
   function nodyGuide(target, title, groups, guideParagraphs) {
     if (title === '추천 설정값') {
       nodySettings(target);
     } else if (title === '로어북 예산') {
-      paragraphs(target, { lines: [
+      budgetText(target, [
         '로어북은 키워드가 나올 때만 꺼내 쓰는 설정입니다.',
         '로어북 예산은 한 번의 답변에 가져올 수 있는 로어북 내용의 글자수 한도이며, 캐시 금액이 아닙니다.',
         '내용이 예산 한도로 잘리지 않도록 최대로 설정하는 것을 권장합니다. 예산을 늘리면 더 많은 설정을 담는 대신 매 턴 캐시 사용량도 늘 수 있습니다.',
         '권장 예산은 ‘추천 설정값’에서 확인할 수 있습니다.'
-      ] }, guideParagraphs);
+      ], guideParagraphs);
     } else if (title === '모델 추천') {
       rows(section(target, '운용'), nodyModels, { modelPairs: true, nody: true, form: 'isolde-guide-pairs' });
-      rows(part(section(target, '모델별 특징')), nodyModelNotes, { nody: true, form: 'isolde-guide-entries is-columns', renderDescription: guideParagraphs });
-      part(paragraphs(target, { title: '참고', lines: [
+      modelWindow(part(section(target, '모델별 특징')), nodyModelNotes, guideParagraphs, true);
+      leaf(section(target, '참고'), guideParagraphs([
         '최소 2개 모델을 번갈아 사용해 말투와 전개의 치우침을 줄이세요.',
         '표현과 전개가 반복되면 모델을 교체하세요.'
-      ] }, guideParagraphs));
+      ]));
       guideReference(target, '추천 설정값', '기본 설정은 ');
     } else if (title === '출력 가이던스') {
       outputGuidance(target, groups, 'nody', guideParagraphs);
     } else if (title === '기억 지침') {
       settingsPath(target, '채팅방 설정 → 기억 → 장기기억 설정');
-      rows(copyBlock(target, '요약 방식', nodyMemory, null, true), [
+      const block = copyBlock(target, '요약 방식', nodyMemory, null, true);
+      windowFrame(block, [
         ['적용', '요약 방식 입력란에 붙여 넣으세요. 다음 요약부터 적용됩니다. 구간별 요약이 장기기억에 덧붙고, 확정 사실은 별도 목록으로 쌓입니다.'],
         ['주의', '중요한 약속이나 기한, 조건은 확정 사실이나 노트에도 남겨두세요.']
-      ]);
+      ].map(([name, copy]) => namedPane(name, guideParagraphs(copy))));
     } else if (title === '채팅방 이전 안내') {
       for (const group of groups) {
         usage(target, { ...group, lines: group.lines.map(line =>
@@ -496,6 +637,7 @@ Fill this template in Korean; output only these three lines:
       return;
     }
     if (title === '추천 설정값') settings(target, groups, guideParagraphs);
+    else if (title === '로어북 예산') budgetText(target, groups[0].lines, guideParagraphs);
     else if (title === '모델 추천') modelOperation(target, groups, guideParagraphs);
     else if (title === '출력 가이던스') outputGuidance(target, groups, platform, guideParagraphs);
     else if (title === '기억 지침') {
@@ -562,7 +704,7 @@ Fill this template in Korean; output only these three lines:
     if (title === '명령어') {
       platformBar.hidden = true;
       body.replaceChildren();
-      topic.groups.forEach(group => commandList(body, group, guideParagraphs));
+      topic.groups.forEach((group, order) => commandList(body, group, guideParagraphs, order));
       body.append(element('p', 'isolde-guide-followup isolde-guide-note', '명령어를 직접 입력하거나 상태창의 명령어 버튼을 사용합니다.'));
       return true;
     }
@@ -617,11 +759,8 @@ Fill this template in Korean; output only these three lines:
           list.append(item);
         }
       } else {
-        for (const line of group.lines) {
-          const item = element('li');
-          item.append(...guideParagraphs(line));
-          list.append(item);
-        }
+        windowFrame(block, group.lines.map(line => textPane(guideParagraphs(line))));
+        continue;
       }
       block.append(list);
     }

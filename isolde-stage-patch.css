@@ -605,13 +605,10 @@ body:not([data-view="home"]) #site-content > .reading.is-refined-stage {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
-.reading.is-refined-stage #guide-body .isolde-model-flow { gap: 4px .5rem; }
-.reading.is-refined-stage #guide-body .isolde-model-flow > .isolde-model-chip { font: inherit; }
 #site-content .reading.is-refined-stage #guide-body .is-model-seal-entry { border: 0; background: transparent; padding: 0; }
 #site-content .reading.is-refined-stage #guide-body .is-model-seal-entry > .isolde-model-chip { color: var(--is-accent); }
 .reading.is-refined-stage #guide-platform-tabs button { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
 .reading.is-refined-stage #guide-platform-tabs button[aria-selected="true"] { color: var(--is-accent); }
-.reading.is-refined-stage #guide-body .isolde-model-arrow { color: var(--is-ink); }
 @media (max-width: 48rem) {
   #site-content .reading.is-refined-stage :is(#person-role,#guide-tabs .topic-group > p,.music-position) { font-size: max(14px, var(--note-size)); }
 
@@ -843,6 +840,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   --is-record-size: var(--is-type-record);
 }
 #site-content .reading.is-refined-stage :is(h2,h3):not(:where(#guide-body :is(.isolde-guide-subtitle,.play-card-title))) { font-size: var(--is-type-record); }
+#site-content .reading.is-refined-stage #guide-title { font-size: 36px; }
 #site-content .reading.is-refined-stage h4:not(:where(#guide-body .source-group > h4)) { font-size: var(--is-type-lead); }
 #site-content .reading.is-refined-stage #person-title { font-size: var(--is-type-record); }
 #site-content .reading.is-refined-stage #world-term-title { font-size: var(--is-type-lead); }
@@ -851,7 +849,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 #world-story-topic-reader { --is-reader-copy: var(--is-type-body); }
 @media (max-width: 48rem) {
   :root { --is-type-label: 12px; --is-type-body: 15px; --is-type-lead: 18px; --is-type-record: 18px; --is-type-page: 24px; --is-type-hero: 45px; --guide-section-space: 36px; --guide-part-space: 32px; --guide-indent: 20px; }
-  #site-content .reading.is-refined-stage #guide-title { font-size: calc((var(--is-type-page) + var(--is-type-lead)) / 2); }
+  #site-content .reading.is-refined-stage #guide-title { font-size: 28px; }
 }
 @media (max-width: 40rem) {
   #site-content .reading.is-refined-stage .is-intro-panel { max-inline-size: 100%; }
