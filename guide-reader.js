@@ -207,7 +207,7 @@ Fill this template in Korean; output only these three lines:
     return [line.slice(0, split), line.slice(split + separator.length)];
   }
 
-  function copyBlock(target, title, payload, note) {
+  function copyBlock(target, title, payload, note, foldable = false) {
     const block = section(target, title);
     block.classList.add('isolde-guide-copy-block');
     const heading = block.querySelector('.isolde-guide-subtitle');
@@ -252,6 +252,8 @@ Fill this template in Korean; output only these three lines:
         await navigator.clipboard.writeText(payload);
         label('복사됨');
       } catch {
+        const fold = pre.closest('details');
+        if (fold) fold.open = true;
         const range = document.createRange();
         range.selectNodeContents(pre);
         const selection = window.getSelection();
@@ -264,7 +266,16 @@ Fill this template in Korean; output only these three lines:
       clearTimeout(reset);
       reset = setTimeout(() => label('복사'), 2200);
     });
-    block.append(pre);
+    if (foldable) {
+      const fold = element('details', 'memory-text');
+      const summary = element('summary');
+      fold.open = true;
+      summary.append(heading);
+      fold.append(summary, pre);
+      header.replaceWith(fold, button);
+    } else {
+      block.append(pre);
+    }
     return block;
   }
 
@@ -456,7 +467,7 @@ Fill this template in Korean; output only these three lines:
       outputGuidance(target, groups, 'nody', guideParagraphs);
     } else if (title === '기억 지침') {
       settingsPath(target, '채팅방 설정 → 기억 → 장기기억 설정');
-      rows(copyBlock(target, '요약 방식', nodyMemory), [
+      rows(copyBlock(target, '요약 방식', nodyMemory, null, true), [
         ['적용', '요약 방식 입력란에 붙여 넣으세요. 다음 요약부터 적용됩니다. 구간별 요약이 장기기억에 덧붙고, 확정 사실은 별도 목록으로 쌓입니다.'],
         ['주의', '중요한 약속이나 기한, 조건은 확정 사실이나 노트에도 남겨두세요.']
       ]);
@@ -490,7 +501,7 @@ Fill this template in Korean; output only these three lines:
     else if (title === '기억 지침') {
       const [location, ...payload] = groups[0].lines;
       settingsPath(target, location);
-      copyBlock(target, '추가 요약 지침', payload.join('\n'));
+      copyBlock(target, '추가 요약 지침', payload.join('\n'), null, true);
     } else groups.forEach(group => (/^(?:채팅방 이전|상태창 복원) 안내$/.test(title) ? usage : paragraphs)(target, group, guideParagraphs));
   }
 
