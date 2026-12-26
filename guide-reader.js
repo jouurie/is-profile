@@ -314,6 +314,8 @@ Fill this template in Korean; output only these three lines:
     const heading = block.querySelector('.isolde-guide-subtitle');
     if (note) heading.append(' ', element('span', 'isolde-guide-copy-option', note));
     const pre = element('pre', 'isolde-guide-code');
+    pre.tabIndex = 0;
+    pre.setAttribute('aria-label', title);
     pre.classList.toggle('has-initial', /^[A-Z][a-z ]/.test(payload));
     // The space after a one-letter word would push the first line past the second.
     const alone = /^[A-Z] /.test(payload);

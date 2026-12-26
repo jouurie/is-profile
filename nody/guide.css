@@ -40,7 +40,7 @@
 #guide-body .is-guide-body > :last-child { margin-block-end:0; }
 #site-content #guide-body .isolde-settings-route-title span { color:var(--muted); font-size:var(--guide-note-size); margin-right:8px; }
 #site-content #guide-body :is(a,label).guide-reference { padding-block:2px; }
-#guide-body .isolde-guide-code { white-space:pre-wrap; overflow:visible; overflow-wrap:anywhere; max-height:none; user-select:text; }
+#guide-body .isolde-guide-code { user-select:all; }
 #guide-body .is-guide-url { display:block; margin-top:10px; color:var(--muted); font-size:var(--guide-note-size); word-break:break-all; user-select:all; }
 #guide-body p:has(.is-guide-url) { margin-top:20px; }
 #guide-body .isolde-guide-empty { margin:0; padding:0; }
