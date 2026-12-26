@@ -44,10 +44,9 @@
 
 /* Gothic pieces of the reading pages. The type stays plain and the ornament stays fainter than it. */
 #guide-panel {
-  --guide-section-size: 32px;
-  --guide-name-size: 24px;
-  --guide-display-size: 30px;
-  --guide-value-size: 34px;
+  --guide-section-size: 22px;
+  --guide-name-size: 18px;
+  --guide-value-size: 17px;
   --guide-text-size: 16px;
   --guide-corner: 14px;
   --guide-corner-shape: scoop;
@@ -127,7 +126,7 @@
 }
 
 #guide-body :is(.isolde-guide-subtitle, .source-group > h4) {
-  margin: 0 0 20px;
+  margin: 0 0 14px;
   color: var(--ink);
   font: 400 var(--guide-section-size)/1.3 "KookminUniversitySunggokSerif", var(--body);
 }
@@ -217,7 +216,7 @@
   font-size: var(--guide-note-size);
 }
 
-#guide-body p.isolde-guide-location { max-inline-size: 100%; margin-block: 0 48px; padding-block-end: 12px; background: linear-gradient(to right, rgb(170 184 255 / .3), transparent 62%) bottom / 100% 1px no-repeat; color: var(--accent); font-size: var(--note-size); line-height: round(nearest, 1.5em, 4px); }
+#guide-body p.isolde-guide-location { max-inline-size: 100%; margin-block: 0 36px; padding-block-end: 10px; background: linear-gradient(to right, rgb(170 184 255 / .3), transparent 62%) bottom / 100% 1px no-repeat; color: var(--accent); font-size: var(--note-size); line-height: round(nearest, 1.5em, 4px); }
 #guide-body .isolde-guide-location .isolde-guide-latin-mark { line-height: 0; }
 
 #guide-body .isolde-guide-section .isolde-guide-location + p {
@@ -237,7 +236,7 @@
 #guide-body .memory-text + .isolde-guide-copy-button { position: absolute; inset: 0 0 auto auto; }
 /* A long original keeps to a short window and scrolls inside it; the last line fades while more follows. */
 #guide-body .isolde-guide-code {
-  --code-pad: 24px;
+  --code-pad: 18px;
   margin: 0;
   padding: var(--code-pad);
   box-sizing: border-box;
@@ -258,7 +257,7 @@
 
 /* The first letter of an instruction is written large, like the opening of a deposition. */
 /* The initial is two lines tall even when the text is one. */
-#guide-body .isolde-guide-code.has-initial { box-sizing: border-box; min-block-size: calc(2lh + 50px); }
+#guide-body .isolde-guide-code.has-initial { box-sizing: border-box; min-block-size: calc(2lh + 38px); }
 #guide-body .isolde-guide-code.has-initial::first-letter {
   -webkit-initial-letter: 2;
   initial-letter: 2;
@@ -393,9 +392,9 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-auto-flow: dense;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
-  padding: 10px;
+  padding: 8px;
   list-style: none;
   border: 1px solid var(--guide-bar);
   border-radius: calc(var(--guide-corner) + 6px);
@@ -407,7 +406,7 @@
   position: relative;
   grid-column: span 12;
   min-inline-size: 0;
-  padding: 24px;
+  padding: 16px 20px;
   background: radial-gradient(120% 100% at 50% 0, color-mix(in srgb, var(--accent) 30%, transparent), transparent 78%) top / 100% 0 no-repeat, var(--guide-glass);
   border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--night));
   border-radius: var(--guide-corner);
@@ -417,12 +416,8 @@
 #guide-body .pane-7 { grid-column: span 7; }
 #guide-body .pane-5 { grid-column: span 5; }
 #guide-body .pane-4 { grid-column: span 4; }
-#guide-body .pane-tall { grid-column: span 7; grid-row: span 2; }
-#guide-body .pane-side { grid-column: 1 / span 5; }
-#guide-body .pane-end { grid-column: 6 / -1; grid-row: span 2; }
-#guide-body :is(.pane-tall, .pane-end) { display: grid; align-content: center; }
 /* The pane that carries the most is the one already lit. */
-#guide-body :is(.pane-tall, .guide-window > :has(.guide-version)) { background-color: var(--guide-glass-lit); }
+#guide-body .guide-window > :has(.guide-version) { background-color: var(--guide-glass-lit); }
 #guide-body .guide-window > :is(:active, :focus-within) { background-size: 100% 100%; border-color: var(--accent); }
 @media (hover: hover) {
   #guide-body .guide-window > :hover { background-size: 100% 100%; border-color: var(--accent); }
@@ -439,46 +434,41 @@
   mask: var(--guide-bud);
   pointer-events: none;
 }
-#guide-body :is(.knot-start, .knot-side)::before, #guide-body .knot-end::after { content: ""; }
+#guide-body .knot-start::before, #guide-body .knot-end::after { content: ""; }
 #guide-body .knot-start::before { inset-block-start: -6px; }
 #guide-body .knot-end::after { inset-block-start: calc(100% + 6px); }
-#guide-body .knot-side::before { inset-inline-start: calc(100% + 6px); inset-block-start: -6px; }
 
-#guide-body .guide-window > li > strong { font-size: var(--guide-display-size); line-height: 1.2; }
-#guide-body .guide-window:has(.guide-version) :is(.pane-tall, .pane-end) > strong { font-size: calc(var(--guide-display-size) * 1.25); }
+#guide-body .guide-window > li > strong { line-height: 1.3; }
 #guide-body .guide-window > :is(:active, :focus-within) > strong { background-size: 100% 1px; color: var(--ink); }
 @media (hover: hover) {
   #guide-body .guide-window > :hover > strong { background-size: 100% 1px; color: var(--ink); }
 }
 #guide-body li > div:has(> .guide-version) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 28px 32px; margin-block-start: 20px; }
 #guide-body li > div:has(> .guide-version:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-#guide-body .guide-version > strong { display: block; margin-block-end: 6px; color: var(--ink); font: 400 22px/1.3 "KookminUniversitySunggokSerif", var(--body); }
+#guide-body .guide-version > strong { display: block; margin-block-end: 2px; color: var(--ink); font: 400 var(--guide-text-size)/1.5 "KookminUniversitySunggokSerif", var(--body); }
 #guide-body .guide-window > * > p { font-size: var(--guide-text-size); line-height: 1.7; }
-#guide-body .is-moments > li > p { font-size: 18px; line-height: 1.6; text-wrap: balance; }
-#guide-body .guide-lead > p { font-size: 22px; line-height: 1.6; text-wrap: pretty; }
+#guide-body .is-moments > li > p { line-height: 1.6; text-wrap: balance; }
+#guide-body .guide-lead > p { font-size: var(--guide-name-size); line-height: 1.6; text-wrap: pretty; }
 
-/* Settings are read by value: the name sits small above it. */
-#guide-body :is(.guide-values, .is-values) dt { color: var(--accent); font-size: var(--guide-text-size); line-height: 1.4; }
-#guide-body :is(.guide-values, .is-values) dd { margin-block-start: 2px; color: var(--ink); font: 400 var(--guide-display-size)/1.25 "KookminUniversitySunggokSerif", var(--body); }
-#guide-body :is(.guide-values, .is-values) dd > small { color: var(--muted); font-size: var(--guide-text-size); white-space: nowrap; }
-#guide-body .is-values dd { font-size: var(--guide-value-size); }
-#guide-body .is-values .pane-tall dt { font-size: 20px; }
-#guide-body .is-values .pane-tall dd { font-size: calc(var(--guide-value-size) * 1.6); line-height: 1.15; }
-#guide-body .guide-values { display: flex; flex-wrap: wrap; gap: 28px 40px; }
-#guide-body .isolde-guide-section > .guide-values { padding: 20px 24px; background: var(--guide-glass); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--night)); border-radius: var(--guide-corner); corner-shape: var(--guide-corner-shape); }
+/* A setting reads like a line of the book: a coloured name, its value in the text size below. */
+#guide-body :is(.guide-values, .is-values) dt { color: var(--accent); font: 400 var(--guide-value-size)/1.4 "KookminUniversitySunggokSerif", var(--body); }
+#guide-body :is(.guide-values, .is-values) dd { margin: 2px 0 0; color: var(--ink); font: 400 var(--guide-text-size)/1.5 var(--body); }
+#guide-body :is(.guide-values, .is-values) dd > small { color: var(--muted); font-size: var(--guide-note-size); white-space: nowrap; }
+#guide-body .guide-values { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+#guide-body .isolde-guide-section > .guide-values { padding: 14px 20px; background: var(--guide-glass); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--night)); border-radius: var(--guide-corner); corner-shape: var(--guide-corner-shape); }
 #guide-body .isolde-guide-code::after { content: ""; display: block; position: sticky; inset-block-end: calc(-1 * var(--code-pad)); block-size: calc(var(--code-pad) * 1.6); margin-block: calc(var(--code-pad) * -.6) calc(-1 * var(--code-pad)); background: linear-gradient(transparent, var(--night)); pointer-events: none; opacity: 0; animation: guide-code-more linear both; animation-timeline: scroll(nearest); }
 @keyframes guide-code-more { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
 #guide-body .pane-5 > .guide-values:not(:has(> :nth-child(4))) { display: grid; align-content: space-between; block-size: 100%; }
 
 /* Two short groups of one route stand side by side. */
-#guide-body .guide-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; margin-block-start: calc(var(--guide-section-space) * 1.5); }
+#guide-body .guide-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; margin-block-start: var(--guide-section-space); }
 #guide-body .guide-pair:first-child, #guide-body .isolde-guide-location + .guide-pair, #guide-body .guide-pair > .isolde-guide-section { margin-block-start: 0; }
 #guide-body .guide-pair.is-late { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-#guide-body .guide-pair + .isolde-guide-section { margin-block-start: calc(var(--guide-section-space) * 1.5); }
+#guide-body .guide-pair + .isolde-guide-section { margin-block-start: var(--guide-section-space); }
 
 /* Scenes stand along one scale. */
-#guide-body .guide-steps { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }
-#guide-body .guide-steps > li { position: relative; padding-block-end: 20px; padding-inline-start: min(var(--from), calc(100% - 17.5rem)); }
+#guide-body .guide-steps { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+#guide-body .guide-steps > li { position: relative; padding-block-end: 16px; padding-inline-start: min(var(--from), calc(100% - 17.5rem)); }
 #guide-body .guide-steps > li::before,
 #guide-body .guide-steps > li::after { content: ""; position: absolute; }
 #guide-body .guide-steps > li::before { inset: auto 0 5px; block-size: 1px; background: var(--guide-bar); opacity: .6; }
@@ -491,20 +481,20 @@
   clip-path: polygon(0 50%, 7px 0, 13px 40%, calc(100% - 13px) 40%, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, calc(100% - 13px) 60%, 13px 60%, 7px 100%);
 }
 #guide-body .guide-step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
-#guide-body .guide-step-level { color: var(--ink); font-size: 18px; }
-#guide-body .guide-steps small { color: var(--muted); font-size: 14px; }
+#guide-body .guide-step-level { color: var(--ink); font-size: var(--guide-text-size); }
+#guide-body .guide-steps small { color: var(--muted); font-size: var(--guide-note-size); }
 #guide-body .guide-step-range { color: var(--ink); font: 400 var(--guide-value-size)/1.3 "KookminUniversitySunggokSerif", var(--body); }
 #guide-body .guide-steps + .guide-leaf { margin-block-start: 36px; }
 
 /* Another layer of content stands on a leaf of its own. */
 #guide-body .guide-leaf {
-  padding: 24px 28px;
+  padding: 16px 22px;
   background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%);
   border-inline-start: 3px solid var(--accent);
 }
-#guide-body .guide-leaf > strong + * { margin-block-start: 12px; }
-#guide-body .guide-leaf > p { font-size: 17px; line-height: 1.7; }
-#guide-body .guide-leaf > .isolde-guide-note { margin-block-start: 20px; font-size: var(--guide-text-size); }
+#guide-body .guide-leaf > strong + * { margin-block-start: 6px; }
+#guide-body .guide-leaf > p { font-size: var(--guide-text-size); line-height: 1.7; }
+#guide-body .guide-leaf > .isolde-guide-note { margin-block-start: 12px; font-size: var(--guide-text-size); }
 
 /* Tiers: the grade, its main models, then the ones to alternate with. */
 #guide-body .isolde-guide-pairs {
@@ -521,25 +511,24 @@
   /* Equal rows keep the cross on their seam. */
   grid-auto-rows: 1fr;
 }
-#guide-body .isolde-guide-pairs > li { padding: 28px 28px 30px; }
+#guide-body .isolde-guide-pairs > li { padding: 18px 22px 20px; }
 #guide-body .isolde-guide-pairs::before { content: ""; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; inline-size: 26px; block-size: 26px; background: var(--accent); mask: var(--guide-bud); }
-#guide-body .isolde-guide-pairs > li > strong { color: var(--accent); font-size: var(--guide-display-size); }
+#guide-body .isolde-guide-pairs > li > strong { color: var(--accent); }
 #guide-body .isolde-model-flow { display: grid; justify-items: start; }
-#guide-body .isolde-model-chip { color: var(--ink); font-size: 20px; line-height: 1.5; text-wrap: pretty; }
-#guide-body .isolde-model-chip + .isolde-model-chip { font-size: 17px; }
+#guide-body .isolde-model-chip { color: var(--ink); font-size: var(--guide-text-size); line-height: 1.5; text-wrap: pretty; }
 #guide-body :is(.isolde-model-flow, .isolde-model-separate) .isolde-guide-whole { white-space: nowrap; }
-#guide-body .isolde-model-arrow { display: flex; align-items: center; gap: 10px; margin-block: 8px; color: var(--accent); line-height: 1; }
+#guide-body .isolde-model-arrow { display: flex; align-items: center; gap: 10px; margin-block: 4px; color: var(--accent); line-height: 1; }
 #guide-body .isolde-model-arrow::after { content: ""; inline-size: 120px; block-size: 1px; background: linear-gradient(to right, var(--guide-bar), transparent); }
-#guide-body .isolde-guide-section :is(.isolde-model-separate, .isolde-model-detail) { margin-block-start: 10px; color: var(--muted); font-size: var(--guide-text-size); }
+#guide-body .isolde-guide-section :is(.isolde-model-separate, .isolde-model-detail) { margin-block-start: 6px; color: var(--muted); font-size: var(--guide-note-size); }
 
 /* Names with a sentence below, open on the panel. */
-#guide-body .isolde-guide-entries { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
+#guide-body .isolde-guide-entries { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
 #guide-body .isolde-guide-entries > li:is(:active, :focus-within) > strong { background-size: 100% 1px; color: var(--ink); }
 @media (hover: hover) {
   #guide-body :is(.isolde-guide-entries, .isolde-guide-pairs) > li:hover > strong { background-size: 100% 1px; color: var(--ink); }
 }
 #guide-body .isolde-guide-entries.is-thread { gap: 0; }
-#guide-body .is-thread > li { position: relative; padding: 0 0 36px 34px; }
+#guide-body .is-thread > li { position: relative; padding: 0 0 24px 30px; }
 #guide-body .is-thread > :last-child { padding-block-end: 0; }
 #guide-body .is-thread > li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 7px; inline-size: 18px; block-size: 18px; background: var(--accent); mask: var(--guide-bud); }
 #guide-body .is-thread > :not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 8.5px; inset-block: 32px 2px; inline-size: 1px; background: linear-gradient(var(--guide-bar), transparent); }
@@ -551,7 +540,7 @@
 #guide-body .is-path > li::before { content: ""; position: absolute; inset: 0 auto auto 0; inline-size: 20px; block-size: 20px; background: var(--accent); mask: var(--guide-bud); }
 #guide-body .is-path > li::after { content: ""; position: absolute; inset: 9.5px 6px auto 26px; block-size: 1px; background: var(--guide-bar); }
 #guide-body .is-path > :last-child::after { background: linear-gradient(to right, var(--guide-bar), transparent); }
-#guide-body .is-commands.is-leaf { padding: 24px 28px; background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%); border-inline-start: 3px solid var(--accent); }
+#guide-body .is-commands.is-leaf { padding: 16px 22px; background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%); border-inline-start: 3px solid var(--accent); }
 
 /* The open mark follows the title, so every title starts at the same line. */
 #guide-body .memory-text > summary { list-style: none; }
@@ -561,40 +550,40 @@
 /* Field names of the status window read like a glossary, gathered by what they describe. */
 #guide-body .guide-glossary { columns: 1; column-gap: 40px; }
 #guide-body :not([class*="pane-"]) > .guide-glossary { columns: 2; }
-#guide-body .guide-glossary > div { break-inside: avoid; padding-block-end: 20px; }
+#guide-body .guide-glossary > div { break-inside: avoid; padding-block-end: 14px; }
 #guide-body .guide-glossary > :last-child { padding-block-end: 0; }
-#guide-body .guide-glossary dt { font-size: 22px; }
+#guide-body .guide-glossary dt { font-size: var(--guide-name-size); }
 #guide-body .guide-glossary dd { margin-block-start: 2px; font-size: var(--guide-text-size); line-height: 1.6; }
 
 @container (max-width: 580px) {
-  #guide-body .guide-window > * { grid-column: 1 / -1; grid-row: auto; padding: 20px 18px; }
-  #guide-body :is(.knot-start, .knot-side)::before, #guide-body .knot-end::after { content: none; }
+  #guide-body .guide-window > * { grid-column: 1 / -1; grid-row: auto; padding: 14px 16px; }
+  #guide-body .knot-start::before, #guide-body .knot-end::after { content: none; }
   #guide-body .guide-window > * + *::before { content: ""; inset-inline-start: 50%; inset-block-start: -6px; }
-  #guide-body .is-values .pane-tall dd { font-size: calc(var(--guide-value-size) * 1.15); }
-  #guide-body .is-commands:is(.is-open, .is-leaf, .is-path) { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+  #guide-body .guide-window.is-values > * { grid-column: span 6; padding: 10px 16px; }
+  #guide-body .guide-window.is-values > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  #guide-body .guide-window.is-values > *::before { content: none; }
+  #guide-body .is-commands:is(.is-open, .is-leaf, .is-path) { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
   #guide-body .isolde-guide-pairs { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; background: linear-gradient(160deg, var(--guide-glass-lit), var(--guide-glass) 60%); }
   #guide-body .isolde-guide-pairs::before { content: none; }
-  #guide-body .isolde-guide-pairs > li { padding: 24px 18px; }
+  #guide-body .isolde-guide-pairs > li { padding: 16px; }
   #guide-body .isolde-guide-pairs > li + li { background: linear-gradient(to right, transparent, var(--guide-bar) 8% 92%, transparent) top / 100% 1px no-repeat; }
-  #guide-body :is(.guide-pair, .guide-pair.is-late) { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--guide-section-space) * 1.5); }
+  #guide-body :is(.guide-pair, .guide-pair.is-late) { grid-template-columns: minmax(0, 1fr); row-gap: var(--guide-section-space); }
   #guide-body .is-path > li { padding: 0 0 0 32px; }
   #guide-body .is-path > li::before { inset-block-start: 4px; }
   #guide-body .is-path > li::after { inset: 28px auto -26px 9.5px; block-size: auto; inline-size: 1px; }
   #guide-body .is-path > :last-child::after { content: none; }
   #guide-body .guide-steps > li { padding-inline-start: min(var(--from), calc(100% - 15rem)); }
   #guide-body :not([class*="pane-"]) > .guide-glossary { columns: 1; }
-  #guide-body :is(.guide-leaf, .is-commands.is-leaf) { padding: 20px 18px; }
+  #guide-body :is(.guide-leaf, .is-commands.is-leaf) { padding: 14px 16px; }
 }
 @media (max-width: 48rem) {
-  #guide-panel { --guide-section-size: 26px; --guide-name-size: 21px; --guide-display-size: 25px; --guide-value-size: 28px; }
-  #guide-body .guide-lead > p { font-size: 19px; }
-  #guide-body .isolde-guide-copy-block .isolde-guide-subtitle { font-size: 20px; }
+  #guide-panel { --guide-section-size: 18px; --guide-name-size: 15px; --guide-value-size: 15px; --guide-text-size: 14px; --guide-note-size: 13px; }
   #guide-body .isolde-guide-copy-heading { column-gap: 8px; }
-  #guide-body .isolde-guide-section > .guide-values { gap: 20px 22px; padding: 18px; }
+  #guide-body .isolde-guide-section > .guide-values { gap: 10px 24px; padding: 12px 16px; }
   #guide-body .isolde-guide-copy-heading > .isolde-guide-subtitle { flex: 1 1 0; padding-inline-start: 30px; text-wrap: balance; }
   #guide-body .isolde-guide-copy-heading::after { display: none; }
   #guide-body .memory-text > summary { padding-inline-end: 108px; }
-  #guide-body .memory-text > summary .isolde-guide-subtitle { gap: 6px; font-size: 20px; }
+  #guide-body .memory-text > summary .isolde-guide-subtitle { gap: 6px; }
 }
 
 #guide-body .isolde-guide-external-row:focus-visible { outline: 2px solid #cfd8ff; outline-offset: 2px; }

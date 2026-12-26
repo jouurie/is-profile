@@ -102,23 +102,20 @@ Fill this template in Korean; output only these three lines:
 
   /* One window, panes of different widths. The entry count decides the tracery; a knot sits where bars meet. */
   const traceries = {
-    1: ['full'], 2: ['wide'], 3: ['tall'], 4: ['wide', 'narrow'], 5: ['tall', 'narrow'], 6: ['tall', 'thirds'],
-    8: ['tall', 'thirds', 'narrow'], 9: ['tall', 'thirds', 'end'], 10: ['tall', 'thirds', 'wide', 'narrow']
+    1: ['full'], 2: ['wide'], 3: ['thirds'], 4: ['wide', 'narrow'], 5: ['thirds', 'wide'], 6: ['thirds', 'thirds'],
+    8: ['wide', 'thirds', 'thirds'], 9: ['wide', 'thirds', 'narrow', 'wide'], 10: ['wide', 'thirds', 'narrow', 'thirds']
   };
-  const barSpans = { full: ['12'], wide: ['7', '5'], narrow: ['5', '7'], thirds: ['4', '4', '4'], tall: ['tall', '5', '5'], end: ['side', 'side', 'end'] };
+  const barSpans = { full: ['12'], wide: ['7', '5'], narrow: ['5', '7'], thirds: ['4', '4', '4'] };
 
   function windowFrame(target, panes, bars = traceries[panes.length], tag = 'ul', className = '') {
     const frame = element(tag, `guide-window ${className}`.trim());
     const queue = [...panes];
     bars.forEach((bar, row) => {
-      const above = row > 0, below = row < bars.length - 1;
       barSpans[bar].forEach((span, index) => {
         const pane = queue.shift();
         if (span !== '12') pane.classList.add(`pane-${span}`);
-        const inner = bar === 'end' ? span === 'end' : index > 0;
-        if (inner && (above || (bar === 'tall' && index === 2))) pane.classList.add('knot-start');
-        if (inner && (below || (bar === 'tall' && index === 1))) pane.classList.add('knot-end');
-        if (bar === 'end' && index === 1) pane.classList.add('knot-side');
+        if (index && row > 0) pane.classList.add('knot-start');
+        if (index && row < bars.length - 1) pane.classList.add('knot-end');
         frame.append(pane);
       });
     });

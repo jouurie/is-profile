@@ -47,11 +47,6 @@
 #guide-body .play-suggestions .play-card-toggle { cursor:text; }
 #guide-body .play-suggestions li .play-card-art { opacity:1; }
 #site-content #guide-body .play-suggestions li p { margin-top:10px; }
-@container (min-width:420px) and (max-width:580px) {
-  #guide-body .guide-window.is-values > * { grid-column:span 6; }
-  #guide-body .guide-window.is-values > :first-child:nth-last-child(odd) { grid-column:1/-1; }
-  #guide-body .guide-window.is-values > *::before { content:none; }
-}
 @container (max-width:620px) {
   #guide-body .isolde-guide-list.play-suggestions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
 }

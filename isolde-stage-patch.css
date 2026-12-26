@@ -840,7 +840,6 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
   --is-record-size: var(--is-type-record);
 }
 #site-content .reading.is-refined-stage :is(h2,h3):not(:where(#guide-body :is(.isolde-guide-subtitle,.play-card-title))) { font-size: var(--is-type-record); }
-#site-content .reading.is-refined-stage #guide-title { font-size: 36px; }
 #site-content .reading.is-refined-stage h4:not(:where(#guide-body .source-group > h4)) { font-size: var(--is-type-lead); }
 #site-content .reading.is-refined-stage #person-title { font-size: var(--is-type-record); }
 #site-content .reading.is-refined-stage #world-term-title { font-size: var(--is-type-lead); }
@@ -849,7 +848,7 @@ html[data-optical-suspended] .reading.is-refined-stage .is-astrolabe-ring { anim
 #world-story-topic-reader { --is-reader-copy: var(--is-type-body); }
 @media (max-width: 48rem) {
   :root { --is-type-label: 12px; --is-type-body: 15px; --is-type-lead: 18px; --is-type-record: 18px; --is-type-page: 24px; --is-type-hero: 45px; --guide-section-space: 36px; --guide-part-space: 32px; --guide-indent: 20px; }
-  #site-content .reading.is-refined-stage #guide-title { font-size: 28px; }
+  #site-content .reading.is-refined-stage #guide-title { font-size: calc((var(--is-type-page) + var(--is-type-lead)) / 2); }
 }
 @media (max-width: 40rem) {
   #site-content .reading.is-refined-stage .is-intro-panel { max-inline-size: 100%; }
