@@ -154,7 +154,8 @@
       top = Math.max(top, own.top);
       bottom = Math.min(bottom, own.bottom);
     }
-    return 'inset(' + (top - box.top) + 'px -4vw ' + (box.bottom - bottom) + 'px)';
+    const gutter = node.id === 'guide-panel' ? '0px' : '-4vw';
+    return 'inset(' + (top - box.top) + 'px ' + gutter + ' ' + (box.bottom - bottom) + 'px ' + gutter + ')';
   }
   /* The graphics card may freeze for a moment when it first draws a page.
      The stroke waits out the freeze and goes on from where it stopped, instead of jumping to its end. */

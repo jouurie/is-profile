@@ -301,9 +301,9 @@
     cascade(document.getElementById('profile-body').children, 'side', { direction, delay: 3 });
     play(document.querySelector('.profile-portrait > img'), { translate: 38 * direction + 'px 0', scale: 1.07 }, { duration: 260, within: true });
   });
-  watchRecord('guide-body', '#guide-tabs button', direction => {
-    play(document.getElementById('guide-title'), starts.title(direction));
-    cascade(guideBlocks(), 'side', { direction, delay: 3 });
+  watchRecord('guide-body', '#guide-tabs button', () => {
+    play(document.getElementById('guide-title'), starts.rise());
+    cascade(guideBlocks(), 'rise', { delay: 3 });
   });
   watchRecord('world-term-copy', '#world-terms-list button', direction => {
     play(document.getElementById('world-term-title'), starts.title(direction));
