@@ -252,7 +252,7 @@ h1:focus { outline: none; }
   color: var(--accent);
 }
 
-/* One-line section menu: the rail slides, the arrows and the way back to the top stay put. */
+/* The rail slides between two equal arrow columns. */
 .section-strip { display: none; }
 .strip-rail { scrollbar-width: none; overscroll-behavior-x: contain; }
 .strip-rail::-webkit-scrollbar { display: none; }
@@ -260,12 +260,17 @@ h1:focus { outline: none; }
   #site-footer > .section-nav { display: none; }
   .section-strip {
     display: grid;
-    grid-template-columns: 32px minmax(0, 1fr) 32px 44px;
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
     align-items: stretch;
     font: 400 .8125rem/1.35 var(--korean);
     word-break: keep-all;
   }
-  .strip-rail { display: flex; overflow-x: auto; }
+  .strip-rail {
+    display: flex; overflow-x: auto;
+    mask-image: linear-gradient(to right, transparent, #000 var(--rail-start, 0px), #000 calc(100% - var(--rail-end, 0px)), transparent);
+  }
+  .strip-back:enabled + .strip-rail { --rail-start: 14px; }
+  .strip-rail:has(+ .strip-on:enabled) { --rail-end: 14px; }
   .strip-rail a {
     flex: none;
     display: grid;
@@ -290,7 +295,13 @@ h1:focus { outline: none; }
   .section-strip button:disabled { opacity: .28; }
   .section-strip svg { inline-size: 1.125rem; block-size: 1.125rem; }
   .strip-back svg { transform: scaleX(-1); }
-  .strip-top { border-inline-start: 1px solid var(--rule); }
+  .section-strip .strip-top {
+    position: absolute; inset: auto 22px calc(100% + 22px) auto;
+    width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 50%;
+    background: var(--night); visibility: hidden; opacity: 0;
+    transition: opacity .16s, visibility .16s;
+  }
+  .section-strip .strip-top[data-show], .section-strip .strip-top:focus-visible { visibility: visible; opacity: 1; }
   .strip-top svg { transform: rotate(-90deg); }
 
   /* The title row leaves with the page, so only the menu line keeps its place. */

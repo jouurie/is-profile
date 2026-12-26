@@ -1122,7 +1122,7 @@
     region.addEventListener('focusin', warmDestination);
   }
 
-  // Phone: every section on one line, with the way back to the top always at the end of it.
+  // Keep the return shortcut outside the scrolling rail.
   const strip = footer.querySelector('.section-strip');
   const rail = strip.querySelector('.strip-rail');
   const [stripBack, stripOn] = [strip.querySelector('.strip-back'), strip.querySelector('.strip-on')];
@@ -1146,11 +1146,19 @@
   rail.addEventListener('scroll', syncStrip, { passive: true });
   stripBack.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * .8, behavior: glide() }));
   stripOn.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * .8, behavior: glide() }));
-  strip.querySelector('.strip-top').addEventListener('click', () => {
+  const topShortcut = strip.querySelector('.strip-top');
+  let hideShortcut;
+  topShortcut.addEventListener('click', () => {
     for (const node of pageScrollers()) node.scrollTo({ top: 0, behavior: glide() });
   });
   let readingFrame = 0;
-  content.addEventListener('scroll', () => {
+  content.addEventListener('scroll', event => {
+    const scroller = event.target;
+    if (scroller === content || scroller.clientHeight > content.clientHeight * .4) {
+      clearTimeout(hideShortcut);
+      topShortcut.toggleAttribute('data-show', scroller.scrollTop > 24);
+      hideShortcut = setTimeout(() => topShortcut.removeAttribute('data-show'), 1450);
+    }
     readingFrame ||= requestAnimationFrame(() => { readingFrame = 0; syncReading(); });
   }, { passive: true, capture: true });
   new ResizeObserver(() => {

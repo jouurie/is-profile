@@ -237,7 +237,7 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
 .is-nody-rail > .section-nav-current { grid-column:5; padding-inline:8px; }
 @media(max-width:768px) {
   #site-content #is-music #track-list { grid-template-columns:100%; grid-auto-flow:row; grid-template-rows:none; }
-  .is-nody-footer .is-nody-bookmarks { grid-template-columns:32px minmax(0,1fr) 32px 44px; width:100%; margin:0; font:400 .8125rem/1.35 var(--korean); word-break:keep-all; }
+  .is-nody-footer .is-nody-bookmarks { grid-template-columns:32px minmax(0,1fr) 32px; width:100%; margin:0; font:400 .8125rem/1.35 var(--korean); word-break:keep-all; }
   .is-nody-rail { display:flex; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:smooth; scrollbar-width:none; }
   .is-nody-rail::-webkit-scrollbar { display:none; }
   .is-nody-rail > button { display:block; flex:none; width:1px; height:44px; margin:0; border:0; padding:0; background:none; opacity:0; outline:0; pointer-events:none; }
@@ -246,7 +246,26 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
   .is-nody-step,.is-nody-top { display:grid; place-items:center; min-height:44px; color:var(--accent); cursor:pointer; }
   .is-nody-step svg,.is-nody-top svg { width:1.125rem; height:1.125rem; }
   .is-nody-step:first-child svg { transform:scaleX(-1); }
-  .is-nody-top { border-inline-start:1px solid var(--rule); }
+  /* Restart the same short reveal as the script-free reader scrolls. */
+  @keyframes is-scroll-phase {
+    from { --is-return: is-return-a; }
+    to { --is-return: is-return-b; }
+  }
+  @keyframes is-return-a { 0%,88% { opacity:1; visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+  @keyframes is-return-b { 0%,88% { opacity:1; visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+  .is-nody-footer {
+    animation: is-scroll-phase auto linear 512 forwards;
+    animation-timeline: scroll(root block);
+    animation-range: 24px 100%;
+  }
+  .is-nody-top {
+    position:absolute; inset:auto 22px calc(100% + 22px) auto;
+    width:44px; height:44px; border:1px solid var(--rule); border-radius:50%;
+    background:var(--night); opacity:0; visibility:hidden;
+    animation-duration:1.6s; animation-timing-function:linear; animation-fill-mode:forwards;
+  }
+  @container style(--is-return: is-return-a) { .is-nody-top { animation-name:is-return-a; } }
+  @container style(--is-return: is-return-b) { .is-nody-top { animation-name:is-return-b; } }
   .is-nody-top svg { transform:rotate(-90deg); }
 }
 @media(prefers-reduced-motion:reduce) { .is-nody-rail { scroll-behavior:auto; } }
