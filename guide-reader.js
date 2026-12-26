@@ -84,12 +84,19 @@ Fill this template in Korean; output only these three lines:
 
   /* Values that are compared get a ruled form (strip, ledger, tags, pairs). Plain advice reads as entries: a name, then its sentence below. */
   function rows(target, entries, { modelPairs = false, nody = false, secondaryAfterFirst = false, form = 'isolde-guide-entries', renderDescription = value => [label(element('p'), value)] } = {}) {
-    const list = element('dl', form);
+    const isAdvice = form.startsWith('isolde-guide-entries');
+    const isSummary = form === 'isolde-guide-strip';
+    const isLedger = form === 'isolde-guide-ledger';
+    const isList = isAdvice || isSummary;
+    const list = element(isLedger ? 'table' : isList ? 'ul' : 'dl', form);
+    const items = isLedger ? element('tbody') : list;
+    if (isLedger) list.append(items);
     for (const [name, values] of entries) {
-      const row = element('div');
-      const term = label(element('dt'), name);
+      const row = element(isLedger ? 'tr' : isList ? 'li' : 'div');
+      const term = label(isList ? element('strong', 'guide-entry-name') : element(isLedger ? 'th' : 'dt'), name);
       if (/\w\/\w/.test(name)) term.replaceChildren(...name.split(/(?<=\/)/).flatMap(piece => [piece, element('wbr')]));
-      const description = element('dd');
+      if (isLedger) term.scope = 'row';
+      const description = isList ? element('div', 'guide-entry-copy') : element(isLedger ? 'td' : 'dd');
       for (const [index, value] of [].concat(values).entries()) {
         const nodes = modelPairs ? [modelValue(value, nody)] : renderDescription(value);
         if (index > 0 && (modelPairs || secondaryAfterFirst)) {
@@ -102,7 +109,7 @@ Fill this template in Korean; output only these three lines:
       }
       if (nody) highlightNodyModels(term);
       row.append(term, description);
-      list.append(row);
+      items.append(row);
     }
     target.append(list);
   }
