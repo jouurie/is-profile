@@ -577,7 +577,7 @@
   #guide-body :is(.guide-leaf, .is-commands.is-leaf) { padding: 14px 16px; }
 }
 @media (max-width: 48rem) {
-  #guide-panel { --guide-section-size: 18px; --guide-name-size: 15px; --guide-value-size: 15px; --guide-text-size: 14px; --guide-note-size: 13px; }
+  #guide-panel { --guide-section-size: 18px; --guide-name-size: 15px; --guide-value-size: 15px; --guide-text-size: 14px; }
   #guide-body .isolde-guide-copy-heading { column-gap: 8px; }
   #guide-body .isolde-guide-section > .guide-values { gap: 10px 24px; padding: 12px 16px; }
   #guide-body .isolde-guide-copy-heading > .isolde-guide-subtitle { flex: 1 1 0; padding-inline-start: 30px; text-wrap: balance; }
