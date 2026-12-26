@@ -70,12 +70,16 @@ Fill this template in Korean; output only these three lines:
     return block;
   }
 
-  // The three moments to use a guide share one window; the linked guide follows them.
+  // Timing lists stay as items; the linked guide follows them.
   function usage(target, group, guideParagraphs) {
     const block = section(target, group.title);
-    const moments = group.lines.filter(line => !line.startsWith('https://'));
-    windowFrame(block, moments.map(line => textPane(guideParagraphs(line))), ['thirds'], 'ul', 'is-moments');
-    block.append(...guideParagraphs(group.lines.filter(line => line.startsWith('https://'))));
+    const list = element('ul', 'isolde-guide-list');
+    for (const line of group.lines.filter(line => !line.startsWith('https://'))) {
+      const item = element('li');
+      item.append(...guideParagraphs(line));
+      list.append(item);
+    }
+    block.append(list, ...guideParagraphs(group.lines.filter(line => line.startsWith('https://'))));
   }
 
   /* A tier is named first, then its main models and the ones to alternate with. Plain advice reads as a name with its sentence below. */
@@ -100,27 +104,25 @@ Fill this template in Korean; output only these three lines:
     target.append(list);
   }
 
-  /* One window, panes of different widths. The entry count decides the tracery; a knot sits where bars meet. */
-  const traceries = {
-    1: ['full'], 2: ['wide'], 3: ['thirds'], 4: ['wide', 'narrow'], 5: ['thirds', 'wide'], 6: ['thirds', 'thirds'],
-    8: ['wide', 'thirds', 'thirds'], 9: ['wide', 'thirds', 'narrow', 'wide'], 10: ['wide', 'thirds', 'narrow', 'thirds']
-  };
-  const barSpans = { full: ['12'], wide: ['7', '5'], narrow: ['5', '7'], thirds: ['4', '4', '4'] };
-
-  function windowFrame(target, panes, bars = traceries[panes.length], tag = 'ul', className = '') {
-    const frame = element(tag, `guide-window ${className}`.trim());
-    const queue = [...panes];
-    bars.forEach((bar, row) => {
-      barSpans[bar].forEach((span, index) => {
-        const pane = queue.shift();
-        if (span !== '12') pane.classList.add(`pane-${span}`);
-        if (index && row > 0) pane.classList.add('knot-start');
-        if (index && row < bars.length - 1) pane.classList.add('knot-end');
-        frame.append(pane);
-      });
-    });
+  /* The one framed group of a topic. The values that decide most come first; the others follow on one line each. */
+  function valueFrame(target, items, lead = items.length) {
+    const frame = element('dl', 'guide-window is-values');
+    items.slice(0, lead).forEach(item => item.classList.add('is-main'));
+    frame.append(...items);
     target.append(frame);
-    return frame;
+  }
+
+  /* Two answers to one question stand side by side with a rule between them. */
+  function columns(target, panes) {
+    const list = element('ul', 'guide-columns');
+    list.append(...panes);
+    target.append(list);
+  }
+
+  function entryList(target, items, form) {
+    const list = element('ul', `isolde-guide-entries ${form}`);
+    list.append(...items);
+    target.append(list);
   }
 
   function namedPane(name, nodes, nody) {
@@ -139,25 +141,26 @@ Fill this template in Korean; output only these three lines:
     return pane;
   }
 
-  /* A model with several versions sets them side by side across the whole window. */
-  function modelWindow(target, entries, guideParagraphs, nody = false) {
-    const versioned = [].concat(...entries.map(([name, values]) => [[name, [].concat(values).flatMap(value => value.split(/\n+/))]]));
-    const panes = versioned.map(([name, lines]) => {
+  /* Models read as names with a sentence; the one with several versions lists them beside its name. */
+  function modelList(target, items, middle) {
+    entryList(target, items.slice(0, middle), 'is-columns');
+    entryList(target, [items[middle]], 'is-versions');
+    if (items.length > middle + 1) entryList(target, items.slice(middle + 1), 'is-columns');
+  }
+
+  function modelEntries(target, entries, guideParagraphs, nody = false) {
+    const versioned = entries.map(([name, values]) => [name, [].concat(values).flatMap(value => value.split(/\n+/))]);
+    modelList(target, versioned.map(([name, lines]) => {
       if (lines.length === 1) return namedPane(name, guideParagraphs(lines[0]), nody);
-      const versions = lines.map(line => {
+      return namedPane(name, lines.map(line => {
         const [version, copy] = splitRow(line, ': ');
         const item = element('div', 'guide-version');
         item.append(element('strong', '', version), ...guideParagraphs(copy));
         return item;
-      });
-      return namedPane(name, versions, nody);
-    });
-    const middle = versioned.findIndex(([, lines]) => lines.length > 1);
-    const after = panes.length - middle - 1;
-    windowFrame(target, panes, [...traceries[middle], 'full', ...(after ? traceries[after] : [])]);
+      }), nody);
+    }), versioned.findIndex(([, lines]) => lines.length > 1));
   }
 
-  /* A setting is read by its value; the name sits small above it. */
   function settingValue([name, value], tag = 'div') {
     const item = element(tag);
     const term = label(element('dt'), name);
@@ -169,21 +172,10 @@ Fill this template in Korean; output only these three lines:
     return item;
   }
 
-  function valueWindow(target, entries, bars) {
-    return windowFrame(target, entries.map(entry => settingValue(entry)), bars, 'dl', 'is-values');
-  }
-
-  function valueWall(target, entries) {
-    const wall = element('dl', 'guide-values');
+  function valueWall(target, entries, form = 'guide-values') {
+    const wall = element('dl', form);
     wall.append(...entries.map(entry => settingValue(entry)));
     target.append(wall);
-    return wall;
-  }
-
-  function pairUp(target, sections, form = '') {
-    const pair = element('div', `guide-pair ${form}`.trim());
-    pair.append(...sections);
-    target.append(pair);
   }
 
   /* Scenes climb one shared scale from 1,024 to 4,096, so a higher budget stands further along. */
@@ -216,24 +208,17 @@ Fill this template in Korean; output only these three lines:
     return aside;
   }
 
-  /* Time runs on as a path, scenes stand open, turning points and cheats get their own surfaces. */
-  const commandForms = ['is-path', 'is-open', 'is-window', 'is-open', 'is-window', 'is-leaf'];
+  /* Time runs on as a path, short pairs read as lines, the rest stand in two columns, cheats keep apart. */
+  const commandForms = ['is-path', 'is-columns', 'is-lines', 'is-columns', 'is-lines', 'is-leaf'];
   function commandList(target, group, guideParagraphs, order) {
-    const block = section(target, group.title);
     const items = group.lines.map(line => {
       const [name, copy] = splitRow(line, ' | ');
       return namedPane(name, guideParagraphs(copy));
     });
-    const form = commandForms[order] ?? 'is-open';
-    if (form === 'is-window') windowFrame(block, items, items.length === 3 ? ['thirds'] : undefined);
-    else {
-      const list = element('ul', `isolde-guide-entries is-commands ${form}`);
-      list.append(...items);
-      block.append(list);
-    }
+    entryList(section(target, group.title), items, `is-commands ${commandForms[order] ?? 'is-columns'}`);
   }
 
-  /* The opening sentence leads; the two effects that answer each other share a window. */
+  /* The opening sentence leads; the two effects answer each other. */
   function budgetText(target, lines, guideParagraphs) {
     const block = section(target);
     const [lead, ...rest] = lines;
@@ -241,7 +226,7 @@ Fill this template in Korean; output only these three lines:
     const opening = element('div', 'guide-lead');
     opening.append(...guideParagraphs(lead));
     block.append(opening);
-    windowFrame(block, effects.map(line => textPane(guideParagraphs(line))));
+    columns(block, effects.map(line => textPane(guideParagraphs(line))));
     if (closing.length) block.append(...guideParagraphs(closing));
   }
 
@@ -397,7 +382,7 @@ Fill this template in Korean; output only these three lines:
         const [name, choices] = splitRow(economy, ': ');
         rows(section(target, group.title), [[name, [choices, economyNote]], ...rest.map(line => splitRow(line, ': '))], { modelPairs: true, form: 'isolde-guide-pairs' });
       } else if (group.title === '모델별 특징') {
-        modelWindow(part(section(target, group.title)), group.lines.map(line => splitRow(line, ': ')), guideParagraphs);
+        modelEntries(part(section(target, group.title)), group.lines.map(line => splitRow(line, ': ')), guideParagraphs);
       } else {
         leaf(section(target, group.title), guideParagraphs(group.lines));
       }
@@ -424,17 +409,17 @@ Fill this template in Korean; output only these three lines:
       return [section(values, title), lines.filter(valued).map(line => splitRow(line, ': ')), lines.filter(line => !valued(line))];
     };
     const [common, commonValues, commonNotes] = group('공통 설정');
-    valueWindow(common, commonValues);
+    valueFrame(common, commonValues.map(entry => settingValue(entry)));
     notes(common, commonNotes);
 
-    // Token budgets and named levels are two different dials, so each has its own pane.
+    // Token budgets and named levels are two different dials, so each has its own list.
     const [models, modelValues] = group('모델별 추론값');
     const dials = [entry => /^\d/.test(entry[1]), entry => !/^\d/.test(entry[1])].map(kind => {
       const pane = element('li');
-      valueWall(pane, modelValues.filter(kind));
+      valueWall(pane, modelValues.filter(kind), 'guide-contents');
       return pane;
     });
-    windowFrame(models, dials, ['narrow']);
+    columns(models, dials);
 
     // The defaults arrive as "기본 3,072 / 고가 기본 3,072 / …", with or without their own name.
     const [scenes, sceneValues, sceneNotes] = group('추론 조절');
@@ -447,7 +432,7 @@ Fill this template in Korean; output only these three lines:
     notes(base, sceneNotes.filter(line => !isDefault(line)));
 
     const [advice, adviceValues] = group('설정 참고');
-    windowFrame(advice, adviceValues.map(([name, copy]) => namedPane(name, guideParagraphs(copy))), ['narrow']);
+    columns(advice, adviceValues.map(([name, copy]) => namedPane(name, guideParagraphs(copy))));
     guideReference(target, '모델 추천', '모델별 특징은 ');
   }
 
@@ -488,13 +473,12 @@ Fill this template in Korean; output only these three lines:
         if (index === 0 || group.title === '예시') part(block);
       } else {
         const block = part(section(target, group.title));
-        // Fields that describe one thing stay in one pane: the people, the scene, the case, and what remains of it.
+        // Fields that describe one thing stay in one group: the people, the scene, the case, and what remains of it.
         const openers = ['mark', 'mode', 'herbSearch', 'userForm'];
         const panes = [];
         for (const [name, copy] of group.lines.map(line => splitRow(line, ': '))) {
           if (!panes.length || openers.includes(name)) {
-            panes.push(element('li'));
-            panes.at(-1).append(element('dl', 'guide-glossary'));
+            panes.push(element('dl', 'guide-glossary'));
           }
           const entry = element('div');
           const term = element('dt');
@@ -502,9 +486,9 @@ Fill this template in Korean; output only these three lines:
           const meaning = element('dd');
           meaning.append(...guideParagraphs(copy));
           entry.append(term, meaning);
-          panes.at(-1).firstChild.append(entry);
+          panes.at(-1).append(entry);
         }
-        windowFrame(block, panes, ['wide', 'full', 'narrow']);
+        block.append(...panes);
       }
     });
   }
@@ -560,20 +544,18 @@ Fill this template in Korean; output only these three lines:
   function nodySettings(target) {
     const conversation = settingsRoute(target, '채팅방 설정 → 대화');
     const response = section(conversation, '답변');
-    valueWindow(response, ['출력량: 길게', '최대 출력량: 6,000토큰', '추론 조절: 최대 권장', '로어북 예산: 50,000자', '출력 속도: 즉시'].map(value => splitRow(value, ': ')));
+    valueFrame(response, ['출력량: 길게', '최대 출력량: 6,000토큰', '추론 조절: 최대 권장', '로어북 예산: 50,000자', '출력 속도: 즉시'].map(value => settingValue(splitRow(value, ': '))), 2);
     response.append(element('p', 'isolde-guide-note', '응답 속도와 캐시 사용량이 부담되면 꼼꼼히로 낮춰 사용하세요.'));
-    pairUp(conversation, [
-      settingsRows(conversation, '추천 답변 문체', ['지문 표기: 안 씀', '인칭: 3인칭', '시제: 과거']),
-      settingsRows(conversation, '문체', ['지문 별표 쓰기: 끔'])]);
+    settingsRows(conversation, '추천 답변 문체', ['지문 표기: 안 씀', '인칭: 3인칭', '시제: 과거']);
+    settingsRows(conversation, '문체', ['지문 별표 쓰기: 끔']);
     const output = section(conversation, '출력 가이던스');
-    valueWindow(output, [['역할극 유지', '적용'], ['관계 진행', '적용'], ['분량과 리듬', '선택 적용']], ['thirds']);
+    valueWall(output, [['역할극 유지', '적용'], ['관계 진행', '적용'], ['분량과 리듬', '선택 적용']]);
     guideReference(output, '출력 가이던스', '가이던스 내용과 입력 위치는 ');
-    const manner = settingsRows(conversation, 'AI 연기 방식', ['이야기 전개: 차분하게 또는 적극적으로', '캐릭터 태도: 중립 또는 거칠게']);
-    const other = settingsRows(conversation, '기타', ['상태창 표시: 켬']);
-    other.append(element('p', 'isolde-guide-note', '상태창과 연결된 로어북이 있으므로, 상태창 표시를 켜 주세요.'));
-    pairUp(conversation, [manner, other]);
+    settingsRows(conversation, 'AI 연기 방식', ['이야기 전개: 차분하게 또는 적극적으로', '캐릭터 태도: 중립 또는 거칠게']);
+    settingsRows(conversation, '기타', ['상태창 표시: 켬'])
+      .append(element('p', 'isolde-guide-note', '상태창과 연결된 로어북이 있으므로, 상태창 표시를 켜 주세요.'));
     const memorySettings = settingsRoute(target, '채팅방 설정 → 기억');
-    const recent = settingsRows(memorySettings, '대화 기억 범위', ['최근 대화: 5턴']);
+    settingsRows(memorySettings, '대화 기억 범위', ['최근 대화: 5턴']);
     const memory = section(memorySettings, '장기기억 설정');
     valueWall(memory, [['요약 주기', '5턴'], ['요약 글자수', '6,000자'], ['자동으로 요약하기', '켬']]);
     memory.append(
@@ -581,7 +563,6 @@ Fill this template in Korean; output only these three lines:
       element('p', 'isolde-guide-note', '대화가 길어져 기억할 내용이 많아지면 요약 글자수를 늘리세요.')
     );
     guideReference(memory, '기억 지침', '요약 방식과 입력 위치는 ');
-    pairUp(memorySettings, [recent, memory], 'is-late');
   }
 
   function nodyGuide(target, title, groups, guideParagraphs) {
@@ -596,7 +577,7 @@ Fill this template in Korean; output only these three lines:
       ], guideParagraphs);
     } else if (title === '모델 추천') {
       rows(section(target, '운용'), nodyModels, { modelPairs: true, nody: true, form: 'isolde-guide-pairs' });
-      modelWindow(part(section(target, '모델별 특징')), nodyModelNotes, guideParagraphs, true);
+      modelEntries(part(section(target, '모델별 특징')), nodyModelNotes, guideParagraphs, true);
       leaf(section(target, '참고'), guideParagraphs([
         '최소 2개 모델을 번갈아 사용해 말투와 전개의 치우침을 줄이세요.',
         '표현과 전개가 반복되면 모델을 교체하세요.'
@@ -607,7 +588,7 @@ Fill this template in Korean; output only these three lines:
     } else if (title === '기억 지침') {
       settingsPath(target, '채팅방 설정 → 기억 → 장기기억 설정');
       const block = copyBlock(target, '요약 방식', nodyMemory, null, true);
-      windowFrame(block, [
+      columns(block, [
         ['적용', '요약 방식 입력란에 붙여 넣으세요. 다음 요약부터 적용됩니다. 구간별 요약이 장기기억에 덧붙고, 확정 사실은 별도 목록으로 쌓입니다.'],
         ['주의', '중요한 약속이나 기한, 조건은 확정 사실이나 노트에도 남겨두세요.']
       ].map(([name, copy]) => namedPane(name, guideParagraphs(copy))));
@@ -758,8 +739,11 @@ Fill this template in Korean; output only these three lines:
           list.append(item);
         }
       } else {
-        windowFrame(block, group.lines.map(line => textPane(guideParagraphs(line))));
-        continue;
+        for (const line of group.lines) {
+          const item = element('li');
+          item.append(...guideParagraphs(line));
+          list.append(item);
+        }
       }
       block.append(list);
     }

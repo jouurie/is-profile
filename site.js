@@ -266,13 +266,8 @@
       }
       if (portrait) {
         portrait(entry);
-        const seal = element('span');
-        seal.className = 'witch-sigil person-title-sigil';
-        seal.dataset.sigil = entry.portraitId;
-        seal.setAttribute('aria-hidden', 'true');
         const id = entry.portraitId;
         if (id) signedHeading(title, title.textContent, id[0].toUpperCase() + id.slice(1));
-        title.prepend(seal);
         byId('people-picker-sigil').dataset.sigil = entry.portraitId ?? '';
       }
       if (role) {

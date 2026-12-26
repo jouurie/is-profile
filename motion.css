@@ -451,6 +451,15 @@ body:not([data-view="home"]) #site-content > .reading {
   }
 }
 
+/* The reading view follows the window: .945 at 1000px, 1 at 1440px, 1.3 at 3840px. */
+@property --view-scale { syntax: "<number>"; inherits: true; initial-value: 1; }
+@media (min-width: 60rem) {
+  :root { --view-scale: clamp(.94, calc(.82 + tan(atan2(100vw, 8000px))), 1.3); }
+  body[data-view]:not([data-view="home"]) #site-content > .reading > .reading-content { zoom: var(--view-scale); }
+  /* The cover and the bars already narrow with the root size, so they only follow a wider window. */
+  :is(.hero-copy, .site-header > *, .site-footer .section-nav > *) { zoom: max(1, var(--view-scale)); }
+}
+
 /* Center the reading view's index and content at a shared maximum width. */
 @media (width > 104rem) {
   body[data-view]:not([data-view="home"]) #site-content {
@@ -460,8 +469,6 @@ body:not([data-view="home"]) #site-content > .reading {
   body[data-view]:not([data-view="home"]) #site-content > .reading > .reading-content {
     max-inline-size: var(--reading-max-width);
     margin-inline: auto;
-    /* Convert the viewport-to-2560px ratio to a unitless zoom factor. */
-    zoom: clamp(1, tan(atan2(100vw, 2560px)), 1.5);
   }
   body[data-view]:not([data-view="home"]) #site-content .reading-content
     :is(
@@ -566,7 +573,7 @@ body:not([data-view="home"]) #site-content > .reading {
   .reading .entry-facts dt, #guide-body .isolde-guide-platform-tab,
   #people-directory .person-entry > #person-role { font-size: var(--note-size); }
   #guide-body .play-card-title { font-size: clamp(18px, calc(16px + .25vw), 20px); }
-  #guide-body .play-suggestions > li > p, #opening-entry .opening-preview p,
+  #opening-entry .opening-preview p,
   #opening-extra .entry-facts dd { font-size: var(--copy-size); }
 }
 
@@ -653,10 +660,6 @@ body:not([data-view="home"]) #site-content > .reading {
 .opening-gallery > [data-step]:is(:hover,:focus-visible) { color: var(--accent); }
 .opening-gallery > [data-step]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 #people-directory #person-title { display: flex; align-items: center; gap: round(nearest, .35em, 4px); }
-#person-title .person-title-sigil {
-  width: 1.35em; height: 1.15em; color: var(--accent);
-  align-self: flex-start; margin-block-start: round(nearest, .04em, 4px);
-}
 #opening-position { color: var(--muted); font-variant-numeric: tabular-nums; }
 #opening-entry #opening-read-button { margin: 0 0 0 auto; }
 #site-content #opening-extra { margin: 0; padding: 0; border: 0; }
