@@ -265,3 +265,11 @@ body #site-content.isolde-nody > .reading.is-refined-stage > .reading-content {
 .isolde-nody:has(details[open] > summary > #open-jump-is-guide-topic-7) label.guide-reference[for="read-jump-is-guide-topic-7"] { display: inline-flex; }
 .isolde-nody:has(details[open] > summary > #open-jump-is-person-0) label.entry-related[for="read-jump-is-person-0"],
 .isolde-nody:has(details[open] > summary > #open-jump-is-term-10) label.entry-related[for="read-jump-is-term-10"] { display: inline-block; }
+
+@media (max-width: 550px) {
+  #music-heading > .is-nody-bookmark-focus {
+    block-size: calc(14rem + 1px);
+    margin-block-start: -14rem;
+    scroll-margin: 0;
+  }
+}
