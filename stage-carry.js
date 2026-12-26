@@ -157,21 +157,6 @@
     const gutter = node.id === 'guide-panel' ? '0px' : '-4vw';
     return 'inset(' + (top - box.top) + 'px ' + gutter + ' ' + (box.bottom - bottom) + 'px ' + gutter + ')';
   }
-  /* The graphics card may freeze for a moment when it first draws a page.
-     The stroke waits out the freeze and goes on from where it stopped, instead of jumping to its end. */
-  function steady(leaf) {
-    let before = performance.now();
-    const step = now => {
-      if (last !== leaf) return;
-      const lost = now - before - 17;
-      before = now;
-      if (lost > 24) for (const animation of document.getAnimations()) {
-        if (animation.playState === 'running' && animation.effect?.getComputedTiming().endTime < 2000) animation.currentTime = Math.max(0, animation.currentTime - lost);
-      }
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
   function stroke(change, kind, back, leaves) {
     // A change inside a running change belongs to the same stroke.
     if (changing || still() || !document.startViewTransition) { change(); return; }
@@ -187,7 +172,8 @@
       if (kind === 'record') root.style.setProperty('--turn-clip', reach(leaves.find(node => node.getClientRects().length)));
     });
     last = leaf;
-    leaf.ready.then(() => steady(leaf)).catch(() => {});
+    // Keep the browser's timeline even when a frame is dropped or a turn is interrupted.
+    leaf.ready.catch(() => {});
     leaf.finished.catch(() => {}).then(() => {
       if (last !== leaf) return;
       last = null;
