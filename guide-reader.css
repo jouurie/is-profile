@@ -217,7 +217,7 @@
   font-size: var(--guide-note-size);
 }
 
-#guide-body p.isolde-guide-location { max-inline-size: 100%; margin-block: 0 32px; padding-block-end: 12px; background: linear-gradient(to right, rgb(170 184 255 / .3), transparent 62%) bottom / 100% 1px no-repeat; color: var(--accent); font-size: var(--note-size); line-height: round(nearest, 1.5em, 4px); }
+#guide-body p.isolde-guide-location { max-inline-size: 100%; margin-block: 0 48px; padding-block-end: 12px; background: linear-gradient(to right, rgb(170 184 255 / .3), transparent 62%) bottom / 100% 1px no-repeat; color: var(--accent); font-size: var(--note-size); line-height: round(nearest, 1.5em, 4px); }
 #guide-body .isolde-guide-location .isolde-guide-latin-mark { line-height: 0; }
 
 #guide-body .isolde-guide-section .isolde-guide-location + p {
