@@ -341,6 +341,7 @@ body:not([data-view="home"]) :is(#character-art, .character-art-soft) {
   align-content: center;
   transform: translateY(-100%);
 }
+.world-story-topic-back[aria-hidden="true"] { visibility: hidden; }
 /* While it is being read the card itself has turned over into the reading page. */
 .world-story-topic-toggle[aria-expanded="true"] ~ .world-story-topic-front { opacity: 0; }
 .world-story-topic-toggle:is(:focus-visible, [aria-expanded="true"]) ~ :is(.world-story-topic-front, .world-story-topic-back) {
