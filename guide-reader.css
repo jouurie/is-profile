@@ -361,7 +361,7 @@
 /* Reading order inside a topic: section title, name or value, then its sentence. */
 #guide-body dl { margin: 0; }
 #guide-body dl :is(dt, dd) { min-inline-size: 0; margin: 0; overflow-wrap: anywhere; word-break: keep-all; }
-#guide-body :is(.guide-entry-name, .guide-glossary dt) {
+#guide-body :is(:is(li, .guide-leaf, .guide-step-head) > strong, .guide-glossary dt) {
   display: block;
   inline-size: fit-content;
   max-inline-size: 100%;
@@ -371,14 +371,14 @@
   background: linear-gradient(to right, var(--accent), transparent) left bottom / 0 1px no-repeat;
   transition: background-size .3s ease-out, color .3s ease-out;
 }
-#guide-body .guide-entry-copy {
+#guide-body li > strong + div {
   margin-block-start: 8px;
   font-size: var(--guide-text-size);
   line-height: 1.7;
   color: var(--ink);
   text-wrap: pretty;
 }
-#guide-body :is(.guide-entry-name, .guide-value) .isolde-guide-whole { white-space: nowrap; }
+#guide-body :is(strong, .guide-value) .isolde-guide-whole { white-space: nowrap; }
 
 /* A window: one frame, panes of unequal width, a knot where its bars meet. */
 #guide-body { container-type: inline-size; }
@@ -396,7 +396,7 @@
 }
 #guide-body :is(p, .guide-lead, .isolde-guide-code) + :is(.guide-window, .guide-leaf) { margin-block-start: 28px; }
 #guide-body .guide-window + :is(p, a) { margin-block-start: 24px; }
-#guide-body .guide-pane {
+#guide-body .guide-window > * {
   position: relative;
   grid-column: span 12;
   min-inline-size: 0;
@@ -415,13 +415,13 @@
 #guide-body .pane-end { grid-column: 6 / -1; grid-row: span 2; }
 #guide-body :is(.pane-tall, .pane-end) { display: grid; align-content: center; }
 /* The pane that carries the most is the one already lit. */
-#guide-body :is(.pane-tall, .guide-pane:has(.guide-version)) { background-color: var(--guide-glass-lit); }
-#guide-body .guide-pane:is(:active, :focus-within) { background-size: 100% 100%; border-color: var(--accent); }
+#guide-body :is(.pane-tall, .guide-window > :has(.guide-version)) { background-color: var(--guide-glass-lit); }
+#guide-body .guide-window > :is(:active, :focus-within) { background-size: 100% 100%; border-color: var(--accent); }
 @media (hover: hover) {
-  #guide-body .guide-pane:hover { background-size: 100% 100%; border-color: var(--accent); }
+  #guide-body .guide-window > :hover { background-size: 100% 100%; border-color: var(--accent); }
 }
-#guide-body .guide-pane::before,
-#guide-body .guide-pane::after {
+#guide-body .guide-window > ::before,
+#guide-body .guide-window > ::after {
   position: absolute;
   z-index: 1;
   inset-inline-start: -6px;
@@ -437,17 +437,17 @@
 #guide-body .knot-end::after { inset-block-start: calc(100% + 6px); }
 #guide-body .knot-side::before { inset-inline-start: calc(100% + 6px); inset-block-start: -6px; }
 
-#guide-body .guide-window .guide-entry-name { font-size: var(--guide-display-size); line-height: 1.2; }
-#guide-body .guide-window:has(.guide-version) :is(.pane-tall, .pane-end) .guide-entry-name { font-size: calc(var(--guide-display-size) * 1.25); }
-#guide-body .guide-pane:is(:active, :focus-within) > .guide-entry-name { background-size: 100% 1px; color: var(--ink); }
+#guide-body .guide-window > li > strong { font-size: var(--guide-display-size); line-height: 1.2; }
+#guide-body .guide-window:has(.guide-version) :is(.pane-tall, .pane-end) > strong { font-size: calc(var(--guide-display-size) * 1.25); }
+#guide-body .guide-window > :is(:active, :focus-within) > strong { background-size: 100% 1px; color: var(--ink); }
 @media (hover: hover) {
-  #guide-body .guide-pane:hover > .guide-entry-name { background-size: 100% 1px; color: var(--ink); }
+  #guide-body .guide-window > :hover > strong { background-size: 100% 1px; color: var(--ink); }
 }
-#guide-body .guide-entry-copy:has(> .guide-version) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 28px 32px; margin-block-start: 20px; }
-#guide-body .guide-entry-copy:has(> .guide-version:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-#guide-body .guide-version > strong { display: block; margin-block-end: 6px; color: var(--ink); font: 400 20px/1.3 "KookminUniversitySunggokSerif", var(--body); }
-#guide-body .guide-pane > p { font-size: var(--guide-text-size); line-height: 1.7; }
-#guide-body .is-moments .guide-pane > p { font-size: 18px; line-height: 1.6; text-wrap: balance; }
+#guide-body li > div:has(> .guide-version) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 28px 32px; margin-block-start: 20px; }
+#guide-body li > div:has(> .guide-version:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+#guide-body .guide-version > strong { display: block; margin-block-end: 6px; color: var(--ink); font: 400 22px/1.3 "KookminUniversitySunggokSerif", var(--body); }
+#guide-body .guide-window > * > p { font-size: var(--guide-text-size); line-height: 1.7; }
+#guide-body .is-moments > li > p { font-size: 18px; line-height: 1.6; text-wrap: balance; }
 #guide-body .guide-lead > p { font-size: 22px; line-height: 1.6; text-wrap: pretty; }
 
 /* Settings are read by value: the name sits small above it. */
@@ -492,7 +492,7 @@
   background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%);
   border-inline-start: 3px solid var(--accent);
 }
-#guide-body .guide-leaf > .guide-entry-name + * { margin-block-start: 12px; }
+#guide-body .guide-leaf > strong + * { margin-block-start: 12px; }
 #guide-body .guide-leaf > p { font-size: 17px; line-height: 1.7; }
 #guide-body .guide-leaf > .isolde-guide-note { margin-block-start: 20px; font-size: var(--guide-text-size); }
 
@@ -513,7 +513,7 @@
 }
 #guide-body .isolde-guide-pairs > li { padding: 28px 28px 30px; }
 #guide-body .isolde-guide-pairs::before { content: ""; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; inline-size: 26px; block-size: 26px; background: var(--accent); mask: var(--guide-bud); }
-#guide-body .isolde-guide-pairs .guide-entry-name { color: var(--accent); font-size: var(--guide-display-size); }
+#guide-body .isolde-guide-pairs > li > strong { color: var(--accent); font-size: var(--guide-display-size); }
 #guide-body .isolde-model-flow { display: grid; justify-items: start; }
 #guide-body .isolde-model-chip { color: var(--ink); font-size: 20px; line-height: 1.5; text-wrap: pretty; }
 #guide-body .isolde-model-chip + .isolde-model-chip { font-size: 17px; }
@@ -524,17 +524,17 @@
 
 /* Names with a sentence below, open on the panel. */
 #guide-body .isolde-guide-entries { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
-#guide-body .isolde-guide-entries > li:is(:active, :focus-within) > .guide-entry-name { background-size: 100% 1px; color: var(--ink); }
+#guide-body .isolde-guide-entries > li:is(:active, :focus-within) > strong { background-size: 100% 1px; color: var(--ink); }
 @media (hover: hover) {
-  #guide-body :is(.isolde-guide-entries, .isolde-guide-pairs) > li:hover > .guide-entry-name { background-size: 100% 1px; color: var(--ink); }
+  #guide-body :is(.isolde-guide-entries, .isolde-guide-pairs) > li:hover > strong { background-size: 100% 1px; color: var(--ink); }
 }
 #guide-body .isolde-guide-entries.is-thread { gap: 0; }
 #guide-body .is-thread > li { position: relative; padding: 0 0 36px 34px; }
 #guide-body .is-thread > :last-child { padding-block-end: 0; }
 #guide-body .is-thread > li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 7px; inline-size: 18px; block-size: 18px; background: var(--accent); mask: var(--guide-bud); }
 #guide-body .is-thread > :not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 8.5px; inset-block: 32px 2px; inline-size: 1px; background: linear-gradient(var(--guide-bar), transparent); }
-#guide-body .is-commands .guide-entry-name { background-size: 68% 1px; padding-block-end: 2px; }
-#guide-body .is-commands code { font: inherit; }
+#guide-body .is-commands > li > strong { background-size: 68% 1px; padding-block-end: 2px; }
+#guide-body :is(.is-commands, .guide-window) code { font: inherit; }
 #guide-body .is-commands:is(.is-open, .is-leaf) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
 #guide-body .is-commands.is-path { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
 #guide-body .is-path > li { position: relative; padding: 34px 24px 0 0; }
@@ -543,18 +543,23 @@
 #guide-body .is-path > :last-child::after { background: linear-gradient(to right, var(--guide-bar), transparent); }
 #guide-body .is-commands.is-leaf { padding: 24px 28px; background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%); border-inline-start: 3px solid var(--accent); }
 
+/* The open mark follows the title, so every title starts at the same line. */
+#guide-body .memory-text > summary { list-style: none; }
+#guide-body .memory-text > summary::-webkit-details-marker { display: none; }
+#guide-body .memory-text > summary::after { content: ""; display: inline-block; inline-size: 8px; block-size: 10px; margin-inline-start: 12px; vertical-align: .1em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+#guide-body .memory-text[open] > summary::after { rotate: 90deg; }
 /* Field names of the status window read like a glossary, gathered by what they describe. */
 #guide-body .guide-glossary { columns: 1; column-gap: 40px; }
-#guide-body .pane-12 > .guide-glossary { columns: 2; }
+#guide-body :not([class*="pane-"]) > .guide-glossary { columns: 2; }
 #guide-body .guide-glossary > div { break-inside: avoid; padding-block-end: 20px; }
 #guide-body .guide-glossary > :last-child { padding-block-end: 0; }
-#guide-body .guide-glossary dt { font-size: 20px; }
+#guide-body .guide-glossary dt { font-size: 22px; }
 #guide-body .guide-glossary dd { margin-block-start: 2px; font-size: var(--guide-text-size); line-height: 1.6; }
 
 @container (max-width: 580px) {
-  #guide-body .guide-window > .guide-pane { grid-column: 1 / -1; grid-row: auto; padding: 20px 18px; }
+  #guide-body .guide-window > * { grid-column: 1 / -1; grid-row: auto; padding: 20px 18px; }
   #guide-body :is(.knot-start, .knot-side)::before, #guide-body .knot-end::after { content: none; }
-  #guide-body .guide-window > .guide-pane + .guide-pane::before { content: ""; inset-inline-start: 50%; inset-block-start: -6px; }
+  #guide-body .guide-window > * + *::before { content: ""; inset-inline-start: 50%; inset-block-start: -6px; }
   #guide-body .is-values .pane-tall dd { font-size: calc(var(--guide-value-size) * 1.15); }
   #guide-body .is-commands:is(.is-open, .is-leaf, .is-path) { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
   #guide-body .isolde-guide-pairs { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; background: linear-gradient(160deg, var(--guide-glass-lit), var(--guide-glass) 60%); }
@@ -567,7 +572,7 @@
   #guide-body .is-path > li::after { inset: 28px auto -26px 9.5px; block-size: auto; inline-size: 1px; }
   #guide-body .is-path > :last-child::after { content: none; }
   #guide-body .guide-steps > li { padding-inline-start: min(var(--from), calc(100% - 15rem)); }
-  #guide-body .pane-12 > .guide-glossary { columns: 1; }
+  #guide-body :not([class*="pane-"]) > .guide-glossary { columns: 1; }
   #guide-body :is(.guide-leaf, .is-commands.is-leaf) { padding: 20px 18px; }
 }
 @media (max-width: 48rem) {

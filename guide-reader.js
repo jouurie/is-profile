@@ -83,7 +83,7 @@ Fill this template in Korean; output only these three lines:
     const list = element('ul', form);
     for (const [name, values] of entries) {
       const row = element('li');
-      const description = element('div', 'guide-entry-copy');
+      const description = element('div');
       for (const [index, value] of [].concat(values).entries()) {
         const nodes = modelPairs ? [modelValue(value, nody)] : renderDescription(value);
         if (index > 0 && modelPairs) {
@@ -94,7 +94,7 @@ Fill this template in Korean; output only these three lines:
         }
         description.append(...nodes);
       }
-      row.append(label(element('strong', 'guide-entry-name'), name), description);
+      row.append(label(element('strong'), name), description);
       list.append(row);
     }
     target.append(list);
@@ -114,7 +114,7 @@ Fill this template in Korean; output only these three lines:
       const above = row > 0, below = row < bars.length - 1;
       barSpans[bar].forEach((span, index) => {
         const pane = queue.shift();
-        pane.classList.add('guide-pane', `pane-${span}`);
+        if (span !== '12') pane.classList.add(`pane-${span}`);
         const inner = bar === 'end' ? span === 'end' : index > 0;
         if (inner && (above || (bar === 'tall' && index === 2))) pane.classList.add('knot-start');
         if (inner && (below || (bar === 'tall' && index === 1))) pane.classList.add('knot-end');
@@ -128,9 +128,9 @@ Fill this template in Korean; output only these three lines:
 
   function namedPane(name, nodes, nody) {
     const pane = element('li');
-    const title = label(element('strong', 'guide-entry-name'), name);
+    const title = label(element('strong'), name);
     if (nody) highlightNodyModels(title);
-    const copy = element('div', 'guide-entry-copy');
+    const copy = element('div');
     copy.append(...nodes);
     pane.append(title, copy);
     return pane;
@@ -201,7 +201,7 @@ Fill this template in Korean; output only these three lines:
       const head = element('div', 'guide-step-head');
       const grade = element('span', 'guide-step-level');
       grade.append(element('small', '', '추론 단계'), ' ', level);
-      head.append(element('strong', 'guide-entry-name', scene), grade);
+      head.append(element('strong', '', scene), grade);
       const range = element('div', 'guide-step-range');
       range.append(element('small', '', '추론값'), ' ', `${from} - ${to}`);
       step.append(head, range);
@@ -213,7 +213,7 @@ Fill this template in Korean; output only these three lines:
   /* Another layer of content (a fallback, a caution, a reference) stands on its own leaf. */
   function leaf(target, nodes, title) {
     const aside = element('div', 'guide-leaf');
-    if (title) aside.append(element('strong', 'guide-entry-name', title));
+    if (title) aside.append(element('strong', '', title));
     aside.append(...nodes);
     target.append(aside);
     return aside;
