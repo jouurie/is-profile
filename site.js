@@ -391,7 +391,11 @@
     function turnTo(button) {
       const current = buttons.findIndex(item => item.getAttribute('aria-selected') === 'true');
       const next = buttons.indexOf(button);
-      if (next !== current) turnRecord(() => choose(button), next < current, prefix === 'guide' ? panel : byId('profile-title').parentElement);
+      if (next === current) return;
+      // Topic changes replace the platform controls. Commit them together with
+      // the selection so rapid input never targets the outgoing panel.
+      if (prefix === 'guide') choose(button);
+      else turnRecord(() => choose(button), next < current, byId('profile-title').parentElement);
     }
     function choose(button) {
       if (button.getAttribute('aria-selected') === 'true') return;

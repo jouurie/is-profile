@@ -123,7 +123,20 @@
   translate: -50% 0;
   inline-size: min(100%, 280px);
   block-size: 12px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='12' viewBox='0 0 280 12'%3E%3Cpath d='M0 6H130M150 6H280' fill='none' stroke='%23aab8ff' stroke-opacity='.46' stroke-width='.8'/%3E%3Cpath d='M140 1L145 6 140 11 135 6Z' fill='none' stroke='%23aab8ff' stroke-opacity='.86' stroke-width='.8'/%3E%3Cpath d='M140 3.5L142.5 6 140 8.5 137.5 6Z' fill='%23aab8ff' fill-opacity='.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: linear-gradient(to right, var(--accent) calc(50% - 10px), transparent calc(50% - 10px) calc(50% + 10px), var(--accent) calc(50% + 10px)) center / 100% 1px no-repeat;
+  opacity: .46;
+  pointer-events: none;
+}
+#guide-body :is(.isolde-guide-section.isolde-guide-part, .isolde-settings-route + .isolde-settings-route)::after {
+  content: "";
+  position: absolute;
+  inset: -4px auto auto calc(50% - 4px);
+  width: 8px; height: 8px;
+  box-sizing: border-box;
+  transform: rotate(45deg);
+  border: 1px solid var(--accent);
+  background: linear-gradient(var(--accent), var(--accent)) center / 4px 4px no-repeat;
+  opacity: .84;
   pointer-events: none;
 }
 
@@ -217,7 +230,7 @@
   font-size: var(--guide-note-size);
 }
 
-#guide-body p.isolde-guide-location { max-inline-size: 100%; margin-block: 0 36px; padding-block-end: 10px; background: linear-gradient(to right, rgb(170 184 255 / .3), transparent 62%) bottom / 100% 1px no-repeat; color: var(--accent); font-size: var(--note-size); line-height: round(nearest, 1.5em, 4px); }
+#guide-body p.isolde-guide-location { max-inline-size: 100%; margin-block: 0 clamp(36px, 3.5vw, 48px); padding-block-end: 10px; background: linear-gradient(to right, rgb(170 184 255 / .3), transparent 62%) bottom / 100% 1px no-repeat; color: var(--accent); font-size: var(--note-size); line-height: round(nearest, 1.5em, 4px); }
 #guide-body .isolde-guide-location .isolde-guide-latin-mark { line-height: 0; }
 
 #guide-body .isolde-guide-section .isolde-guide-location + p {
@@ -502,7 +515,8 @@
 #guide-body .isolde-guide-pairs > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 20px; align-items: baseline; }
 #guide-body .isolde-guide-pairs > li > strong { position: relative; padding-inline-start: 28px; }
 #guide-body .isolde-guide-pairs > li > strong::before { inset-inline-start: 0; }
-#guide-body .isolde-guide-pairs > li + li { padding-block-start: 24px; background: linear-gradient(to right, var(--guide-bar), transparent) top / 100% 1px no-repeat; }
+#guide-body .isolde-guide-pairs > li + li { position: relative; padding-block-start: 24px; }
+#guide-body .isolde-guide-pairs > li + li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; pointer-events: none; background: linear-gradient(to right, var(--guide-bar), transparent) top / 100% 1px no-repeat; }
 #guide-body .isolde-guide-pairs > li > strong + div { margin: 0; }
 #guide-body .isolde-model-flow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 #guide-body .isolde-model-chip { color: var(--ink); font-size: var(--guide-text-size); line-height: 1.6; text-wrap: pretty; }

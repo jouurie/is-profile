@@ -661,7 +661,7 @@ Fill this template in Korean; output only these three lines:
       renderPlatformContent(panel, id, context);
     };
     const turnTo = index => {
-      if (index !== selectedByTopic.get(title)) window.stageCarry.turnRecord(() => select(index), index === 0, body);
+      if (index !== selectedByTopic.get(title)) select(index);
     };
     buttons.forEach((button, index) => {
       button.addEventListener('click', () => turnTo(index));
