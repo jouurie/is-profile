@@ -46,7 +46,7 @@
 #guide-panel {
   --guide-section-size: 22px;
   --guide-name-size: 18px;
-  --guide-value-size: 17px;
+  --guide-value-size: 18px;
   --guide-text-size: 16px;
   --guide-corner: 14px;
   --guide-corner-shape: scoop;
@@ -406,7 +406,7 @@
   position: relative;
   grid-column: span 12;
   min-inline-size: 0;
-  padding: 16px 20px;
+  padding: 24px;
   background: radial-gradient(120% 100% at 50% 0, color-mix(in srgb, var(--accent) 30%, transparent), transparent 78%) top / 100% 0 no-repeat, var(--guide-glass);
   border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--night));
   border-radius: var(--guide-corner);
@@ -455,7 +455,7 @@
 #guide-body :is(.guide-values, .is-values) dd { margin: 2px 0 0; color: var(--ink); font: 400 var(--guide-text-size)/1.5 var(--body); }
 #guide-body :is(.guide-values, .is-values) dd > small { color: var(--muted); font-size: var(--guide-note-size); white-space: nowrap; }
 #guide-body .guide-values { display: flex; flex-wrap: wrap; gap: 14px 36px; }
-#guide-body .isolde-guide-section > .guide-values { padding: 14px 20px; background: var(--guide-glass); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--night)); border-radius: var(--guide-corner); corner-shape: var(--guide-corner-shape); }
+#guide-body .isolde-guide-section > .guide-values { padding: 24px; background: var(--guide-glass); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--night)); border-radius: var(--guide-corner); corner-shape: var(--guide-corner-shape); }
 #guide-body .isolde-guide-code::after { content: ""; display: block; position: sticky; inset-block-end: calc(-1 * var(--code-pad)); block-size: calc(var(--code-pad) * 1.6); margin-block: calc(var(--code-pad) * -.6) calc(-1 * var(--code-pad)); background: linear-gradient(transparent, var(--night)); pointer-events: none; opacity: 0; animation: guide-code-more linear both; animation-timeline: scroll(nearest); }
 @keyframes guide-code-more { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
 #guide-body .pane-5 > .guide-values:not(:has(> :nth-child(4))) { display: grid; align-content: space-between; block-size: 100%; }
@@ -488,7 +488,7 @@
 
 /* Another layer of content stands on a leaf of its own. */
 #guide-body .guide-leaf {
-  padding: 16px 22px;
+  padding: 24px;
   background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%);
   border-inline-start: 3px solid var(--accent);
 }
@@ -511,7 +511,7 @@
   /* Equal rows keep the cross on their seam. */
   grid-auto-rows: 1fr;
 }
-#guide-body .isolde-guide-pairs > li { padding: 18px 22px 20px; }
+#guide-body .isolde-guide-pairs > li { padding: 24px; }
 #guide-body .isolde-guide-pairs::before { content: ""; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; inline-size: 26px; block-size: 26px; background: var(--accent); mask: var(--guide-bud); }
 #guide-body .isolde-guide-pairs > li > strong { color: var(--accent); }
 #guide-body .isolde-model-flow { display: grid; justify-items: start; }
@@ -540,7 +540,7 @@
 #guide-body .is-path > li::before { content: ""; position: absolute; inset: 0 auto auto 0; inline-size: 20px; block-size: 20px; background: var(--accent); mask: var(--guide-bud); }
 #guide-body .is-path > li::after { content: ""; position: absolute; inset: 9.5px 6px auto 26px; block-size: 1px; background: var(--guide-bar); }
 #guide-body .is-path > :last-child::after { background: linear-gradient(to right, var(--guide-bar), transparent); }
-#guide-body .is-commands.is-leaf { padding: 16px 22px; background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%); border-inline-start: 3px solid var(--accent); }
+#guide-body .is-commands.is-leaf { padding: 24px; background: linear-gradient(100deg, var(--guide-glass-lit), var(--guide-glass) 70%); border-inline-start: 3px solid var(--accent); }
 
 /* The open mark follows the title, so every title starts at the same line. */
 #guide-body .memory-text > summary { list-style: none; }
@@ -556,10 +556,10 @@
 #guide-body .guide-glossary dd { margin-block-start: 2px; font-size: var(--guide-text-size); line-height: 1.6; }
 
 @container (max-width: 580px) {
-  #guide-body .guide-window > * { grid-column: 1 / -1; grid-row: auto; padding: 14px 16px; }
+  #guide-body .guide-window > * { grid-column: 1 / -1; grid-row: auto; padding: 16px; }
   #guide-body .knot-start::before, #guide-body .knot-end::after { content: none; }
   #guide-body .guide-window > * + *::before { content: ""; inset-inline-start: 50%; inset-block-start: -6px; }
-  #guide-body .guide-window.is-values > * { grid-column: span 6; padding: 10px 16px; }
+  #guide-body .guide-window.is-values > * { grid-column: span 6; }
   #guide-body .guide-window.is-values > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   #guide-body .guide-window.is-values > *::before { content: none; }
   #guide-body .is-commands:is(.is-open, .is-leaf, .is-path) { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
@@ -574,12 +574,12 @@
   #guide-body .is-path > :last-child::after { content: none; }
   #guide-body .guide-steps > li { padding-inline-start: min(var(--from), calc(100% - 15rem)); }
   #guide-body :not([class*="pane-"]) > .guide-glossary { columns: 1; }
-  #guide-body :is(.guide-leaf, .is-commands.is-leaf) { padding: 14px 16px; }
+  #guide-body :is(.guide-leaf, .is-commands.is-leaf) { padding: 16px; }
 }
 @media (max-width: 48rem) {
   #guide-panel { --guide-section-size: 18px; --guide-name-size: 15px; --guide-value-size: 15px; --guide-text-size: 14px; }
   #guide-body .isolde-guide-copy-heading { column-gap: 8px; }
-  #guide-body .isolde-guide-section > .guide-values { gap: 10px 24px; padding: 12px 16px; }
+  #guide-body .isolde-guide-section > .guide-values { gap: 10px 24px; padding: 16px; }
   #guide-body .isolde-guide-copy-heading > .isolde-guide-subtitle { flex: 1 1 0; padding-inline-start: 30px; text-wrap: balance; }
   #guide-body .isolde-guide-copy-heading::after { display: none; }
   #guide-body .memory-text > summary { padding-inline-end: 108px; }
