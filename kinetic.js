@@ -83,7 +83,7 @@
     played = true;
     const run = begin('home'), scene = $('.scene'), portrait = $('#home-portrait'), W = innerWidth, H = innerHeight, narrow = W < 768;
     const stage = make('kx kx-home', scene); scene.insertBefore(stage, portrait);
-    const timers = [], at = (time, step) => timers.push(setTimeout(step, time));
+    const timers = [], at = (time, step) => timers.push(setTimeout(() => { try { step(); } catch (error) { run.end(); reportError(error); } }, time));
     /* 누르거나 굴리면 바로 완성된 화면이 된다. */
     const skip = () => run.end(), cues = ['pointerdown', 'keydown', 'wheel'];
     for (const cue of cues) addEventListener(cue, skip, { capture: true, passive: true });
@@ -207,5 +207,5 @@
 
   /* 이름에 쓰는 글꼴과 인물 그림이 온 뒤에 시작한다. 이름이 이미 나왔으면 다시 숨기지 않고 큰 글자만 보인다. */
   const heroType = ['#hero-latin', '#hero-name'].map(id => { const look = getComputedStyle($(id)); return document.fonts.load(`${look.fontStyle} ${look.fontWeight} 40px ${look.fontFamily.split(',')[0]}`, $(id).textContent).catch(() => {}); });
-  Promise.all([window.firstSceneReady, ...heroType]).then(() => home(!root.dataset.kx));
+  Promise.all([window.firstSceneReady, ...heroType]).then(() => home(!root.dataset.kx)).catch(error => { running.get('home')?.(); ready(); reportError(error); });
 })();
