@@ -1,0 +1,618 @@
+<!doctype html>
+<!-- 캐릭터, 글, 페이지 구성 © rie.nz. 무단 사용 금지
+     © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+     이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. -->
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8"><meta name="copyright" content="© rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다." data-notice><meta name="dcterms.rights" content="© rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice." data-notice><script type="application/ld+json" data-notice>{"@context":"https://schema.org","@type":"WebPage","copyrightHolder":{"@type":"Organization","name":"rie.nz"},"copyrightNotice":"© rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다."}</script>
+  
+  
+  
+  <script src="page-guard.js?v=8bc42190"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>판결의 마녀</title>
+  <link rel="preconnect" href="https://cdn.imgchest.com">
+  <link rel="preload" as="image" href="https://cdn.imgchest.com/files/c6c763026766.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="https://cdn.imgchest.com/files/e6a4ae7e57c2.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2604-1@1.0/GraceSerif-Regular.woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="art/favicon.svg?v=1">
+  <link rel="stylesheet" href="site.css?v=20270101-hover1">
+  <link rel="stylesheet" href="details.css?v=20261231-light1">
+  <link rel="stylesheet" href="sigils/sigils.css">
+  <link rel="stylesheet" href="npc-catalog-preview-20261126.css?v=20261231-light1">
+  <link rel="stylesheet" href="music.css?v=20261231-light1">
+  <link rel="stylesheet" href="guide-reader.css?v=20270101-hover1">
+  <link rel="stylesheet" href="motion.css?v=20270101-clip1">
+  <script src="character.js?v=20270101-blur1" defer></script>
+  <script src="page-content.js?v=c79b21a45f36" defer></script>
+  <script src="profile-text.js?v=73021d668f9e" defer></script>
+  <script src="guide-reader.js?v=597ebb604c33" defer></script>
+  <script src="site.js?v=20261231-perf3" defer></script>
+  <script src="opening-reader.js?v=reader-frame-curse-20261126-7" defer></script>
+  <script src="ui-audio.js?v=turn-20261226" defer></script>
+  <script src="music.js?v=motion-light-20261225" defer></script>
+  <script src="motion.js?v=20270101-cue1" defer></script>
+  <script src="optical-upgrade.js?v=20261231-perf3" defer></script>
+  <script src="stage-carry.js?v=20261231-perf3" defer></script>
+  <script src="stage-motion.js?v=20261231-perf3" defer></script>
+  <script src="portrait-motion.js?v=20270101-skip1" defer></script>
+  <script src="lettering.js?v=20261231-ink2" defer></script>
+  <script src="kinetic.js?v=20270101-pace1" defer></script>
+  <!-- isolde lettering study -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&amp;family=Noto+Serif+JP:wght@400&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&amp;text=%E2%8C%84&amp;display=swap">
+  <link rel="stylesheet" href="type-and-art.css">
+  <link rel="stylesheet" href="optical-upgrade.css?v=20261231-light1">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&amp;family=Great+Vibes&amp;display=swap">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="isolde-stage-patch.css?v=20270101-clip1">
+  <link rel="stylesheet" href="opening-facts.css?v=20261229">
+  <link rel="stylesheet" href="stage-motion.css?v=20270101-blur1">
+  <link rel="stylesheet" href="lettering.css?v=20261231-ink2">
+  <link rel="stylesheet" href="kinetic.css?v=20270101-pace1"><script>document.documentElement.dataset.kx = "wait"</script>
+  <script>
+
+    document.documentElement.dataset.lettering =
+      new URLSearchParams(location.search).get("effects") === "off" ? "off" : "on";
+
+    function markIsoldeText(elementId, phrase, attribute) {
+      const element = document.getElementById(elementId);
+      if (!element || element.querySelector("[" + attribute + "]")) return;
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const start = node.data.indexOf(phrase);
+        if (start < 0) continue;
+        const range = document.createRange();
+        range.setStart(node, start);
+        range.setEnd(node, start + phrase.length);
+        const mark = document.createElement("span");
+        mark.setAttribute(attribute, "");
+        range.surroundContents(mark);
+        return;
+      }
+    }
+
+    function markIsoldePhrases() {
+      markIsoldeText("hero-quote", "“", "data-lettering-quote");
+      markIsoldeText("intro-hook", "‘마녀의 신부’", "data-study-term");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => requestAnimationFrame(markIsoldePhrases), { once: true });
+    window.addEventListener("hashchange", () => requestAnimationFrame(markIsoldePhrases));
+
+  </script>
+  <!-- end isolde lettering study -->
+</head>
+
+<body data-view="home">
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="engraving-paper" color-interpolation-filters="sRGB">
+        <!-- Lift the blue in pale paper only. The colored inks remain visible. -->
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 .9 .5 0 -.40"
+          result="paperMask" />
+        <feComponentTransfer in="SourceGraphic" result="coolPaper">
+          <feFuncR type="linear" slope=".80" />
+          <feFuncG type="linear" slope=".87" />
+          <feFuncB type="linear" slope="1.09" intercept=".025" />
+        </feComponentTransfer>
+        <feComposite in="coolPaper" in2="paperMask" operator="in" />
+        <feComposite in2="SourceGraphic" operator="over" />
+      </filter>
+    </defs>
+  </svg>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sigil-quill" viewBox="0 0 42 32">
+      <path
+        d="M13 24c2-4 4-9 11-15 4-3 9-5 15-6-2 5-5 8-9 10l-4 .5 2 1c-3 4-8 6-13 7L11 27m2-3c7-8 14-13 23-18M12 25c-4 3-9 3-9 1s5-4 10-2c4 2 9 3 13 1"
+        fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="sigil-diamond" viewBox="0 0 42 32">
+      <path d="m21 4 11 12-11 12-11-12zM21 10l5 6-5 6-5-6z" fill="none" stroke="currentColor" stroke-width="1.1" />
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="isolde-frame-corner" viewBox="0 0 22 22" fill="none" stroke="currentColor">
+      <path d="M0 22V0H22" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".6" />
+      <path d="M3 18V9Q9 9 9 3H18M9 9L17 17M13 15L15 13" stroke-width=".85" vector-effect="non-scaling-stroke"
+        opacity=".6" />
+    </symbol>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <img id="character-art" alt="" fetchpriority="high">
+    <img id="home-background" alt="">
+    <div id="home-stars-floor" class="home-stars home-stars--floor"></div>
+    <div id="home-stars" class="home-stars"></div>
+    <img id="home-portrait" alt="" fetchpriority="high">
+  </div>
+  <div class="frame" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+    <svg class="frame-corner frame-corner--top-left" viewBox="0 0 22 22" focusable="false">
+      <use href="#isolde-frame-corner" />
+    </svg>
+    <svg class="frame-corner frame-corner--top-right" viewBox="0 0 22 22" focusable="false">
+      <use href="#isolde-frame-corner" />
+    </svg>
+    <svg class="frame-corner frame-corner--bottom-left" viewBox="0 0 22 22" focusable="false">
+      <use href="#isolde-frame-corner" />
+    </svg>
+    <svg class="frame-corner frame-corner--bottom-right" viewBox="0 0 22 22" focusable="false">
+      <use href="#isolde-frame-corner" />
+    </svg>
+  </div>
+
+  <header class="site-header" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+    
+    <div class="brand-group">
+      <a class="brand" href="#home" aria-label="홈">
+        <svg class="brand-sigil" aria-hidden="true">
+          <use id="brand-sigil" href="#sigil-quill"></use>
+        </svg>
+        <span id="brand-name" lang="en"></span>
+      </a>
+      <details class="other-characters" hidden>
+        <summary><span>캐릭터 목록</span><span class="current-character" lang="en"></span></summary>
+        <div class="other-list">
+          <a href="../index.html">소개 페이지</a>
+          <a href="../ww-profile/index.html">와이어트, 웨이드</a>
+          <a href="../ig-profile/index.html">이결</a>
+          <a href="../cr-profile/index.html">채린</a>
+          <a href="../sh-profile/index.html">세혁</a>
+          <a href="./index.html" aria-current="page">판결의 마녀</a>
+        </div>
+      </details>
+    </div>
+    <div class="menu">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-label">메뉴</span> <span class="menu-mark" aria-hidden="true"></span>
+      </button>
+      <nav id="site-menu" data-layout="branch" aria-label="페이지 메뉴" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+        
+        <div class="atlas-art" aria-hidden="true"><img alt=""><img alt=""></div>
+        <div class="atlas-rail" aria-label="목적지 선택">
+          <a href="#home">홈</a>
+          <a href="#intro">첫 만남</a>
+          <a href="#profile">프로필</a>
+          <a href="#world">세계관</a>
+          <a href="#openings">도입부</a>
+          <a href="#people">주변 인물</a>
+          <a href="#guide">이용 가이드</a>
+          <a href="#music">플레이리스트</a>
+        </div>
+        <a class="atlas-destination" id="atlas-destination" href="#home" aria-label="홈 열기"><span></span><span
+            class="plate-en" lang="en" aria-hidden="true"></span></a>
+        <svg class="atlas-wire" aria-hidden="true" focusable="false">
+          <line />
+          <path class="atlas-wire-trace" pathLength="100" />
+          <circle r="2.5" />
+        </svg>
+      </nav>
+    </div>
+  </header>
+
+  <main id="site-content"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+    
+    <section class="hero" data-screen="home" aria-labelledby="hero-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="hero-copy">
+        <p id="hero-epithet" class="hero-epithet"><span></span><svg class="verdict" aria-hidden="true" focusable="false"
+            viewBox="0 0 156 40" fill="none" stroke="currentColor" stroke-linejoin="round">
+            <path opacity=".65" d="M0 20h40m67 0h45M19 17h18m73 0h16" />
+            <path fill="currentColor" stroke="none" d="m39 20 5-2 5 2-5 2zm62 0 5-2 5 2-5 2zm50 0 2-3 3 3-3 3z" />
+            <path d="M75 3v30m-11 4q10-1 11-9 1 8 11 9zm11-36 3 5-3 4-3-4z" />
+            <g class="balance-arm">
+              <path stroke-width="1.5" d="M54 9q4 5 13 2l8-2 8 2q9 3 13-2" />
+              <g class="left-pan">
+                <path d="m49 25 8-14 8 14m-16 0h16q-8 10-16 0z" />
+              </g>
+              <g class="right-pan">
+                <path d="m85 25 8-14 8 14m-16 0h16q-8 10-16 0z" />
+              </g>
+            </g>
+          </svg></p>
+        <h1 id="hero-heading" tabindex="-1">
+          <span id="hero-latin" class="hero-latin" lang="en"></span>
+          <span id="hero-name" class="hero-name"></span>
+        </h1>
+        <blockquote id="hero-quote"></blockquote>
+        <div id="home-meta">
+          <div class="work-meta" id="work-meta" hidden>
+            <ul id="work-tags" aria-label="장르와 키워드"></ul>
+            <button class="tw-trigger" id="tw-open" type="button" aria-haspopup="dialog" aria-controls="tw-dialog"
+              hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" width="12" height="12">
+                <path d="M8 2 15 14H1Z M8 6v4m0 2v.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt"
+                  stroke-linejoin="round" fill="none" />
+              </svg> TW</button>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="line-action" href="#intro">첫 만남</a>
+          <details class="chat-picker">
+            <summary id="character-link" class="line-action">대화 시작하기 <svg class="verdict-toggle" aria-hidden="true"
+                focusable="false" viewBox="0 0 16 16">
+                <path d="m2 5 6 6 6-6" stroke="currentColor" stroke-width="1.4" fill="none" />
+              </svg></summary>
+            <div class="chat-options">
+              <svg class="choice-rail" viewBox="0 0 320 48" preserveAspectRatio="none" aria-hidden="true"
+                focusable="false" fill="none" stroke="currentColor">
+                <path d="M16 3H156M164 3H304M16 45H156M164 45H304M160 14V34" />
+                <path opacity=".5" d="M35 5H154M166 5H285M35 43H154M166 43H285" />
+                <path d="M160 0l4 3-4 4-4-4zM160 41l4 4-4 3-4-3z" />
+                <path fill="currentColor" stroke="none" d="M159 3h2v2h-2zm0 40h2v2h-2z" />
+              </svg>
+              <svg class="choice-finial" viewBox="0 0 36 32" aria-hidden="true" focusable="false" fill="none"
+                stroke="currentColor">
+                <path d="M1 16Q13 15 16 3Q17 14 34 16Q17 18 16 29Q13 18 1 16ZM7 16l9-5 7 5-7 5z" />
+                <path d="M19 1q-8 8-1 11m1 19q-8-8-1-11M4 16h8m8 0h15" />
+                <path fill="currentColor" d="m16 14 2 2-2 2-2-2z" />
+              </svg>
+              <svg class="choice-finial" viewBox="0 0 36 32" aria-hidden="true" focusable="false" fill="none"
+                stroke="currentColor">
+                <path d="M1 16Q13 15 16 3Q17 14 34 16Q17 18 16 29Q13 18 1 16ZM7 16l9-5 7 5-7 5z" />
+                <path d="M19 1q-8 8-1 11m1 19q-8-8-1-11M4 16h8m8 0h15" />
+                <path fill="currentColor" d="m16 14 2 2-2 2-2-2z" />
+              </svg>
+              <a id="chat-elyn" target="_blank" rel="noopener">엘린</a>
+              <a id="chat-nody"
+                href="https://nody.mayoube.co.kr/character/31e26c69-eae4-4fac-81ac-4a48d6447a97"
+                target="_blank" rel="noopener">노디</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading is-refined-stage" data-screen="intro" aria-labelledby="intro-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="reading-content">
+        <h1 id="intro-heading" tabindex="-1">첫 만남</h1>
+        <div class="intro-layout">
+          <article><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+            
+            <p class="profile-lead" id="intro-hook" hidden></p>
+            <div class="is-intro-tabs" role="tablist" aria-label="첫 만남 기록">
+              <button type="button" id="intro-story-tab" role="tab" aria-controls="intro-copy" aria-selected="true"
+                class="is-side-tab" data-choice-index="I">장면 서사</button>
+              <button type="button" id="intro-clue-tab" role="tab" aria-controls="intro-clues" aria-selected="false"
+                tabindex="-1" class="is-side-tab" data-choice-index="II">심문 단서</button>
+            </div>
+            <div id="intro-passage">
+              <div class="passage-sources">
+                <span>성당 문 앞</span>
+                <a href="#world/parchment">젖은 판결문</a>
+                <a href="#world/mark">판결흔</a>
+              </div>
+              <div class="passage-lines" aria-live="polite" aria-atomic="true">
+                <div><b>장로의 말</b><span id="elder-statement"></span></div>
+                <div aria-hidden="true"><b>현장 기록</b><span>시신은 못도 밧줄도 없이 서 있다.</span></div>
+              </div>
+            </div>
+            <div class="prose is-intro-panel" id="intro-copy" role="tabpanel" aria-labelledby="intro-story-tab"
+              tabindex="0"></div>
+            <div class="prose is-intro-panel" id="intro-clues" role="tabpanel" aria-labelledby="intro-clue-tab"
+              tabindex="0" hidden></div>
+          </article>
+          <figure class="intro-plate is-illust-bleed" data-illustration-edge>
+            <img src="https://cdn.imgchest.com/files/3048326adfc3.webp"
+              alt="빗속 돌 아치 아래, 은발의 마녀 이졸데가 검은 장갑을 낀 손으로 동행 여성의 손목에 새겨진 판결흔을 살핀다." width="1774" height="887"
+              loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading is-refined-stage" data-screen="profile" aria-labelledby="profile-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="reading-content">
+        <h1 id="profile-heading" tabindex="-1">프로필</h1>
+        <div class="topic-navigation profile-navigation" id="profile-tabs" role="tablist" aria-label="프로필 항목"></div>
+        <div class="profile-record">
+          <div class="profile-portrait is-illust-bleed" data-illustration-edge aria-hidden="true" hidden><img alt="">
+          </div>
+          <article class="topic-panel" id="profile-panel" role="tabpanel" tabindex="0"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+            
+            <h2 id="profile-title"></h2>
+            <div class="prose" id="profile-body"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading is-refined-stage" data-screen="world" aria-labelledby="world-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="reading-content">
+        <h1 id="world-heading" tabindex="-1">세계관</h1>
+        <div class="world-intro">
+          <div class="prose" id="world-copy"></div>
+          <div class="world-plate is-illust-bleed" data-illustration-edge><img id="world-art" hidden alt=""><i
+              class="plate-rain" aria-hidden="true"></i></div>
+        </div>
+        <section class="chapter-group" id="world-terms" aria-labelledby="world-terms-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+          
+          <h2 id="world-terms-heading">세계관 사전</h2>
+          <div class="chapter-spread">
+            <div class="chapter-index">
+              <div class="is-choice-strip">
+                <button type="button" class="is-choice-arrow" data-strip-direction="previous" aria-label="이전 용어 보기"
+                  aria-controls="world-terms-list" disabled><svg viewBox="0 0 24 24" aria-hidden="true"
+                    focusable="false" fill="none">
+                    <path d="M5 12H19M14 8L19 12L14 16" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt"
+                      stroke-linejoin="miter" />
+                  </svg></button>
+                <ul class="chapter-list" id="world-terms-list"></ul>
+                <button type="button" class="is-choice-arrow" data-strip-direction="next" aria-label="다음 용어 보기"
+                  aria-controls="world-terms-list" disabled><svg viewBox="0 0 24 24" aria-hidden="true"
+                    focusable="false" fill="none">
+                    <path d="M5 12H19M14 8L19 12L14 16" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt"
+                      stroke-linejoin="miter" />
+                  </svg></button>
+              </div>
+              <select class="chapter-select" id="world-terms-select" aria-label="용어 선택"
+                aria-controls="world-term"></select>
+            </div>
+            <article class="chapter-entry" id="world-term" aria-labelledby="world-term-title"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+              
+              <h3 id="world-term-title"></h3>
+              <div class="world-term-art" id="world-term-frame" hidden>
+                <img id="world-term-art" width="256" height="256" loading="lazy" alt="" hidden>
+              </div>
+              <div class="prose" id="world-term-copy"></div>
+              <a class="entry-related" id="passage-return" href="#intro" hidden>성당 문 앞으로 돌아가기</a>
+            </article>
+          </div>
+        </section>
+        <section class="chapter-group" id="world-story-topics" aria-labelledby="world-story-topics-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+          
+          <h2 id="world-story-topics-heading">진행 소재</h2>
+          <div id="world-story-topics-copy"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="reading is-refined-stage" data-screen="openings" aria-labelledby="openings-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="reading-content">
+        <h1 id="openings-heading" tabindex="-1">도입부</h1>
+        <nav class="opening-gallery" aria-label="도입부 선택"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+          
+          <button type="button" data-step="-1" aria-controls="opening-list" aria-label="이전 도입부"><svg aria-hidden="true"
+              focusable="false" viewBox="0 0 44 24" fill="none">
+              <path d="M6 12h31M25 4l13 8-13 8 5-8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="m3 12 3-2 3 2-3 2z" fill="currentColor" />
+            </svg></button>
+          <ol id="opening-list"></ol>
+          <button type="button" data-step="1" aria-controls="opening-list" aria-label="다음 도입부"><svg aria-hidden="true"
+              focusable="false" viewBox="0 0 44 24" fill="none">
+              <path d="M6 12h31M25 4l13 8-13 8 5-8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="m3 12 3-2 3 2-3 2z" fill="currentColor" />
+            </svg></button>
+        </nav>
+        <article id="opening-entry" aria-labelledby="opening-title"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+          
+          <h2 id="opening-title" class="folio-sr" aria-live="polite"></h2>
+          <div class="folio-controls">
+            <span id="opening-position" aria-hidden="true"></span>
+            <button id="opening-read-button" class="line-action reader-trigger" type="button" aria-haspopup="dialog"
+              aria-controls="opening-reader"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3.5 2.5h6l3 3v8h-9zM9.5 2.5v3h3M5.5 8h5M5.5 10.5h3.5" fill="none" stroke="currentColor"
+                  stroke-width="1.25" stroke-linejoin="round" />
+              </svg> 전문 보기</button>
+          </div>
+          <section id="opening-extra" aria-labelledby="opening-extra-title"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+            
+            <h3 id="opening-extra-title">사건 정보</h3>
+            <div class="folio-notes">
+              <p class="prose" id="opening-copy"></p>
+              <p class="prose" id="opening-dialogue" hidden></p>
+              <dl class="entry-facts opening-notes" id="opening-notes" hidden>
+                <div>
+                  <dt>장소</dt>
+                  <dd id="opening-place"></dd>
+                </div>
+                <div>
+                  <dt>첫 단서</dt>
+                  <dd id="opening-clue"></dd>
+                </div>
+                <div id="opening-premise-row" hidden>
+                  <dt>사건 개요</dt>
+                  <dd id="opening-premise"></dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="reading is-refined-stage" data-screen="people" aria-labelledby="people-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="reading-content">
+        <h1 id="people-heading" tabindex="-1">주변 인물</h1>
+        <div class="prose people-intro" id="people-intro" hidden></div>
+        <div class="chapter-spread is-tarot-stage" id="people-directory" hidden>
+          <div class="chapter-index">
+            <h2 id="people-directory-heading">인물 선택</h2>
+            <div class="is-choice-strip">
+              <button type="button" class="is-choice-arrow" data-strip-direction="previous" aria-label="이전 인물 보기"
+                aria-controls="people-list" disabled><svg aria-hidden="true" focusable="false">
+                  <use href="#arrow"></use>
+                </svg></button>
+              <ul class="chapter-list" id="people-list" aria-labelledby="people-directory-heading"></ul>
+              <button type="button" class="is-choice-arrow" data-strip-direction="next" aria-label="다음 인물 보기"
+                aria-controls="people-list" disabled><svg aria-hidden="true" focusable="false">
+                  <use href="#arrow"></use>
+                </svg></button>
+            </div>
+            <div class="people-picker">
+              <span class="witch-sigil" id="people-picker-sigil" aria-hidden="true"></span>
+              <select class="chapter-select" id="people-select" aria-label="인물 선택"
+                aria-controls="person-entry"></select>
+            </div>
+          </div>
+          <article class="chapter-entry person-entry" id="person-entry" aria-labelledby="person-title"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+            
+            <button type="button" class="is-tarot-card" id="person-portrait-button" aria-haspopup="dialog"
+              aria-controls="person-portrait-dialog" hidden>
+              <img id="person-plate" width="448" height="672" loading="lazy" decoding="async" alt="">
+              <img id="person-preview" width="416" height="608"
+                sizes="(max-width: 48rem) min(58vw, 15rem), (min-width: 60rem) clamp(13rem, 30vh, 27rem), 160px"
+                decoding="async" alt="">
+            </button>
+            <div class="is-person-notes">
+              <header class="person-heading"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+                
+                <span class="person-role" id="person-role"></span>
+                <h2 id="person-title"></h2>
+              </header>
+              <div class="prose" id="person-copy"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading is-refined-stage" data-screen="guide" aria-labelledby="guide-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="reading-content">
+        <h1 id="guide-heading" tabindex="-1">이용 가이드</h1>
+        <div class="topic-navigation guide-navigation" id="guide-tabs" role="tablist" aria-label="이용 가이드 항목"></div>
+        <article class="topic-panel" id="guide-panel" role="tabpanel"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+          
+          <h2 id="guide-title"></h2>
+          <div class="isolde-guide-platform-tabs" id="guide-platform-tabs" role="tablist" hidden></div>
+          <div class="prose" id="guide-body" role="region" aria-labelledby="guide-title" tabindex="0"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reading is-refined-stage" data-screen="music" aria-labelledby="music-heading" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <div class="reading-content">
+        <h1 id="music-heading" tabindex="-1">플레이리스트</h1>
+        <div id="music-player"></div>
+        <ol class="track-list" id="track-list"></ol>
+      </div>
+    </section>
+
+    <p class="load-notice" id="data-error" hidden>소개를 불러오지 못했습니다. 새로고침해 주세요.</p>
+    <noscript>
+      <article class="is-nojs-fallback" id="is-nojs-home"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+        
+        <nav aria-label="메뉴"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+          <span>메뉴</span>
+          <a href="#is-nojs-home">홈</a> <a href="#is-nojs-intro">첫 만남</a></nav>
+        <h1>판결의 마녀</h1>
+        <p lang="en">LORE OF ISOLDE</p>
+        <p lang="en">ISOLDE</p>
+        <p>이졸데 베이르</p>
+        <blockquote>“내 일행이야. 이리 와.”</blockquote>
+        <ul>
+          <li>중세 다크판타지</li>
+          <li>GL ONLY</li>
+          <li>1:1</li>
+          <li>마녀재판</li>
+          <li>고어</li>
+          <li>이단심문</li>
+          <li>재판극</li>
+          <li>마녀의 신부</li>
+          <li>계약 의식</li>
+        </ul>
+        <h2 id="is-nojs-intro">첫 만남</h2><img src="https://cdn.imgchest.com/files/3048326adfc3.webp"
+          alt="빗속 돌 아치 아래, 은발의 마녀 이졸데가 검은 장갑을 낀 손으로 동행 여성의 손목에 새겨진 판결흔을 살핀다." width="1774" height="887"
+          decoding="async">
+        <p>평소에는 마을 사람들이 당신을 <span class="is-hook-phrase">‘마녀의 신부’라</span> 비웃습니다. <br><span class="is-hook-phrase">그러다
+            저주가 닥치면</span> <span class="is-hook-phrase">당신 앞에 무릎을 꿇습니다.</span></p>
+        <p>누군가 죄를 짓거나 감추면 그 죄가 저주로 번져 사람들을 해칩니다.</p>
+        <p>이졸데 베이르는 죽을 뻔한 당신을 살린 판결의 마녀입니다. 오래전 누명을 쓰고 화형당한 뒤, 죄인의 이름과 벌을 적는 판결문에 묶인 채 살아갑니다.</p>
+        <p>이졸데와 계약을 맺은 날, 당신의 손목에는 판결흔이 새겨졌습니다. 이 표식이 당신의 목숨을 붙들어 줍니다.</p>
+        <p>거짓말이나 잘못된 판결로 표식에 검은 얼룩이 쌓이면 다시 목숨이 위태로워집니다.</p>
+        <p>마을 사람들이 당신을 ‘마녀의 신부’라 낮춰 부르면, 이졸데는 그 말을 듣고 당신의 손목부터 살핍니다.</p>
+        <p>두 사람은 방 하나를 함께 쓰고 젖은 망토를 나눕니다. 이졸데는 표식의 열을 확인하고도 잠시 당신의 손목을 놓지 못합니다.</p>
+        <p>이졸데는 자신의 누명을 벗기 위해 마을을 돌며, 남에게 죄를 뒤집어씌운 사람들을 재판합니다.</p>
+        <p>이졸데가 증거에 손을 대면 남아 있던 흔적이 뒤틀릴 수 있습니다. 당신은 목숨을 잇기 위해 현장의 물건을 살피고 증언과 대조하는 검증자가 됩니다.</p>
+        <p>비가 쏟아져도 이졸데의 은발과 검은 장갑에는 빗방울이 오래 맺히지 않습니다.</p>
+      </article>
+    </noscript>
+  </main>
+  <footer class="site-footer" id="site-footer" hidden><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+    
+    <nav class="section-nav" aria-label="이전·다음 섹션"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <a class="section-nav-link section-nav-link--previous" rel="prev" hidden>
+        <svg aria-hidden="true" focusable="false">
+          <use href="#arrow"></use>
+        </svg>
+        <span></span>
+      </a>
+      <p class="section-nav-current" aria-current="page">
+        <svg aria-hidden="true" focusable="false">
+          <use href="#sigil-diamond"></use>
+        </svg>
+        <span></span>
+      </p>
+      <a class="section-nav-link section-nav-link--next" rel="next" hidden>
+        <span></span>
+        <svg aria-hidden="true" focusable="false">
+          <use href="#arrow"></use>
+        </svg>
+      </a>
+    </nav>
+    <nav class="section-strip" aria-label="섹션 바로가기"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <button class="strip-back" type="button" aria-label="앞쪽 메뉴 보기"><svg aria-hidden="true" focusable="false">
+          <use href="#arrow"></use>
+        </svg></button>
+      <div class="strip-rail"></div>
+      <button class="strip-on" type="button" aria-label="뒤쪽 메뉴 보기"><svg aria-hidden="true" focusable="false">
+          <use href="#arrow"></use>
+        </svg></button>
+      <button class="strip-top" type="button" aria-label="맨 위로"><svg aria-hidden="true" focusable="false">
+          <use href="#arrow"></use>
+        </svg></button>
+    </nav>
+  </footer>
+  <div id="music-engine" aria-hidden="true" inert></div>
+  <dialog id="tw-dialog" aria-labelledby="tw-heading"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+    
+    <div class="tw-header">
+      <h2 id="tw-heading"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" width="16" height="16">
+          <path d="M8 2 15 14H1Z M8 6v4m0 2v.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt"
+            stroke-linejoin="round" fill="none" />
+        </svg> TW · 콘텐츠 주의</h2>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </div>
+    <p id="tw-copy"></p>
+  </dialog>
+  <dialog class="reading-dialog" id="world-story-topic-reader" aria-labelledby="world-story-topic-reader-title"
+    closedby="any"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+    
+    <header class="dialog-header"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <h2 id="world-story-topic-reader-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </header>
+    <div class="dialog-body prose" id="world-story-topic-reader-copy"></div>
+  </dialog>
+  <dialog class="reading-dialog" id="person-portrait-dialog" aria-labelledby="person-portrait-dialog-title"
+    closedby="any"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+    
+    <header class="dialog-header"><!-- © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. -->
+      
+      <h2 id="person-portrait-dialog-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </header>
+    <img id="person-portrait-original" width="832" height="1216" alt="">
+  </dialog>
+</body>
+
+</html>
